@@ -86,11 +86,19 @@ export const defaultGalleryData: GalleryItem[] = [
 
 export const defaultMusicAssets: MusicAsset[] = [
   {
+    id: 'custom-wedding-mp3',
+    title: 'Wedding Melody',
+    instrument_label: 'Custom Wedding Soundtrack',
+    audio_url: '/assets/music/Wedding.mp3',
+    is_active: true,
+    sort_order: 1,
+  },
+  {
     id: 'default-bollywood-romantic',
     title: 'Bollywood Romantic Instrumental',
     instrument_label: 'Expressive Bansuri • Felt Piano • Warm Strings',
     audio_url: 'synth://bollywood-romantic',
     is_active: true,
-    sort_order: 1,
+    sort_order: 2,
   },
 ];

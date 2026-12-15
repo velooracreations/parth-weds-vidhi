@@ -293,5 +293,23 @@ ON CONFLICT DO NOTHING;
 
 INSERT INTO public.pv_wedding_music (sort_order, title, instrument_label, audio_url, is_active)
 VALUES
-  (1, 'Bollywood Romantic Instrumental', 'Expressive Bansuri • Felt Piano • Warm Strings', 'synth://bollywood-romantic', true)
+  (1, 'Wedding Melody', 'Custom Wedding Soundtrack', '/assets/music/Wedding.mp3', true),
+  (2, 'Bollywood Romantic Instrumental', 'Expressive Bansuri • Felt Piano • Warm Strings', 'synth://bollywood-romantic', true)
 ON CONFLICT DO NOTHING;
+
+-- 9. Storage Bucket for Device Music Uploads in Admin Dashboard
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('wedding-music', 'wedding-music', true)
+ON CONFLICT (id) DO NOTHING;
+
+DROP POLICY IF EXISTS "Public read wedding music" ON storage.objects;
+CREATE POLICY "Public read wedding music" ON storage.objects
+  FOR SELECT USING (bucket_id = 'wedding-music');
+
+DROP POLICY IF EXISTS "Admin upload wedding music" ON storage.objects;
+CREATE POLICY "Admin upload wedding music" ON storage.objects
+  FOR INSERT WITH CHECK (bucket_id = 'wedding-music' AND public.is_pv_wedding_admin());
+
+DROP POLICY IF EXISTS "Admin delete wedding music" ON storage.objects;
+CREATE POLICY "Admin delete wedding music" ON storage.objects
+  FOR DELETE USING (bucket_id = 'wedding-music' AND public.is_pv_wedding_admin());

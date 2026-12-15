@@ -58,6 +58,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
   const [newMusicTitle, setNewMusicTitle] = useState('');
   const [newMusicInstrument, setNewMusicInstrument] = useState('');
   const [newMusicUrl, setNewMusicUrl] = useState('');
+  const [uploadingMusic, setUploadingMusic] = useState(false);
   const [copiedSqlNotice, setCopiedSqlNotice] = useState(false);
 
   useEffect(() => setEditEvents(events), [events]);
@@ -285,6 +286,46 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
     setNewMusicUrl('');
     await refreshWeddingData();
     notify('Music asset saved.');
+  };
+
+  const handleUploadMusicFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingMusic(true);
+    try {
+      const safeName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+      const { error: uploadError } = await supabase.storage
+        .from('wedding-music')
+        .upload(safeName, file, { upsert: true, contentType: file.type || 'audio/mpeg' });
+
+      if (uploadError) {
+        notify(`Upload failed: ${uploadError.message} (ensure schema.sql storage bucket is created).`);
+        return;
+      }
+
+      const { data: urlData } = supabase.storage.from('wedding-music').getPublicUrl(safeName);
+      const trackTitle = newMusicTitle.trim() || file.name.replace(/\.[^/.]+$/, '');
+      const { error: insertError } = await supabase.from('pv_wedding_music').insert({
+        title: trackTitle,
+        instrument_label: newMusicInstrument.trim() || 'Uploaded From Device',
+        audio_url: urlData.publicUrl,
+        sort_order: musicAssets.length + 1,
+        is_active: true,
+      });
+
+      if (insertError) {
+        notify(`Uploaded file, but failed saving track: ${insertError.message}`);
+        return;
+      }
+
+      setNewMusicTitle('');
+      setNewMusicInstrument('');
+      await refreshWeddingData();
+      notify(`"${trackTitle}" uploaded and added to Music Assets!`);
+    } finally {
+      setUploadingMusic(false);
+      e.target.value = '';
+    }
   };
 
   const deleteMusicAsset = async (track: MusicAsset) => {
@@ -866,6 +907,27 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
                     </button>
                   </div>
                 </form>
+
+                {/* Upload Music File From Device */}
+                <div className="p-4 rounded-xl bg-[#FFFDF8] border border-dashed border-[#C5A46D] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-bold text-[#641E32]">Upload Audio From Device</p>
+                    <p className="text-[11px] text-[#49302D]/80">
+                      Choose an .mp3, .wav, .m4a, or .ogg file from your phone or computer.
+                    </p>
+                  </div>
+                  <label className="inline-flex items-center gap-2 px-4 py-2 rounded-full royal-gold-foil text-[#2C1814] text-xs font-display font-bold uppercase tracking-wider cursor-pointer shrink-0">
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>{uploadingMusic ? 'Uploading...' : 'Choose Audio File'}</span>
+                    <input
+                      type="file"
+                      accept="audio/*,.mp3,.wav,.m4a,.ogg"
+                      onChange={handleUploadMusicFile}
+                      disabled={uploadingMusic}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
 
                 <div className="space-y-2.5">
                   {musicAssets.map((track) => (
