@@ -293,5 +293,5 @@ ON CONFLICT DO NOTHING;
 
 INSERT INTO public.pv_wedding_music (sort_order, title, instrument_label, audio_url, is_active)
 VALUES
-  (1, 'Royal Shehnai & Santoor (Built-in Ensemble)', 'Raag Bhupali • Bansuri, Santoor & Tanpura', 'synth://raag-bhupali', true)
+  (1, 'Bollywood Romantic Instrumental', 'Expressive Bansuri • Felt Piano • Warm Strings', 'synth://bollywood-romantic', true)
 ON CONFLICT DO NOTHING;

@@ -86,10 +86,10 @@ export const defaultGalleryData: GalleryItem[] = [
 
 export const defaultMusicAssets: MusicAsset[] = [
   {
-    id: 'default-raag-bhupali',
-    title: 'Royal Shehnai & Santoor (Raag Bhupali)',
-    instrument_label: 'Shehnai • Bansuri • Santoor • Tanpura',
-    audio_url: 'synth://raag-bhupali',
+    id: 'default-bollywood-romantic',
+    title: 'Bollywood Romantic Instrumental',
+    instrument_label: 'Expressive Bansuri • Felt Piano • Warm Strings',
+    audio_url: 'synth://bollywood-romantic',
     is_active: true,
     sort_order: 1,
   },
