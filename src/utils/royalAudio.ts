@@ -99,7 +99,6 @@ class RoyalAudioEngine {
 
   public play() {
     if (this.playing) return;
-    this.playing = true;
 
     if (this.customUrl && !this.customUrl.startsWith('synth://')) {
       try {
@@ -108,16 +107,19 @@ class RoyalAudioEngine {
           this.externalAudio.loop = true;
         }
         this.externalAudio.volume = this.volume;
+        this.playing = true;
         void this.externalAudio.play().catch(() => {
-          this.startRomanticBollywoodSynth();
+          // Autoplay blocked by browser before user gesture — reset flag so first tap starts Wedding.mp3
+          this.playing = false;
         });
         return;
       } catch {
-        this.startRomanticBollywoodSynth();
+        this.playing = false;
         return;
       }
     }
 
+    this.playing = true;
     this.startRomanticBollywoodSynth();
   }
 

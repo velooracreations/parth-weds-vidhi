@@ -94,11 +94,39 @@
 }
 
 .royal-glass-dark {
-  background: rgba(23, 59, 67, 0.62);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(197, 164, 109, 0.55);
-  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.42);
+  position: relative;
+  overflow: hidden;
+  background: rgba(23, 59, 67, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(229, 210, 164, 0.55);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 249, 239, 0.25);
+}
+
+.royal-glass-dark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 249, 239, 0.14) 45%,
+    rgba(229, 210, 164, 0.2) 50%,
+    rgba(255, 249, 239, 0.12) 55%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: glassShimmer 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes glassShimmer {
+  0%, 35% {
+    transform: translateX(-120%);
+  }
+  75%, 100% {
+    transform: translateX(120%);
+  }
 }
 
 /* Deep Royal Teal Palace Frame */
