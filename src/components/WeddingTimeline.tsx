@@ -1,0 +1,195 @@
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Calendar, Clock, MapPin, CalendarPlus } from 'lucide-react';
+import { useWeddingData } from '../context/WeddingDataContext';
+import { CeremonyIllustration } from './CeremonyIllustrations';
+import { invitationSourceText } from '../data/invitationContent';
+import { generateGoogleCalendarUrl } from '../utils/calendar';
+import { RoyalDivider } from './RoyalDivider';
+
+gsap.registerPlugin(ScrollTrigger);
+
+export const WeddingTimeline: React.FC = () => {
+  const { events } = useWeddingData();
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const items = gsap.utils.toArray<HTMLElement>('.ceremony-scroll-item');
+      items.forEach((item) => {
+        gsap.fromTo(
+          item,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.7,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, [events]);
+
+  const day1Events = events.filter((e) => e.day_group === 'day1');
+  const day2Events = events.filter((e) => e.day_group !== 'day1');
+
+  const renderTimelineGroup = (groupEvents: typeof events, startIdx: number) => (
+    <div className="relative">
+      {/* Central Royal Antique Gold Spine (Desktop center, Mobile left) */}
+      <div
+        className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#C5A46D]/20 via-[#C5A46D] to-[#C5A46D]/20 md:-translate-x-1/2"
+        aria-hidden="true"
+      />
+
+      <div className="space-y-8 sm:space-y-10">
+        {groupEvents.map((event, idx) => {
+          const isLeftOnDesktop = idx % 2 === 0;
+          const displayNum = startIdx + idx + 1;
+
+          return (
+            <div
+              key={event.id}
+              className={`ceremony-scroll-item relative flex flex-col md:flex-row items-start md:items-center ${
+                isLeftOnDesktop ? 'md:flex-row' : 'md:flex-row-reverse'
+              }`}
+            >
+              {/* Content Half */}
+              <div className="w-full md:w-1/2 pl-16 md:pl-0 md:px-10">
+                <article className="p-6 rounded-t-[40px] rounded-b-2xl bg-[#FFFDF8] border border-[#C5A46D]/65 shadow-[0_14px_36px_rgba(73,48,45,0.08)] hover:border-[#641E32]/65 transition-colors">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <span className="font-display text-[10px] uppercase tracking-[0.24em] text-[#8F6B35] font-bold">
+                        Ritual 0{displayNum}
+                      </span>
+                      <h4 className="font-gu-serif text-2xl font-bold text-[#641E32] mt-0.5">
+                        {event.gujarati_title}
+                      </h4>
+                      <p className="font-display text-xs uppercase tracking-[0.16em] text-[#49302D]/75 font-semibold">
+                        {event.english_title}
+                      </p>
+                    </div>
+
+                    <span className="px-3 py-1 rounded-full bg-[#641E32] text-[#E5D2A4] font-gu-sans text-xs font-bold shrink-0">
+                      {event.time_english}
+                    </span>
+                  </div>
+
+                  <p className="mt-3 font-gu-sans text-xs sm:text-sm text-[#49302D] leading-relaxed">
+                    {event.description_gujarati}
+                  </p>
+                  <p className="mt-1 text-xs text-[#49302D]/75 italic">
+                    {event.description_english}
+                  </p>
+
+                  <div className="mt-4 pt-3 border-t border-[#E8DCC8] space-y-1.5 text-xs font-gu-sans text-[#49302D]">
+                    <p className="flex items-center gap-2 font-semibold">
+                      <Calendar className="w-3.5 h-3.5 text-[#641E32] shrink-0" />
+                      <span>{event.date_gujarati}</span>
+                    </p>
+                    <p className="flex items-center gap-2 font-bold text-[#641E32]">
+                      <Clock className="w-3.5 h-3.5 text-[#641E32] shrink-0" />
+                      <span>{event.time_gujarati}</span>
+                    </p>
+                    <p className="flex items-start gap-2">
+                      <MapPin className="w-3.5 h-3.5 text-[#641E32] shrink-0 mt-0.5" />
+                      <span>{event.venue_gujarati}</span>
+                    </p>
+                  </div>
+
+                  {event.card_spelling_note && (
+                    <p className="mt-3 text-[11px] font-gu-sans text-[#8F6B35] italic">
+                      {event.card_spelling_note}
+                    </p>
+                  )}
+
+                  <div className="mt-4 pt-3 border-t border-[#E8DCC8]/70">
+                    <a
+                      href={generateGoogleCalendarUrl({
+                        title: `Parth & Vidhi — ${event.english_title} (${event.gujarati_title})`,
+                        description: `${event.description_english} | ${event.gujarati_title} - ${event.time_gujarati}`,
+                        location: event.venue_english,
+                        startDate: event.start_iso,
+                        endDate: event.end_iso,
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-display font-bold uppercase tracking-[0.16em] text-[#641E32] hover:text-[#8F6B35] transition-colors"
+                    >
+                      <CalendarPlus className="w-3.5 h-3.5 shrink-0" />
+                      <span>Add To Calendar</span>
+                    </a>
+                  </div>
+                </article>
+              </div>
+
+              {/* Central Illustrated Medallion Marker */}
+              <div className="absolute left-6 md:left-1/2 -translate-x-1/2 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FFF9EF] border-2 border-[#C5A46D] shadow-lg flex items-center justify-center z-10">
+                <CeremonyIllustration type={event.illustration_key} className="w-10 h-10 sm:w-12 sm:h-12" />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  return (
+    <section
+      id="events"
+      ref={containerRef}
+      className="py-20 sm:py-28 px-4 sm:px-6 bg-[#F7EEDF] text-[#49302D] relative overflow-hidden"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-14">
+          <p className="font-display text-xs uppercase tracking-[0.34em] text-[#641E32] font-semibold">
+            Mangalik Prasango
+          </p>
+          <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-[#641E32]">
+            The Wedding Celebrations
+          </h2>
+          <RoyalDivider tone="gold-on-ivory" label="માંગલિક પ્રસંગો" />
+          <p className="mt-1 font-gu-sans text-xs sm:text-sm text-[#49302D]/85 max-w-2xl mx-auto">
+            {invitationSourceText.invocations.vakratunda}
+          </p>
+        </div>
+
+        {/* Day 1 */}
+        <div className="mb-16">
+          <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#641E32] text-[#FFF9EF] border border-[#C5A46D]/70 shadow-md">
+            <span className="block font-display text-[11px] uppercase tracking-[0.25em] text-[#E5D2A4]">
+              Day 01 • Wednesday, 27 January 2027
+            </span>
+            <h3 className="font-gu-serif text-sm sm:text-lg font-semibold mt-0.5">
+              તા. ૨૭-૦૧-૨૦૨૭ ને બુધવાર, પોષ વદ ૬ • શુભ સ્થળ: બંધન પાર્ટી પ્લોટ, સિહોર
+            </h3>
+          </div>
+
+          {renderTimelineGroup(day1Events, 0)}
+        </div>
+
+        {/* Day 2 */}
+        <div>
+          <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#173B43] text-[#FFF9EF] border border-[#C5A46D]/70 shadow-md">
+            <span className="block font-display text-[11px] uppercase tracking-[0.25em] text-[#E5D2A4]">
+              Day 02 • Thursday, 28 January 2027 (The Royal Wedding Day)
+            </span>
+            <h3 className="font-gu-serif text-sm sm:text-lg font-semibold mt-0.5">
+              તા. ૨૮-૦૧-૨૦૨૭ ને ગુરૂવાર, પોષ વદ ૭ • જાન પ્રયાણ અને હસ્ત મેળાપ
+            </h3>
+          </div>
+
+          {renderTimelineGroup(day2Events, day1Events.length)}
+        </div>
+      </div>
+    </section>
+  );
+};

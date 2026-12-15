@@ -1,0 +1,898 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import {
+  ArrowLeft,
+  Download,
+  LogOut,
+  Plus,
+  Search,
+  ShieldCheck,
+  Trash2,
+  Save,
+  Copy,
+  Check,
+  RefreshCw,
+} from 'lucide-react';
+import { supabase } from '../lib/supabase';
+import { useWeddingData } from '../context/WeddingDataContext';
+import type {
+  RSVPSubmission,
+  WeddingEventItem,
+  VenueItem,
+  GalleryItem,
+  MusicAsset,
+} from '../types/wedding';
+
+interface AdminDashboardProps {
+  onBackToSite: () => void;
+}
+
+type AdminTab = 'rsvps' | 'events' | 'venues' | 'gallery' | 'content' | 'music';
+
+export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) => {
+  const { details, events, venues, gallery, musicAssets, supabaseReady, refreshWeddingData } =
+    useWeddingData();
+
+  const [sessionEmail, setSessionEmail] = useState<string | null>(null);
+  const [isAdminVerified, setIsAdminVerified] = useState(false);
+  const [authLoading, setAuthLoading] = useState(true);
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+
+  const [activeTab, setActiveTab] = useState<AdminTab>('rsvps');
+  const [statusMsg, setStatusMsg] = useState('');
+
+  // RSVPs state
+  const [rsvps, setRsvps] = useState<RSVPSubmission[]>([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filterAttendance, setFilterAttendance] = useState<'all' | 'accept' | 'decline'>('all');
+
+  // Editable CMS states
+  const [editEvents, setEditEvents] = useState<WeddingEventItem[]>(events);
+  const [editVenues, setEditVenues] = useState<VenueItem[]>(venues);
+  const [editDetails, setEditDetails] = useState(details);
+  const [newGalleryTitle, setNewGalleryTitle] = useState('');
+  const [newGalleryGuTitle, setNewGalleryGuTitle] = useState('');
+  const [newGalleryUrl, setNewGalleryUrl] = useState('');
+  const [newMusicTitle, setNewMusicTitle] = useState('');
+  const [newMusicInstrument, setNewMusicInstrument] = useState('');
+  const [newMusicUrl, setNewMusicUrl] = useState('');
+  const [copiedSqlNotice, setCopiedSqlNotice] = useState(false);
+
+  useEffect(() => setEditEvents(events), [events]);
+  useEffect(() => setEditVenues(venues), [venues]);
+  useEffect(() => setEditDetails(details), [details]);
+
+  const loadRsvps = useCallback(async () => {
+    const { data, error } = await supabase
+      .from('pv_wedding_rsvps')
+      .select('*')
+      .order('created_at', { ascending: false });
+    if (!error && data) {
+      setRsvps(data as RSVPSubmission[]);
+    }
+  }, []);
+
+  const checkSession = useCallback(async () => {
+    setAuthLoading(true);
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+
+    if (session?.user?.email) {
+      setSessionEmail(session.user.email);
+      const { data: adminRow, error } = await supabase
+        .from('pv_wedding_admins')
+        .select('email')
+        .ilike('email', session.user.email)
+        .maybeSingle();
+
+      if (!error && adminRow) {
+        setIsAdminVerified(true);
+        await loadRsvps();
+      } else {
+        setIsAdminVerified(false);
+      }
+    } else {
+      setSessionEmail(null);
+      setIsAdminVerified(false);
+    }
+    setAuthLoading(false);
+  }, [loadRsvps]);
+
+  useEffect(() => {
+    void checkSession();
+  }, [checkSession]);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError('');
+    const { error } = await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
+    if (error) {
+      setAuthError(error.message);
+      return;
+    }
+    await checkSession();
+  };
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    setSessionEmail(null);
+    setIsAdminVerified(false);
+    setRsvps([]);
+  };
+
+  const notify = (msg: string) => {
+    setStatusMsg(msg);
+    window.setTimeout(() => setStatusMsg(''), 3500);
+  };
+
+  const filteredRsvps = rsvps.filter((r) => {
+    const matchesFilter = filterAttendance === 'all' || r.attendance === filterAttendance;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      r.guest_name.toLowerCase().includes(q) ||
+      r.mobile_number.toLowerCase().includes(q) ||
+      r.personal_message.toLowerCase().includes(q);
+    return matchesFilter && matchesSearch;
+  });
+
+  const acceptedGuestTotal = rsvps
+    .filter((r) => r.attendance === 'accept')
+    .reduce((sum, r) => sum + (r.guest_count || 0), 0);
+
+  const exportRsvpCsv = () => {
+    const headers = ['Guest Name', 'Mobile Number', 'Guests', 'Attendance', 'Message', 'Submitted At'];
+    const rows = filteredRsvps.map((r) => [
+      `"${r.guest_name.replace(/"/g, '""')}"`,
+      `"${r.mobile_number}"`,
+      String(r.guest_count),
+      r.attendance,
+      `"${(r.personal_message || '').replace(/"/g, '""')}"`,
+      r.created_at,
+    ]);
+    const csv = [headers.join(','), ...rows.map((row) => row.join(','))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `parth-weds-vidhi-rsvps-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const deleteRsvp = async (id: string) => {
+    const { error } = await supabase.from('pv_wedding_rsvps').delete().eq('id', id);
+    if (!error) {
+      setRsvps((prev) => prev.filter((item) => item.id !== id));
+      notify('RSVP record removed.');
+    }
+  };
+
+  const saveEvents = async () => {
+    const { error } = await supabase.from('pv_wedding_events').upsert(
+      editEvents.map((ev) => ({
+        id: ev.id,
+        sort_order: ev.sort_order,
+        gujarati_title: ev.gujarati_title,
+        english_title: ev.english_title,
+        date_gujarati: ev.date_gujarati,
+        date_english: ev.date_english,
+        time_gujarati: ev.time_gujarati,
+        time_english: ev.time_english,
+        venue_gujarati: ev.venue_gujarati,
+        venue_english: ev.venue_english,
+        description_gujarati: ev.description_gujarati,
+        description_english: ev.description_english,
+        illustration_key: ev.illustration_key,
+        day_group: ev.day_group,
+      }))
+    );
+    if (error) {
+      notify(`Error saving events: ${error.message}`);
+      return;
+    }
+    await refreshWeddingData();
+    notify('Ceremony schedule updated.');
+  };
+
+  const saveVenues = async () => {
+    const { error } = await supabase.from('pv_wedding_venues').upsert(
+      editVenues.map((v) => ({
+        id: v.id,
+        sort_order: v.sort_order,
+        label_gujarati: v.label_gujarati,
+        label_english: v.label_english,
+        name_gujarati: v.name_gujarati,
+        name_english: v.name_english,
+        address_gujarati: v.address_gujarati,
+        address_english: v.address_english,
+        maps_url: v.maps_url,
+      }))
+    );
+    if (error) {
+      notify(`Error saving venues: ${error.message}`);
+      return;
+    }
+    await refreshWeddingData();
+    notify('Venue details updated.');
+  };
+
+  const saveContentSettings = async () => {
+    const { error } = await supabase.from('pv_wedding_settings').upsert({
+      key: 'invitation_content',
+      value: editDetails,
+    });
+    if (error) {
+      notify(`Error saving settings: ${error.message}`);
+      return;
+    }
+    await refreshWeddingData();
+    notify('Invitation content settings saved.');
+  };
+
+  const addGalleryPhoto = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newGalleryTitle.trim() || !newGalleryUrl.trim()) return;
+    const { error } = await supabase.from('pv_wedding_gallery').insert({
+      title: newGalleryTitle.trim(),
+      title_gujarati: newGalleryGuTitle.trim(),
+      image_url: newGalleryUrl.trim(),
+      sort_order: gallery.length + 1,
+      category: 'celebrations',
+      is_active: true,
+    });
+    if (error) {
+      notify(`Error adding photo: ${error.message}`);
+      return;
+    }
+    setNewGalleryTitle('');
+    setNewGalleryGuTitle('');
+    setNewGalleryUrl('');
+    await refreshWeddingData();
+    notify('Gallery photo added.');
+  };
+
+  const deleteGalleryPhoto = async (item: GalleryItem) => {
+    const { error } = await supabase.from('pv_wedding_gallery').delete().eq('id', item.id);
+    if (!error) {
+      await refreshWeddingData();
+      notify('Gallery photo removed.');
+    }
+  };
+
+  const addMusicAsset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newMusicTitle.trim() || !newMusicUrl.trim()) return;
+    const { error } = await supabase.from('pv_wedding_music').insert({
+      title: newMusicTitle.trim(),
+      instrument_label: newMusicInstrument.trim() || 'Indian Classical',
+      audio_url: newMusicUrl.trim(),
+      sort_order: musicAssets.length + 1,
+      is_active: true,
+    });
+    if (error) {
+      notify(`Error adding music track: ${error.message}`);
+      return;
+    }
+    setNewMusicTitle('');
+    setNewMusicInstrument('');
+    setNewMusicUrl('');
+    await refreshWeddingData();
+    notify('Music asset saved.');
+  };
+
+  const deleteMusicAsset = async (track: MusicAsset) => {
+    const { error } = await supabase.from('pv_wedding_music').delete().eq('id', track.id);
+    if (!error) {
+      await refreshWeddingData();
+      notify('Music track deleted.');
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FFF9EF] ivory-paper-surface text-[#49302D] p-4 sm:p-8">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#C5A46D]/45">
+          <div>
+            <button
+              type="button"
+              onClick={onBackToSite}
+              className="inline-flex items-center gap-1.5 text-xs font-display uppercase tracking-[0.2em] text-[#641E32] hover:underline cursor-pointer mb-2"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back To Invitation</span>
+            </button>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#641E32]">
+              Parth Weds Vidhi — Admin Portal
+            </h1>
+            <p className="text-xs text-[#8F6B35]">
+              Veloora Creations • Protected Wedding CMS &amp; Guest Management
+            </p>
+          </div>
+
+          {sessionEmail && (
+            <div className="flex items-center gap-3">
+              <span className="text-xs px-3 py-1.5 rounded-full bg-[#173B43] text-[#E5D2A4]">
+                {sessionEmail}
+              </span>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#641E32] text-[#641E32] text-xs font-display uppercase tracking-wider hover:bg-[#641E32] hover:text-white transition-colors cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign Out</span>
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Setup Warning if Supabase SQL Schema isn't applied yet */}
+        {!supabaseReady && (
+          <div className="mt-6 p-5 rounded-2xl bg-[#641E32]/10 border border-[#641E32]/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="text-xs sm:text-sm text-[#641E32]">
+              <strong>Database Setup Pending:</strong> Run{' '}
+              <code className="px-1.5 py-0.5 rounded bg-white">supabase/schema.sql</code> in your
+              Supabase SQL Editor (<code className="text-xs">zmdraminloemaxpsulwt</code>) to activate
+              live RSVPs &amp; CMS persistence.
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                void navigator.clipboard.writeText(
+                  'Open supabase/schema.sql in your repository and execute it inside https://supabase.com/dashboard/project/zmdraminloemaxpsulwt/sql'
+                );
+                setCopiedSqlNotice(true);
+                setTimeout(() => setCopiedSqlNotice(false), 2000);
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#641E32] text-[#E5D2A4] text-xs font-semibold shrink-0 cursor-pointer"
+            >
+              {copiedSqlNotice ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copiedSqlNotice ? 'Copied Path' : 'Setup Instructions'}</span>
+            </button>
+          </div>
+        )}
+
+        {authLoading ? (
+          <div className="py-20 text-center font-display text-sm uppercase tracking-widest text-[#641E32]">
+            Verifying Protected Session...
+          </div>
+        ) : !isAdminVerified ? (
+          /* Supabase Auth Sign-In Card */
+          <div className="max-w-md mx-auto mt-12 royal-stationery-card rounded-3xl p-8">
+            <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[#641E32] text-[#E5D2A4] mx-auto mb-4">
+              <ShieldCheck className="w-6 h-6" />
+            </div>
+            <h2 className="font-display text-xl font-bold text-center text-[#641E32]">
+              Admin Sign In
+            </h2>
+            <p className="text-xs text-center text-[#49302D]/80 mt-1 mb-6">
+              Sign in with your authorized Supabase admin account.
+            </p>
+
+            {sessionEmail && !isAdminVerified && (
+              <div className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900">
+                Signed in as <strong>{sessionEmail}</strong>, which is not listed in{' '}
+                <code>pv_wedding_admins</code>.
+              </div>
+            )}
+
+            {authError && (
+              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-800">
+                {authError}
+              </div>
+            )}
+
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div>
+                <label
+                  htmlFor="admin-email"
+                  className="block text-xs font-display uppercase tracking-wider text-[#641E32] font-bold mb-1"
+                >
+                  Admin Email
+                </label>
+                <input
+                  id="admin-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  placeholder="admin@domain.com"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#C5A46D]/60 text-sm"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="admin-password"
+                  className="block text-xs font-display uppercase tracking-wider text-[#641E32] font-bold mb-1"
+                >
+                  Password
+                </label>
+                <input
+                  id="admin-password"
+                  name="password"
+                  type="password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  placeholder="••••••••"
+                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-[#C5A46D]/60 text-sm"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3 rounded-full royal-gold-foil text-[#2C1814] font-display text-xs font-bold uppercase tracking-[0.18em] shadow-md cursor-pointer"
+              >
+                Access Dashboard
+              </button>
+            </form>
+          </div>
+        ) : (
+          /* Authenticated Admin Workspace */
+          <div className="mt-8 space-y-6">
+            {statusMsg && (
+              <div className="p-3.5 rounded-xl bg-[#173B43] text-[#E5D2A4] text-xs font-medium text-center">
+                {statusMsg}
+              </div>
+            )}
+
+            {/* Navigation Tabs */}
+            <div className="flex flex-wrap gap-2">
+              {(
+                [
+                  ['rsvps', 'RSVP Responses'],
+                  ['events', 'Ceremonies'],
+                  ['venues', 'Venues'],
+                  ['gallery', 'Gallery'],
+                  ['content', 'Invitation Content'],
+                  ['music', 'Music Assets'],
+                ] as [AdminTab, string][]
+              ).map(([tabId, label]) => (
+                <button
+                  key={tabId}
+                  type="button"
+                  onClick={() => setActiveTab(tabId)}
+                  className={`px-4 py-2 rounded-full text-xs font-display font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                    activeTab === tabId
+                      ? 'bg-[#641E32] text-[#E5D2A4]'
+                      : 'bg-white border border-[#C5A46D]/50 text-[#49302D] hover:bg-[#E8DCC8]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {/* TAB 1: RSVPs */}
+            {activeTab === 'rsvps' && (
+              <div className="royal-stationery-card rounded-2xl p-6 space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="p-4 rounded-xl bg-white border border-[#C5A46D]/40">
+                    <p className="text-xs uppercase text-[#8F6B35] font-display">Total Responses</p>
+                    <p className="text-3xl font-display font-bold text-[#641E32] mt-1">
+                      {rsvps.length}
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-white border border-[#C5A46D]/40">
+                    <p className="text-xs uppercase text-[#8F6B35] font-display">
+                      Confirmed Headcount
+                    </p>
+                    <p className="text-3xl font-display font-bold text-[#173B43] mt-1">
+                      {acceptedGuestTotal}
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-white border border-[#C5A46D]/40">
+                    <p className="text-xs uppercase text-[#8F6B35] font-display">Declined</p>
+                    <p className="text-3xl font-display font-bold text-[#49302D] mt-1">
+                      {rsvps.filter((r) => r.attendance === 'decline').length}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="relative flex-1 min-w-[220px]">
+                    <Search className="w-4 h-4 text-[#8F6B35] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search by name, mobile, or message..."
+                      className="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-[#C5A46D]/50 text-sm"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <select
+                      value={filterAttendance}
+                      onChange={(e) =>
+                        setFilterAttendance(e.target.value as 'all' | 'accept' | 'decline')
+                      }
+                      className="px-3 py-2 rounded-xl bg-white border border-[#C5A46D]/50 text-xs font-semibold"
+                    >
+                      <option value="all">All Statuses</option>
+                      <option value="accept">Accepted</option>
+                      <option value="decline">Declined</option>
+                    </select>
+
+                    <button
+                      type="button"
+                      onClick={() => void loadRsvps()}
+                      className="p-2 rounded-xl bg-white border border-[#C5A46D]/50 text-[#641E32] cursor-pointer"
+                      aria-label="Refresh RSVPs"
+                    >
+                      <RefreshCw className="w-4 h-4" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={exportRsvpCsv}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#173B43] text-[#E5D2A4] text-xs font-display uppercase tracking-wider cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Export CSV</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs sm:text-sm">
+                    <thead>
+                      <tr className="border-b border-[#C5A46D]/45 text-[#641E32] font-display uppercase text-[11px]">
+                        <th className="py-3 pr-4">Guest Name</th>
+                        <th className="py-3 pr-4">Mobile</th>
+                        <th className="py-3 pr-4">Guests</th>
+                        <th className="py-3 pr-4">Status</th>
+                        <th className="py-3 pr-4">Message</th>
+                        <th className="py-3 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredRsvps.length === 0 ? (
+                        <tr>
+                          <td colSpan={6} className="py-8 text-center text-[#49302D]/70">
+                            No RSVP records match your current filter.
+                          </td>
+                        </tr>
+                      ) : (
+                        filteredRsvps.map((r) => (
+                          <tr key={r.id} className="border-b border-[#E8DCC8]/70">
+                            <td className="py-3 pr-4 font-semibold">{r.guest_name}</td>
+                            <td className="py-3 pr-4 font-mono text-xs">{r.mobile_number}</td>
+                            <td className="py-3 pr-4">{r.guest_count}</td>
+                            <td className="py-3 pr-4">
+                              <span
+                                className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase ${
+                                  r.attendance === 'accept'
+                                    ? 'bg-emerald-100 text-emerald-800'
+                                    : 'bg-rose-100 text-rose-800'
+                                }`}
+                              >
+                                {r.attendance}
+                              </span>
+                            </td>
+                            <td className="py-3 pr-4 max-w-xs truncate">{r.personal_message}</td>
+                            <td className="py-3 text-right">
+                              <button
+                                type="button"
+                                onClick={() => void deleteRsvp(r.id)}
+                                className="p-1.5 text-rose-700 hover:bg-rose-50 rounded cursor-pointer"
+                                aria-label={`Delete RSVP for ${r.guest_name}`}
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 2: Events */}
+            {activeTab === 'events' && (
+              <div className="royal-stationery-card rounded-2xl p-6 space-y-5">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display text-lg font-bold text-[#641E32]">
+                    Manage Wedding Ceremonies
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => void saveEvents()}
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full royal-gold-foil text-[#2C1814] font-display text-xs font-bold uppercase cursor-pointer"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Save All Events</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {editEvents.map((ev, idx) => (
+                    <div key={ev.id} className="p-4 rounded-xl bg-white border border-[#C5A46D]/45 space-y-2.5">
+                      <input
+                        value={ev.gujarati_title}
+                        onChange={(e) => {
+                          const copy = [...editEvents];
+                          copy[idx] = { ...ev, gujarati_title: e.target.value };
+                          setEditEvents(copy);
+                        }}
+                        className="w-full px-3 py-1.5 rounded border border-[#E8DCC8] font-gu-serif font-bold text-sm text-[#641E32]"
+                      />
+                      <input
+                        value={ev.time_gujarati}
+                        onChange={(e) => {
+                          const copy = [...editEvents];
+                          copy[idx] = { ...ev, time_gujarati: e.target.value };
+                          setEditEvents(copy);
+                        }}
+                        className="w-full px-3 py-1.5 rounded border border-[#E8DCC8] font-gu-sans text-xs"
+                      />
+                      <input
+                        value={ev.venue_gujarati}
+                        onChange={(e) => {
+                          const copy = [...editEvents];
+                          copy[idx] = { ...ev, venue_gujarati: e.target.value };
+                          setEditEvents(copy);
+                        }}
+                        className="w-full px-3 py-1.5 rounded border border-[#E8DCC8] font-gu-sans text-xs"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* TAB 3: Venues */}
+            {activeTab === 'venues' && (
+              <div className="royal-stationery-card rounded-2xl p-6 space-y-5">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display text-lg font-bold text-[#641E32]">
+                    Update Venue Information
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => void saveVenues()}
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full royal-gold-foil text-[#2C1814] font-display text-xs font-bold uppercase cursor-pointer"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Save Venues</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {editVenues.map((v, idx) => (
+                    <div key={v.id} className="p-5 rounded-xl bg-white border border-[#C5A46D]/45 space-y-3">
+                      <p className="text-xs font-display uppercase text-[#8F6B35] font-bold">
+                        {v.label_gujarati}
+                      </p>
+                      <input
+                        value={v.name_gujarati}
+                        onChange={(e) => {
+                          const copy = [...editVenues];
+                          copy[idx] = { ...v, name_gujarati: e.target.value };
+                          setEditVenues(copy);
+                        }}
+                        placeholder="Gujarati Venue Name"
+                        className="w-full px-3 py-2 rounded border border-[#E8DCC8] font-gu-serif font-bold text-sm"
+                      />
+                      <textarea
+                        rows={2}
+                        value={v.address_gujarati}
+                        onChange={(e) => {
+                          const copy = [...editVenues];
+                          copy[idx] = { ...v, address_gujarati: e.target.value };
+                          setEditVenues(copy);
+                        }}
+                        className="w-full px-3 py-2 rounded border border-[#E8DCC8] font-gu-sans text-xs"
+                      />
+                      <input
+                        value={v.maps_url}
+                        onChange={(e) => {
+                          const copy = [...editVenues];
+                          copy[idx] = { ...v, maps_url: e.target.value };
+                          setEditVenues(copy);
+                        }}
+                        placeholder="Google Maps URL"
+                        className="w-full px-3 py-2 rounded border border-[#E8DCC8] text-xs"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* TAB 4: Gallery */}
+            {activeTab === 'gallery' && (
+              <div className="royal-stationery-card rounded-2xl p-6 space-y-6">
+                <h2 className="font-display text-lg font-bold text-[#641E32]">
+                  Manage Gallery Images
+                </h2>
+
+                <form onSubmit={addGalleryPhoto} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <input
+                    value={newGalleryTitle}
+                    onChange={(e) => setNewGalleryTitle(e.target.value)}
+                    placeholder="Photo Title (English)"
+                    required
+                    className="px-3 py-2 rounded-xl bg-white border border-[#C5A46D]/50 text-xs"
+                  />
+                  <input
+                    value={newGalleryGuTitle}
+                    onChange={(e) => setNewGalleryGuTitle(e.target.value)}
+                    placeholder="Photo Title (Gujarati)"
+                    className="px-3 py-2 rounded-xl bg-white border border-[#C5A46D]/50 text-xs"
+                  />
+                  <div className="flex gap-2">
+                    <input
+                      value={newGalleryUrl}
+                      onChange={(e) => setNewGalleryUrl(e.target.value)}
+                      placeholder="Image URL (https://... or /assets/...)"
+                      required
+                      className="flex-1 px-3 py-2 rounded-xl bg-white border border-[#C5A46D]/50 text-xs"
+                    />
+                    <button
+                      type="submit"
+                      className="px-4 py-2 rounded-xl bg-[#641E32] text-[#E5D2A4] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Add</span>
+                    </button>
+                  </div>
+                </form>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {gallery.map((item) => (
+                    <div key={item.id} className="p-3 rounded-xl bg-white border border-[#E8DCC8] flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <img
+                          src={item.image_url}
+                          alt={item.title}
+                          className="w-12 h-12 rounded object-cover shrink-0"
+                        />
+                        <span className="text-xs font-semibold truncate">{item.title}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => void deleteGalleryPhoto(item)}
+                        className="p-1.5 text-rose-700 hover:bg-rose-50 rounded cursor-pointer"
+                        aria-label={`Remove ${item.title}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* TAB 5: Content */}
+            {activeTab === 'content' && (
+              <div className="royal-stationery-card rounded-2xl p-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display text-lg font-bold text-[#641E32]">
+                    Update Invitation Content
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => void saveContentSettings()}
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full royal-gold-foil text-[#2C1814] font-display text-xs font-bold uppercase cursor-pointer"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Save Content</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold mb-1">Wedding Date Display</label>
+                    <input
+                      value={editDetails.weddingDate}
+                      onChange={(e) =>
+                        setEditDetails({ ...editDetails, weddingDate: e.target.value })
+                      }
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#C5A46D]/50 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold mb-1">Tagline</label>
+                    <input
+                      value={editDetails.tagline}
+                      onChange={(e) => setEditDetails({ ...editDetails, tagline: e.target.value })}
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#C5A46D]/50 text-sm"
+                    />
+                  </div>
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-bold mb-1">Family Story Note</label>
+                    <textarea
+                      rows={3}
+                      value={editDetails.storyNote}
+                      onChange={(e) =>
+                        setEditDetails({ ...editDetails, storyNote: e.target.value })
+                      }
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#C5A46D]/50 text-sm"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 6: Music */}
+            {activeTab === 'music' && (
+              <div className="royal-stationery-card rounded-2xl p-6 space-y-5">
+                <h2 className="font-display text-lg font-bold text-[#641E32]">
+                  Manage Music Assets
+                </h2>
+
+                <form onSubmit={addMusicAsset} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <input
+                    value={newMusicTitle}
+                    onChange={(e) => setNewMusicTitle(e.target.value)}
+                    placeholder="Track Title (e.g. Royal Shehnai)"
+                    required
+                    className="px-3 py-2 rounded-xl bg-white border border-[#C5A46D]/50 text-xs"
+                  />
+                  <input
+                    value={newMusicInstrument}
+                    onChange={(e) => setNewMusicInstrument(e.target.value)}
+                    placeholder="Instruments (e.g. Shehnai, Santoor)"
+                    className="px-3 py-2 rounded-xl bg-white border border-[#C5A46D]/50 text-xs"
+                  />
+                  <div className="flex gap-2">
+                    <input
+                      value={newMusicUrl}
+                      onChange={(e) => setNewMusicUrl(e.target.value)}
+                      placeholder="Audio URL (https://...mp3)"
+                      required
+                      className="flex-1 px-3 py-2 rounded-xl bg-white border border-[#C5A46D]/50 text-xs"
+                    />
+                    <button
+                      type="submit"
+                      className="px-4 py-2 rounded-xl bg-[#641E32] text-[#E5D2A4] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Add</span>
+                    </button>
+                  </div>
+                </form>
+
+                <div className="space-y-2.5">
+                  {musicAssets.map((track) => (
+                    <div
+                      key={track.id}
+                      className="p-3.5 rounded-xl bg-white border border-[#E8DCC8] flex items-center justify-between gap-4"
+                    >
+                      <div>
+                        <p className="text-sm font-semibold text-[#641E32]">{track.title}</p>
+                        <p className="text-xs text-[#8F6B35]">{track.instrument_label}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => void deleteMusicAsset(track)}
+                        className="p-1.5 text-rose-700 hover:bg-rose-50 rounded cursor-pointer"
+                        aria-label={`Delete ${track.title}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

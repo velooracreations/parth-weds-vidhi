@@ -1,0 +1,113 @@
+import React, { useState, useEffect } from 'react';
+import { useWeddingData } from '../context/WeddingDataContext';
+import { RoyalDivider } from './RoyalDivider';
+
+interface TimeParts {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  arrived: boolean;
+}
+
+function getKolkataNowEpoch(): number {
+  const now = new Date();
+  const kolkataString = now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' });
+  return new Date(kolkataString).getTime();
+}
+
+function getTargetKolkataEpoch(isoTarget: string): number {
+  const d = new Date(isoTarget);
+  const kolkataString = d.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' });
+  return new Date(kolkataString).getTime();
+}
+
+export const Countdown: React.FC = () => {
+  const { details } = useWeddingData();
+
+  const computeTime = (): TimeParts => {
+    const nowMs = getKolkataNowEpoch();
+    const targetMs = getTargetKolkataEpoch(details.weddingIsoTarget || '2027-01-28T12:35:00+05:30');
+    const diff = targetMs - nowMs;
+
+    if (diff <= 0) {
+      return { days: 0, hours: 0, minutes: 0, seconds: 0, arrived: true };
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    return { days, hours, minutes, seconds, arrived: false };
+  };
+
+  const [time, setTime] = useState<TimeParts>(computeTime);
+
+  useEffect(() => {
+    setTime(computeTime());
+    const timer = window.setInterval(() => {
+      setTime(computeTime());
+    }, 1000);
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [details.weddingIsoTarget]);
+
+  const boxes = [
+    { label: 'DAYS', gu: 'દિવસો', value: time.days },
+    { label: 'HOURS', gu: 'કલાક', value: time.hours },
+    { label: 'MINUTES', gu: 'મિનિટ', value: time.minutes },
+    { label: 'SECONDS', gu: 'સેકન્ડ', value: time.seconds },
+  ];
+
+  return (
+    <section
+      id="countdown"
+      className="py-16 sm:py-20 px-4 bg-[#641E32] text-[#FFF9EF] border-y-2 border-[#C5A46D]/60 relative overflow-hidden"
+    >
+      {/* Subtle Maroon Damask Aura */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(229,210,164,0.12)_0%,transparent_70%)] pointer-events-none" />
+
+      <div className="max-w-4xl mx-auto text-center relative z-10">
+        <p className="font-display text-xs uppercase tracking-[0.34em] text-[#E5D2A4] font-semibold">
+          The Royal Celebration Begins In
+        </p>
+        <p className="font-gu-serif text-sm sm:text-base text-[#FFF9EF]/90 mt-1">
+          શુભ વિવાહ મુહૂર્ત • ૨૮ જાન્યુઆરી ૨૦૨૭ (IST)
+        </p>
+
+        <RoyalDivider tone="gold-on-dark" />
+
+        {time.arrived ? (
+          <div className="mt-6 py-8 px-6 rounded-2xl border border-[#C5A46D] bg-[#4A1424]/80 max-w-2xl mx-auto">
+            <h2 className="font-display text-2xl sm:text-4xl font-bold royal-gold-text tracking-wider">
+              THE CELEBRATION OF LOVE HAS BEGUN!
+            </h2>
+            <p className="font-gu-serif text-base text-[#E5D2A4] mt-2">
+              || શુભ વિવાહ || ચિ. પાર્થ સંગ ચિ. વિધિ
+            </p>
+          </div>
+        ) : (
+          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
+            {boxes.map((box) => (
+              <div
+                key={box.label}
+                className="relative py-6 px-4 rounded-t-full rounded-b-2xl border border-[#C5A46D]/70 bg-[#4A1424]/75 shadow-[0_14px_34px_rgba(0,0,0,0.28)] flex flex-col items-center justify-center"
+              >
+                <span className="font-display text-4xl sm:text-5xl font-bold royal-gold-text tabular-nums">
+                  {String(box.value).padStart(2, '0')}
+                </span>
+                <span className="mt-2 font-display text-[11px] font-bold tracking-[0.24em] text-[#E5D2A4]">
+                  {box.label}
+                </span>
+                <span className="font-gu-sans text-[11px] text-[#FFF9EF]/75 mt-0.5">
+                  {box.gu}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};

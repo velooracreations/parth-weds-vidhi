@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --royal-maroon: #641E32;
+    --antique-gold: #C5A46D;
+    --champagne-gold: #E5D2A4;
+    --royal-ivory: #FFF9EF;
+    --royal-teal: #173B43;
+    --warm-beige: #E8DCC8;
+    --dark-brown: #49302D;
+
+    --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-gu-serif: 'Noto Serif Gujarati', 'Noto Sans Gujarati', sans-serif;
+    --font-gu-sans: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  html {
+    background-color: var(--royal-ivory);
+    color: var(--dark-brown);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--royal-ivory);
+    color: var(--dark-brown);
+    overflow-x: hidden;
+  }
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-royal {
+  font-family: var(--font-serif);
+}
+
+.font-gu-serif {
+  font-family: var(--font-gu-serif);
+  line-height: 1.55;
+}
+
+.font-gu-sans {
+  font-family: var(--font-gu-sans);
+  line-height: 1.7;
+}
+
+/* Antique Gold Shimmer Typography (subtle, stationery foil look) */
+.royal-gold-text {
+  background: linear-gradient(135deg, #9C7840 0%, #C5A46D 32%, #F1DFB6 52%, #B58F4E 78%, #8F6B35 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.royal-gold-foil {
+  background: linear-gradient(135deg, #A98245 0%, #C5A46D 45%, #E5D2A4 75%, #9B753C 100%);
+}
+
+/* Handmade Ivory Stationery Paper Texture (very subtle) */
+.ivory-paper-surface {
+  background-color: #FFF9EF;
+  background-image:
+    radial-gradient(rgba(197, 164, 109, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(100, 30, 50, 0.03) 1px, transparent 0);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Royal Ornamental Card Frame */
+.royal-stationery-card {
+  background-color: #FFF9EF;
+  border: 1px solid rgba(197, 164, 109, 0.55);
+  box-shadow:
+    0 20px 50px -18px rgba(73, 48, 45, 0.16),
+    inset 0 0 0 6px #FFF9EF,
+    inset 0 0 0 7px rgba(197, 164, 109, 0.38);
+}
+
+/* Deep Royal Teal Palace Frame */
+.royal-teal-panel {
+  background: radial-gradient(circle at 50% 25%, #1E4C56 0%, #173B43 65%, #102A30 100%);
+  border: 1px solid rgba(197, 164, 109, 0.45);
+}
+
+/* 3D Palace Doors & Invitation Envelope Helpers */
+.perspective-stage {
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+}
+
+.door-leaf-left {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.door-leaf-right {
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+}
+
+/* Subtle animations */
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(42px, 105vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(0.8deg);
+  }
+}
+
+@keyframes diyaGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+}
+
+.animate-float-petal {
+  animation: floatPetal 13s linear infinite;
+}
+
+.animate-gentle-sway {
+  animation: gentleSway 7s ease-in-out infinite;
+}
+
+.animate-diya-glow {
+  animation: diyaGlow 3.6s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF9EF;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5A46D;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #641E32;
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
