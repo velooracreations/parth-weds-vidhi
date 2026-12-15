@@ -10,6 +10,24 @@ class RoyalAudioEngine {
   private sfxEnabled = true;
   private customUrl: string | null = null;
 
+  constructor() {
+    if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+      const stopOnBackground = () => {
+        if (this.playing) {
+          this.pause();
+        }
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopOnBackground();
+        }
+      });
+      window.addEventListener('pagehide', stopOnBackground);
+      window.addEventListener('blur', stopOnBackground);
+    }
+  }
+
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
     if (!this.ctx) {

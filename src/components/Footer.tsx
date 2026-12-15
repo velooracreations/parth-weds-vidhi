@@ -1,13 +1,12 @@
 import React from 'react';
-import { RotateCcw, Shield } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 
 interface FooterProps {
   onReplayIntro: () => void;
-  onOpenAdmin: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onReplayIntro, onOpenAdmin }) => {
+export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
   const { details } = useWeddingData();
 
   return (
@@ -41,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro, onOpenAdmin }) =>
           ))}
         </div>
 
-        <div className="relative z-10 max-w-2xl mx-auto px-6 py-10 rounded-3xl border border-[#C5A46D]/60 bg-[#173B43]/75 backdrop-blur-sm shadow-2xl">
+        <div className="relative z-10 max-w-2xl mx-auto px-6 py-10 rounded-3xl royal-glass-dark">
           <p className="font-gu-serif text-lg sm:text-xl text-[#E5D2A4] mb-3">
             || શુભ લગ્ન ||
           </p>
@@ -77,21 +76,12 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro, onOpenAdmin }) =>
         </div>
       </div>
 
-      {/* Subtle Agency & Admin Bar */}
+      {/* Subtle Agency Bar */}
       <div className="bg-[#0D2126] border-t border-[#C5A46D]/30 py-5 px-4 sm:px-8">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
-          <p className="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#E5D2A4]/80">
+        <div className="max-w-6xl mx-auto flex items-center justify-center text-center">
+          <p className="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#E5D2A4]/85">
             Crafted With Love By {details.brandName}
           </p>
-
-          <button
-            type="button"
-            onClick={onOpenAdmin}
-            className="inline-flex items-center gap-1.5 text-[11px] font-display uppercase tracking-[0.18em] text-[#E5D2A4]/65 hover:text-[#E5D2A4] transition-colors cursor-pointer"
-          >
-            <Shield className="w-3.5 h-3.5" />
-            <span>Admin Portal</span>
-          </button>
         </div>
       </div>
     </footer>

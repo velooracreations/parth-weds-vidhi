@@ -28,7 +28,7 @@ export const CoupleReveal: React.FC<CoupleRevealProps> = ({ onEnter }) => {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(23,59,67,0.58)_0%,rgba(14,36,41,0.95)_80%)]" />
 
       {/* Ornate Scalloped Arch Reveal */}
-      <div className="relative z-10 max-w-2xl w-full py-10 px-6 sm:px-12 rounded-t-[200px] rounded-b-3xl border border-[#C5A46D]/75 bg-[#173B43]/75 backdrop-blur-md shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
+      <div className="relative z-10 max-w-2xl w-full py-10 px-6 sm:px-12 rounded-t-[200px] rounded-b-3xl royal-glass-dark">
         <div className="flex items-center justify-center gap-3 text-[#C5A46D] mb-4">
           <span className="h-px w-12 bg-[#C5A46D]/60" />
           <Sparkles className="w-4 h-4" />

@@ -92,7 +92,7 @@ export const Countdown: React.FC = () => {
             {boxes.map((box) => (
               <div
                 key={box.label}
-                className="relative py-6 px-4 rounded-t-full rounded-b-2xl border border-[#C5A46D]/70 bg-[#4A1424]/75 shadow-[0_14px_34px_rgba(0,0,0,0.28)] flex flex-col items-center justify-center"
+                className="relative py-6 px-4 rounded-t-full rounded-b-2xl border border-[#C5A46D]/70 bg-[#4A1424]/60 backdrop-blur-md shadow-[0_14px_34px_rgba(0,0,0,0.28)] flex flex-col items-center justify-center"
               >
                 <span className="font-display text-4xl sm:text-5xl font-bold royal-gold-text tabular-nums">
                   {String(box.value).padStart(2, '0')}

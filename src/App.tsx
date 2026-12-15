@@ -114,10 +114,7 @@ function AppRoutes() {
         <WhatsAppShare />
       </main>
 
-      <Footer
-        onReplayIntro={handleReplayIntro}
-        onOpenAdmin={() => navigateAdmin(true)}
-      />
+      <Footer onReplayIntro={handleReplayIntro} />
     </div>
   );
 }

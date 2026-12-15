@@ -72,14 +72,33 @@
   background-position: 0 0, 16px 16px;
 }
 
-/* Royal Ornamental Card Frame */
+/* Royal Ornamental Card Frame (with subtle frosted glass sheen) */
 .royal-stationery-card {
-  background-color: #FFF9EF;
-  border: 1px solid rgba(197, 164, 109, 0.55);
+  background-color: rgba(255, 249, 239, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(197, 164, 109, 0.58);
   box-shadow:
-    0 20px 50px -18px rgba(73, 48, 45, 0.16),
-    inset 0 0 0 6px #FFF9EF,
+    0 20px 50px -18px rgba(73, 48, 45, 0.18),
+    inset 0 0 0 6px rgba(255, 249, 239, 0.55),
     inset 0 0 0 7px rgba(197, 164, 109, 0.38);
+}
+
+/* Luxury Frosted Glass Surface */
+.royal-glass {
+  background: rgba(255, 249, 239, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(229, 210, 164, 0.55);
+  box-shadow: 0 18px 45px -12px rgba(16, 42, 48, 0.25);
+}
+
+.royal-glass-dark {
+  background: rgba(23, 59, 67, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 164, 109, 0.55);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.42);
 }
 
 /* Deep Royal Teal Palace Frame */
