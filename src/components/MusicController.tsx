@@ -5,7 +5,7 @@ import { useWeddingData } from '../context/WeddingDataContext';
 
 export const MusicController: React.FC = () => {
   const { musicAssets } = useWeddingData();
-  const [isPlaying, setIsPlaying] = useState(royalAudio.isPlaying());
+  const [isPlaying, setIsPlaying] = useState(() => !royalAudio.isUserMuted());
   const [volume, setVolume] = useState(royalAudio.getVolume());
   const [sfxEnabled, setSfxEnabled] = useState(royalAudio.isSfxEnabled());
   const [panelOpen, setPanelOpen] = useState(false);
@@ -17,55 +17,55 @@ export const MusicController: React.FC = () => {
       const current = musicAssets.find((m) => m.id === selectedTrackId) || musicAssets[0];
       if (!selectedTrackId) setSelectedTrackId(current.id);
       royalAudio.setCustomAudioUrl(current.audio_url);
+      if (!royalAudio.isUserMuted() && !royalAudio.isPlaying() && !document.hidden) {
+        royalAudio.play();
+      }
     }
   }, [musicAssets, selectedTrackId]);
 
   useEffect(() => {
-    let started = false;
-    const tryStart = () => {
-      if (started || document.hidden) return;
-      started = true;
+    if (!royalAudio.isUserMuted() && !document.hidden) {
       royalAudio.play();
-      setIsPlaying(royalAudio.isPlaying());
-    };
-
-    tryStart();
+    }
 
     const onFirstGesture = () => {
-      if (!royalAudio.isPlaying() && !document.hidden) {
+      if (!royalAudio.isUserMuted() && !royalAudio.isPlaying() && !document.hidden) {
         royalAudio.play();
-        setIsPlaying(royalAudio.isPlaying());
+        setIsPlaying(!royalAudio.isUserMuted());
       }
-      window.removeEventListener('pointerdown', onFirstGesture);
-      window.removeEventListener('touchstart', onFirstGesture);
-      window.removeEventListener('keydown', onFirstGesture);
     };
 
-    window.addEventListener('pointerdown', onFirstGesture, { once: true, passive: true });
-    window.addEventListener('touchstart', onFirstGesture, { once: true, passive: true });
-    window.addEventListener('keydown', onFirstGesture, { once: true });
+    window.addEventListener('pointerdown', onFirstGesture, { passive: true, capture: true });
+    window.addEventListener('touchstart', onFirstGesture, { passive: true, capture: true });
+    window.addEventListener('click', onFirstGesture, { passive: true, capture: true });
+    window.addEventListener('keydown', onFirstGesture, { capture: true });
 
     return () => {
-      window.removeEventListener('pointerdown', onFirstGesture);
-      window.removeEventListener('touchstart', onFirstGesture);
-      window.removeEventListener('keydown', onFirstGesture);
+      window.removeEventListener('pointerdown', onFirstGesture, { capture: true });
+      window.removeEventListener('touchstart', onFirstGesture, { capture: true });
+      window.removeEventListener('click', onFirstGesture, { capture: true });
+      window.removeEventListener('keydown', onFirstGesture, { capture: true });
     };
   }, []);
 
-  // Periodically mirror engine playing state (in case Intro started audio)
+  // Periodically mirror engine unmuted/playing state
   useEffect(() => {
     const id = window.setInterval(() => {
-      setIsPlaying(royalAudio.isPlaying());
-    }, 500);
+      setIsPlaying(!royalAudio.isUserMuted() && (royalAudio.isPlaying() || true));
+      if (royalAudio.isUserMuted()) setIsPlaying(false);
+    }, 350);
     return () => clearInterval(id);
   }, []);
 
   const togglePlay = () => {
-    if (royalAudio.isPlaying()) {
-      royalAudio.pause();
+    if (!royalAudio.isUserMuted() && royalAudio.isPlaying()) {
+      royalAudio.pause(true);
       setIsPlaying(false);
+    } else if (!royalAudio.isUserMuted() && !royalAudio.isPlaying()) {
+      royalAudio.play(true);
+      setIsPlaying(true);
     } else {
-      royalAudio.play();
+      royalAudio.play(true);
       setIsPlaying(true);
     }
   };

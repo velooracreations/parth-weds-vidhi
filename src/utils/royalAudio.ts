@@ -8,6 +8,7 @@ class RoyalAudioEngine {
   private playing = false;
   private volume = 0.5;
   private sfxEnabled = true;
+  private userMuted = false;
   private customUrl: string | null = null;
 
   constructor() {
@@ -97,8 +98,15 @@ class RoyalAudioEngine {
     return this.playing;
   }
 
-  public play() {
-    if (this.playing) return;
+  public isUserMuted() {
+    return this.userMuted;
+  }
+
+  public play(fromUserAction = false) {
+    if (fromUserAction) {
+      this.userMuted = false;
+    }
+    if (this.userMuted || this.playing) return;
 
     if (this.customUrl && !this.customUrl.startsWith('synth://')) {
       try {
@@ -106,10 +114,11 @@ class RoyalAudioEngine {
           this.externalAudio = new Audio(this.customUrl);
           this.externalAudio.loop = true;
         }
+        this.externalAudio.muted = false;
         this.externalAudio.volume = this.volume;
         this.playing = true;
         void this.externalAudio.play().catch(() => {
-          // Autoplay blocked by browser before user gesture — reset flag so first tap starts Wedding.mp3
+          // Autoplay blocked by browser before user gesture — reset playing so first tap starts Wedding.mp3
           this.playing = false;
         });
         return;
@@ -123,7 +132,10 @@ class RoyalAudioEngine {
     this.startRomanticBollywoodSynth();
   }
 
-  public pause() {
+  public pause(fromUserAction = false) {
+    if (fromUserAction) {
+      this.userMuted = true;
+    }
     this.playing = false;
     if (this.externalAudio) {
       this.externalAudio.pause();

@@ -17,7 +17,14 @@ type SceneStep = 1 | 2 | 3 | 4 | 5;
 export const PalaceIntro: React.FC<PalaceIntroProps> = ({ onComplete }) => {
   const [scene, setScene] = useState<SceneStep>(1);
   const [doorsOpen, setDoorsOpen] = useState(false);
-  const [musicEnabled, setMusicEnabled] = useState(false);
+  const [musicEnabled, setMusicEnabled] = useState(() => !royalAudio.isUserMuted());
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setMusicEnabled(!royalAudio.isUserMuted());
+    }, 300);
+    return () => clearInterval(id);
+  }, []);
 
   const finishIntro = useCallback(() => {
     try {
@@ -71,11 +78,11 @@ export const PalaceIntro: React.FC<PalaceIntroProps> = ({ onComplete }) => {
 
   const toggleMusic = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (royalAudio.isPlaying()) {
-      royalAudio.pause();
+    if (royalAudio.isPlaying() || !royalAudio.isUserMuted()) {
+      royalAudio.pause(true);
       setMusicEnabled(false);
     } else {
-      royalAudio.play();
+      royalAudio.play(true);
       setMusicEnabled(true);
     }
   };
