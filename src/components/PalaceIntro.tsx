@@ -6,6 +6,7 @@ import { RoyalBaraat } from './RoyalBaraat';
 import { CoupleReveal } from './CoupleReveal';
 import { RoyalAtmosphere } from './RoyalAtmosphere';
 import { royalAudio } from '../utils/royalAudio';
+import { useWeddingData } from '../context/WeddingDataContext';
 import { Volume2, VolumeX, SkipForward } from 'lucide-react';
 
 interface PalaceIntroProps {
@@ -15,16 +16,22 @@ interface PalaceIntroProps {
 type SceneStep = 1 | 2 | 3 | 4 | 5;
 
 export const PalaceIntro: React.FC<PalaceIntroProps> = ({ onComplete }) => {
+  const { musicAssets } = useWeddingData();
   const [scene, setScene] = useState<SceneStep>(1);
   const [doorsOpen, setDoorsOpen] = useState(false);
   const [musicEnabled, setMusicEnabled] = useState(() => !royalAudio.isUserMuted());
 
   useEffect(() => {
+    const trackUrl = musicAssets[0]?.audio_url || '/assets/music/Wedding.mp3';
+    royalAudio.setCustomAudioUrl(trackUrl);
+    if (!royalAudio.isUserMuted() && !document.hidden) {
+      royalAudio.play();
+    }
     const id = window.setInterval(() => {
       setMusicEnabled(!royalAudio.isUserMuted());
     }, 300);
     return () => clearInterval(id);
-  }, []);
+  }, [musicAssets]);
 
   const finishIntro = useCallback(() => {
     try {
