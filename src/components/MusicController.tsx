@@ -11,7 +11,7 @@ export const MusicController: React.FC = () => {
   const [panelOpen, setPanelOpen] = useState(false);
   const [selectedTrackId, setSelectedTrackId] = useState<string>('');
 
-  // Sync active CMS music asset
+  // Sync active CMS music asset and start playback automatically on load (with first-gesture fallback for mobile browsers)
   useEffect(() => {
     if (musicAssets.length > 0) {
       const current = musicAssets.find((m) => m.id === selectedTrackId) || musicAssets[0];
@@ -19,6 +19,38 @@ export const MusicController: React.FC = () => {
       royalAudio.setCustomAudioUrl(current.audio_url);
     }
   }, [musicAssets, selectedTrackId]);
+
+  useEffect(() => {
+    let started = false;
+    const tryStart = () => {
+      if (started || document.hidden) return;
+      started = true;
+      royalAudio.play();
+      setIsPlaying(royalAudio.isPlaying());
+    };
+
+    tryStart();
+
+    const onFirstGesture = () => {
+      if (!royalAudio.isPlaying() && !document.hidden) {
+        royalAudio.play();
+        setIsPlaying(royalAudio.isPlaying());
+      }
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('touchstart', onFirstGesture);
+      window.removeEventListener('keydown', onFirstGesture);
+    };
+
+    window.addEventListener('pointerdown', onFirstGesture, { once: true, passive: true });
+    window.addEventListener('touchstart', onFirstGesture, { once: true, passive: true });
+    window.addEventListener('keydown', onFirstGesture, { once: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('touchstart', onFirstGesture);
+      window.removeEventListener('keydown', onFirstGesture);
+    };
+  }, []);
 
   // Periodically mirror engine playing state (in case Intro started audio)
   useEffect(() => {

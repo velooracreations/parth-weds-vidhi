@@ -24,7 +24,6 @@ class RoyalAudioEngine {
         }
       });
       window.addEventListener('pagehide', stopOnBackground);
-      window.addEventListener('blur', stopOnBackground);
     }
   }
 
