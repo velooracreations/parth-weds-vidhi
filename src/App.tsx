@@ -1,4 +1,6 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WeddingDataProvider } from './context/WeddingDataContext';
 import { PalaceIntro } from './components/PalaceIntro';
 import { Navbar } from './components/Navbar';
@@ -29,15 +31,38 @@ function AppRoutes() {
 
   const [introReplayCount, setIntroReplayCount] = useState(0);
 
+  const mainRef = useRef<HTMLElement>(null);
+
   const [introDone, setIntroDone] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    if (window.location.pathname === '/admin' || window.location.hash === '#/admin') return true;
-    try {
-      return sessionStorage.getItem('pv_royal_intro_done') === '1';
-    } catch {
-      return false;
-    }
+    return window.location.pathname === '/admin' || window.location.hash === '#/admin';
   });
+
+  useEffect(() => {
+    if (!introDone || isAdminRoute || !mainRef.current) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      const sections = gsap.utils.toArray<HTMLElement>('main > section:not(#home)');
+      sections.forEach((sec) => {
+        gsap.fromTo(
+          sec,
+          { opacity: 0, y: 36 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.85,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+      });
+    }, mainRef);
+    return () => ctx.revert();
+  }, [introDone, isAdminRoute]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -100,7 +125,7 @@ function AppRoutes() {
       <Navbar />
       <MusicController />
 
-      <main>
+      <main ref={mainRef}>
         <HeroSection />
         <Countdown />
         <OurStory />
