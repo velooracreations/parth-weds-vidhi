@@ -15,17 +15,30 @@ export const WeddingTimeline: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const items = gsap.utils.toArray<HTMLElement>('.ceremony-scroll-item');
-      items.forEach((item) => {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      if (!containerRef.current) return;
+      const items = gsap.utils.toArray<HTMLElement>('.ceremony-scroll-item', containerRef.current);
+      items.forEach((item, idx) => {
+        const fromRotateY = idx % 2 === 0 ? -13 : 13;
         gsap.fromTo(
           item,
-          { opacity: 0, y: 28 },
+          {
+            opacity: 0.2,
+            y: 42,
+            scale: 0.91,
+            rotateX: 9,
+            rotateY: fromRotateY,
+            transformPerspective: 1100,
+          },
           {
             opacity: 1,
             y: 0,
-            duration: 0.7,
-            ease: 'power2.out',
+            scale: 1,
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.9,
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: item,
               start: 'top 88%',
@@ -34,9 +47,9 @@ export const WeddingTimeline: React.FC = () => {
           }
         );
       });
-    }, containerRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [events]);
 
   const day1Events = events.filter((e) => e.day_group === 'day1');

@@ -208,6 +208,33 @@
   animation: diyaGlow 3.6s ease-in-out infinite;
 }
 
+/* Hollywood 3D Cinema Stage & Anamorphic Light Effects */
+.cinema-stage {
+  perspective: 1650px;
+  perspective-origin: 50% 42%;
+}
+
+.cinema-scene {
+  transform-style: preserve-3d;
+  transform-origin: 50% 45%;
+  will-change: transform, opacity;
+}
+
+.anamorphic-flare {
+  background: radial-gradient(
+    ellipse 70% 18% at 50% 50%,
+    rgba(229, 210, 164, 0.36) 0%,
+    rgba(197, 164, 109, 0.14) 42%,
+    transparent 75%
+  );
+  filter: blur(12px);
+}
+
+.cinema-3d-badge {
+  transform: translateZ(26px);
+  transform-style: preserve-3d;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

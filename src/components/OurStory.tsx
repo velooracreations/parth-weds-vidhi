@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { invitationSourceText } from '../data/invitationContent';
 import { RoyalDivider } from './RoyalDivider';
+import { Tilt3DCard } from './Tilt3DCard';
 
 export const OurStory: React.FC = () => {
   const { details, family } = useWeddingData();
@@ -70,19 +71,23 @@ export const OurStory: React.FC = () => {
 
           {/* Engraved Union of Two Families */}
           <div className="mt-8 grid grid-cols-1 md:grid-cols-11 gap-6 items-center">
-            <div className="md:col-span-5 py-7 px-6 rounded-t-[100px] rounded-b-xl border border-[#C5A46D]/65 bg-[#FFFDF8]/85 text-center shadow-sm">
-              <span className="inline-block px-3 py-0.5 rounded-full bg-[#641E32]/10 text-[#641E32] font-display text-[10px] uppercase tracking-[0.22em] font-bold mb-2">
-                Groom • વરરાજા
-              </span>
-              <h3 className="font-gu-serif text-2xl sm:text-3xl font-bold text-[#641E32]">
-                {family.groomLineage.name}
-              </h3>
-              <p className="font-gu-sans text-xs font-semibold text-[#8F6B35] mt-2">
-                {family.groomLineage.origin}
-              </p>
-              <p className="font-gu-sans text-sm text-[#49302D] mt-2 leading-relaxed">
-                {family.groomLineage.parents}
-              </p>
+            <div className="md:col-span-5">
+              <Tilt3DCard intensity={7} className="rounded-t-[100px] rounded-b-xl">
+                <div className="py-7 px-6 rounded-t-[100px] rounded-b-xl border border-[#C5A46D]/65 bg-[#FFFDF8]/85 text-center shadow-sm">
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-[#641E32]/10 text-[#641E32] font-display text-[10px] uppercase tracking-[0.22em] font-bold mb-2">
+                    Groom • વરરાજા
+                  </span>
+                  <h3 className="font-gu-serif text-2xl sm:text-3xl font-bold text-[#641E32]">
+                    {family.groomLineage.name}
+                  </h3>
+                  <p className="font-gu-sans text-xs font-semibold text-[#8F6B35] mt-2">
+                    {family.groomLineage.origin}
+                  </p>
+                  <p className="font-gu-sans text-sm text-[#49302D] mt-2 leading-relaxed">
+                    {family.groomLineage.parents}
+                  </p>
+                </div>
+              </Tilt3DCard>
             </div>
 
             <div className="md:col-span-1 flex flex-col items-center justify-center">
@@ -91,19 +96,23 @@ export const OurStory: React.FC = () => {
               </div>
             </div>
 
-            <div className="md:col-span-5 py-7 px-6 rounded-t-[100px] rounded-b-xl border border-[#C5A46D]/65 bg-[#FFFDF8]/85 text-center shadow-sm">
-              <span className="inline-block px-3 py-0.5 rounded-full bg-[#641E32]/10 text-[#641E32] font-display text-[10px] uppercase tracking-[0.22em] font-bold mb-2">
-                Bride • કન્યા
-              </span>
-              <h3 className="font-gu-serif text-2xl sm:text-3xl font-bold text-[#641E32]">
-                {family.brideLineage.name}
-              </h3>
-              <p className="font-gu-sans text-xs font-semibold text-[#8F6B35] mt-2">
-                {family.brideLineage.origin}
-              </p>
-              <p className="font-gu-sans text-sm text-[#49302D] mt-2 leading-relaxed">
-                {family.brideLineage.parents}
-              </p>
+            <div className="md:col-span-5">
+              <Tilt3DCard intensity={7} className="rounded-t-[100px] rounded-b-xl">
+                <div className="py-7 px-6 rounded-t-[100px] rounded-b-xl border border-[#C5A46D]/65 bg-[#FFFDF8]/85 text-center shadow-sm">
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-[#641E32]/10 text-[#641E32] font-display text-[10px] uppercase tracking-[0.22em] font-bold mb-2">
+                    Bride • કન્યા
+                  </span>
+                  <h3 className="font-gu-serif text-2xl sm:text-3xl font-bold text-[#641E32]">
+                    {family.brideLineage.name}
+                  </h3>
+                  <p className="font-gu-sans text-xs font-semibold text-[#8F6B35] mt-2">
+                    {family.brideLineage.origin}
+                  </p>
+                  <p className="font-gu-sans text-sm text-[#49302D] mt-2 leading-relaxed">
+                    {family.brideLineage.parents}
+                  </p>
+                </div>
+              </Tilt3DCard>
             </div>
           </div>
 

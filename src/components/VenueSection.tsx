@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { MapPin, Navigation } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { RoyalDivider } from './RoyalDivider';
+import { Tilt3DCard } from './Tilt3DCard';
 
 export const VenueSection: React.FC = () => {
   const { venues } = useWeddingData();
@@ -37,8 +38,13 @@ export const VenueSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.7, delay: idx * 0.12 }}
-                className="rounded-t-[110px] rounded-b-3xl bg-[#FFF9EF] text-[#49302D] border-2 border-[#C5A46D] p-5 sm:p-7 shadow-[0_26px_65px_rgba(0,0,0,0.45)] flex flex-col justify-between"
+                className="flex"
               >
+                <Tilt3DCard
+                  intensity={7}
+                  className="w-full rounded-t-[110px] rounded-b-3xl"
+                >
+                  <div className="h-full rounded-t-[110px] rounded-b-3xl bg-[#FFF9EF] text-[#49302D] border-2 border-[#C5A46D] p-5 sm:p-7 shadow-[0_26px_65px_rgba(0,0,0,0.45)] flex flex-col justify-between">
                 <div>
                   <div className="mb-5 rounded-t-[90px] rounded-b-xl overflow-hidden border border-[#C5A46D]/70 shadow-md bg-[#173B43]">
                     <img
@@ -74,17 +80,19 @@ export const VenueSection: React.FC = () => {
                   <p className="mt-1 text-xs text-[#49302D]/75">{venue.address_english}</p>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-[#E8DCC8]">
-                  <a
-                    href={venue.maps_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-full royal-gold-foil text-[#2C1814] font-display text-xs font-bold tracking-[0.18em] uppercase shadow-md hover:brightness-105 transition-all"
-                  >
-                    <Navigation className="w-4 h-4" />
-                    <span>Get Directions</span>
-                  </a>
-                </div>
+                  <div className="mt-6 pt-5 border-t border-[#E8DCC8]">
+                    <a
+                      href={venue.maps_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-full royal-gold-foil text-[#2C1814] font-display text-xs font-bold tracking-[0.18em] uppercase shadow-md hover:brightness-105 transition-all"
+                    >
+                      <Navigation className="w-4 h-4" />
+                      <span>Get Directions</span>
+                    </a>
+                  </div>
+                  </div>
+                </Tilt3DCard>
               </motion.div>
             );
           })}

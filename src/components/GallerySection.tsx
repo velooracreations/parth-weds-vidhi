@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { RoyalDivider } from './RoyalDivider';
+import { Tilt3DCard } from './Tilt3DCard';
 
 export const GallerySection: React.FC = () => {
   const { gallery } = useWeddingData();
@@ -94,34 +95,37 @@ export const GallerySection: React.FC = () => {
         {/* Curated Masonry Exhibition */}
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
           {visibleGallery.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => openLightbox(idx)}
-              className="group relative block w-full break-inside-avoid rounded-2xl overflow-hidden border-2 border-[#C5A46D]/70 bg-[#173B43] shadow-lg hover:shadow-2xl transition-all duration-300 text-left cursor-pointer"
-            >
-              <div className="overflow-hidden bg-[#173B43]">
-                <img
-                  src={item.image_url}
-                  alt={item.title}
-                  loading="lazy"
-                  width={800}
-                  height={600}
-                  className="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                />
-              </div>
-              <div className="p-4 bg-[#FFFDF8] border-t border-[#C5A46D]/40 flex items-center justify-between gap-3">
-                <div>
-                  <p className="font-gu-serif text-sm font-bold text-[#641E32]">
-                    {item.title_gujarati || item.title}
-                  </p>
-                  <p className="text-[11px] font-display uppercase tracking-wider text-[#8F6B35]">
-                    {item.title}
-                  </p>
-                </div>
-                <ZoomIn className="w-4 h-4 text-[#641E32] shrink-0" />
-              </div>
-            </button>
+            <div key={item.id} className="break-inside-avoid">
+              <Tilt3DCard intensity={6} className="rounded-2xl">
+                <button
+                  type="button"
+                  onClick={() => openLightbox(idx)}
+                  className="group relative block w-full rounded-2xl overflow-hidden border-2 border-[#C5A46D]/70 bg-[#173B43] shadow-lg hover:shadow-2xl transition-all duration-300 text-left cursor-pointer"
+                >
+                  <div className="overflow-hidden bg-[#173B43]">
+                    <img
+                      src={item.image_url}
+                      alt={item.title}
+                      loading="lazy"
+                      width={800}
+                      height={600}
+                      className="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-4 bg-[#FFFDF8] border-t border-[#C5A46D]/40 flex items-center justify-between gap-3">
+                    <div>
+                      <p className="font-gu-serif text-sm font-bold text-[#641E32]">
+                        {item.title_gujarati || item.title}
+                      </p>
+                      <p className="text-[11px] font-display uppercase tracking-wider text-[#8F6B35]">
+                        {item.title}
+                      </p>
+                    </div>
+                    <ZoomIn className="w-4 h-4 text-[#641E32] shrink-0" />
+                  </div>
+                </button>
+              </Tilt3DCard>
+            </div>
           ))}
         </div>
       </div>

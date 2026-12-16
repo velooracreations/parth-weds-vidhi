@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Calendar, MapPin, UtensilsCrossed } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { RoyalDivider } from './RoyalDivider';
+import { Tilt3DCard } from './Tilt3DCard';
 
 export const BhojanSection: React.FC = () => {
   const { bhojan } = useWeddingData();
@@ -32,18 +33,23 @@ export const BhojanSection: React.FC = () => {
         >
           {/* Traditional Gujarati Thali Artwork Inside Carved Gold Arch */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-md rounded-t-[160px] rounded-b-2xl p-2 bg-gradient-to-b from-[#C5A46D] via-[#E5D2A4]/80 to-[#C5A46D] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-              <div className="rounded-t-[152px] rounded-b-xl overflow-hidden bg-[#FFF9EF]">
-                <img
-                  src="/assets/illustrations/bhojan_thali.jpg"
-                  alt="Traditional Gujarati Wedding Bhojan Thali"
-                  loading="lazy"
-                  width={768}
-                  height={1024}
-                  className="w-full h-[410px] sm:h-[460px] object-cover"
-                />
+            <Tilt3DCard
+              intensity={8}
+              className="w-full max-w-md rounded-t-[160px] rounded-b-2xl"
+            >
+              <div className="w-full rounded-t-[160px] rounded-b-2xl p-2 bg-gradient-to-b from-[#C5A46D] via-[#E5D2A4]/80 to-[#C5A46D] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+                <div className="rounded-t-[152px] rounded-b-xl overflow-hidden bg-[#FFF9EF]">
+                  <img
+                    src="/assets/illustrations/bhojan_thali.jpg"
+                    alt="Traditional Gujarati Wedding Bhojan Thali"
+                    loading="lazy"
+                    width={768}
+                    height={1024}
+                    className="w-full h-[410px] sm:h-[460px] object-cover"
+                  />
+                </div>
               </div>
-            </div>
+            </Tilt3DCard>
           </div>
 
           {/* Verbatim Reception & Bhojan Content from Photo 6 */}

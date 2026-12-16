@@ -18,6 +18,7 @@ import { WhatsAppShare } from './components/WhatsAppShare';
 import { MusicController } from './components/MusicController';
 import { Footer } from './components/Footer';
 import { ScrollProgress } from './components/ScrollProgress';
+import { CinematicDirector } from './components/CinematicDirector';
 
 const AdminDashboard = lazy(() =>
   import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
@@ -41,27 +42,60 @@ function AppRoutes() {
   useEffect(() => {
     if (!introDone || isAdminRoute || !mainRef.current) return;
     gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
+
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
       const sections = gsap.utils.toArray<HTMLElement>('main > section:not(#home)');
       sections.forEach((sec) => {
+        sec.classList.add('cinema-scene');
+
+        // Hollywood 3D Dolly-In & Focal Pull as scene enters center screen
         gsap.fromTo(
           sec,
-          { opacity: 0, y: 36 },
+          {
+            opacity: 0.38,
+            scale: 0.92,
+            rotateX: 7,
+            y: 44,
+          },
           {
             opacity: 1,
+            scale: 1,
+            rotateX: 0,
             y: 0,
-            duration: 0.85,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: sec,
-              start: 'top 86%',
-              once: true,
+              start: 'top 95%',
+              end: 'top 34%',
+              scrub: 0.75,
+            },
+          }
+        );
+
+        // Smooth 3D Depth Recession as completed scene glides above the lens
+        gsap.fromTo(
+          sec,
+          { scale: 1, rotateX: 0, opacity: 1 },
+          {
+            scale: 0.955,
+            rotateX: -3.5,
+            opacity: 0.72,
+            ease: 'none',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: sec,
+              start: 'bottom 34%',
+              end: 'bottom -12%',
+              scrub: 0.75,
             },
           }
         );
       });
-    }, mainRef);
-    return () => ctx.revert();
+    });
+
+    ScrollTrigger.refresh();
+    return () => mm.revert();
   }, [introDone, isAdminRoute]);
 
   useEffect(() => {
@@ -124,8 +158,9 @@ function AppRoutes() {
 
       <Navbar />
       <MusicController />
+      <CinematicDirector active={introDone && !isAdminRoute} />
 
-      <main ref={mainRef}>
+      <main ref={mainRef} className="cinema-stage">
         <HeroSection />
         <Countdown />
         <OurStory />

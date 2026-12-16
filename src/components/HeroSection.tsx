@@ -1,18 +1,93 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 import { CalendarPlus, ChevronDown, ScrollText } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { downloadIcsFile } from '../utils/calendar';
 import { RoyalAtmosphere } from './RoyalAtmosphere';
+import { Tilt3DCard } from './Tilt3DCard';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export const HeroSection: React.FC = () => {
   const { details } = useWeddingData();
-  const [scrollY, setScrollY] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
+  const bgLayerRef = useRef<HTMLDivElement>(null);
+  const archLayerRef = useRef<HTMLDivElement>(null);
+  const titleLayerRef = useRef<HTMLDivElement>(null);
+  const flareRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      if (!heroRef.current) return;
+
+      if (bgLayerRef.current) {
+        gsap.to(bgLayerRef.current, {
+          scale: 1.22,
+          yPercent: 14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.65,
+          },
+        });
+      }
+
+      if (archLayerRef.current) {
+        gsap.to(archLayerRef.current, {
+          y: -36,
+          rotateY: -8,
+          rotateX: 4,
+          scale: 1.04,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.65,
+          },
+        });
+      }
+
+      if (titleLayerRef.current) {
+        gsap.to(titleLayerRef.current, {
+          y: -52,
+          scale: 0.96,
+          opacity: 0.45,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.65,
+          },
+        });
+      }
+
+      if (flareRef.current) {
+        gsap.fromTo(
+          flareRef.current,
+          { scaleX: 0.75, opacity: 0.45 },
+          {
+            scaleX: 1.45,
+            opacity: 0.9,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.65,
+            },
+          }
+        );
+      }
+    });
+
+    return () => mm.revert();
   }, []);
 
   const handleSaveDate = () => {
@@ -33,15 +108,14 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section
+      ref={heroRef}
       id="home"
-      className="relative min-h-screen flex flex-col justify-between items-center pt-20 pb-8 px-4 sm:px-6 overflow-hidden bg-[#173B43]"
+      className="relative min-h-screen flex flex-col justify-between items-center pt-20 pb-8 px-4 sm:px-6 overflow-hidden bg-[#173B43] cinema-stage"
     >
-      {/* Background: Royal Palace with Subtle Golden-Hour Parallax */}
+      {/* Background: Royal Palace with Scrubbed Hollywood Dolly-Zoom Parallax */}
       <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          transform: `translate3d(0, ${Math.min(scrollY * 0.12, 65)}px, 0)`,
-        }}
+        ref={bgLayerRef}
+        className="absolute inset-0 pointer-events-none will-change-transform"
       >
         <img
           src="/assets/palace/palace_entrance.jpg"
@@ -52,13 +126,24 @@ export const HeroSection: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-[#102A30]/85 via-[#173B43]/60 to-[#102A30]" />
       </div>
 
+      {/* Hollywood Anamorphic Golden Lens Flare */}
+      <div
+        ref={flareRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110vw] h-40 anamorphic-flare will-change-transform"
+      />
+
       {/* Living Royal Petals & Golden Dust Embers */}
       <RoyalAtmosphere variant="gold-petals" />
 
       <div className="h-2" aria-hidden="true" />
 
       {/* Main Hero Grid sized cleanly for above-the-fold desktop & mobile */}
-      <div className="relative z-10 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto">
+      <div
+        ref={archLayerRef}
+        className="relative z-10 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto will-change-transform"
+        style={{ transformStyle: 'preserve-3d' }}
+      >
         {/* Carved Jharokha Arch Framing the Decorated Elephant Procession */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -66,31 +151,37 @@ export const HeroSection: React.FC = () => {
           transition={{ duration: 0.9, ease: 'easeOut' }}
           className="lg:col-span-6 order-2 lg:order-1 flex justify-center"
         >
-          <div className="relative max-w-[330px] sm:max-w-[360px] xl:max-w-[390px] w-full rounded-t-[165px] rounded-b-2xl p-2 bg-gradient-to-b from-[#C5A46D] via-[#E5D2A4]/85 to-[#C5A46D] shadow-[0_28px_70px_rgba(0,0,0,0.6)]">
-            <div className="rounded-t-[158px] rounded-b-xl overflow-hidden bg-[#173B43] border border-[#641E32]/40">
-              <img
-                src="/assets/illustrations/royal_baraat.jpg"
-                alt="Parth and Vidhi Royal Elephant Baraat Procession"
-                width={780}
-                height={1040}
-                className="w-full max-h-[420px] xl:max-h-[470px] object-cover"
-              />
+          <Tilt3DCard
+            intensity={9}
+            className="max-w-[330px] sm:max-w-[360px] xl:max-w-[390px] w-full rounded-t-[165px] rounded-b-2xl"
+          >
+            <div className="relative w-full rounded-t-[165px] rounded-b-2xl p-2 bg-gradient-to-b from-[#C5A46D] via-[#E5D2A4]/85 to-[#C5A46D] shadow-[0_28px_70px_rgba(0,0,0,0.6)]">
+              <div className="rounded-t-[158px] rounded-b-xl overflow-hidden bg-[#173B43] border border-[#641E32]/40">
+                <img
+                  src="/assets/illustrations/royal_baraat.jpg"
+                  alt="Parth and Vidhi Royal Elephant Baraat Procession"
+                  width={780}
+                  height={1040}
+                  className="w-full max-h-[420px] xl:max-h-[470px] object-cover"
+                />
+              </div>
+              <div className="mt-2 py-2 px-4 rounded-lg bg-[#641E32] border border-[#C5A46D]/70 text-center cinema-3d-badge shadow-lg">
+                <p className="font-gu-serif text-sm sm:text-base text-[#E5D2A4]">
+                  {details.groomGujarati} &nbsp;સંગ&nbsp; {details.brideGujarati}
+                </p>
+              </div>
             </div>
-            <div className="mt-2 py-2 px-4 rounded-lg bg-[#641E32] border border-[#C5A46D]/70 text-center">
-              <p className="font-gu-serif text-sm sm:text-base text-[#E5D2A4]">
-                {details.groomGujarati} &nbsp;સંગ&nbsp; {details.brideGujarati}
-              </p>
-            </div>
-          </div>
+          </Tilt3DCard>
         </motion.div>
 
         {/* Royal Typography & Actions */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.9, ease: 'easeOut' }}
-          className="lg:col-span-6 order-1 lg:order-2 text-center lg:text-left"
-        >
+        <div ref={titleLayerRef} className="lg:col-span-6 order-1 lg:order-2 will-change-transform">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15, duration: 0.9, ease: 'easeOut' }}
+            className="text-center lg:text-left"
+          >
           <p className="font-gu-serif text-base sm:text-lg text-[#E5D2A4] mb-2">
             || શ્રી ગણેશાય નમોસ્તુભ્યમ્ ||
           </p>
@@ -141,7 +232,8 @@ export const HeroSection: React.FC = () => {
               <span>Save The Date</span>
             </button>
           </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
 
       {/* Scroll Indicator */}
