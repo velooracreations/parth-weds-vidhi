@@ -30,6 +30,25 @@ interface WeddingDataContextValue {
   refreshWeddingData: () => Promise<void>;
 }
 
+const normalizeMandirText = (text?: string | null) =>
+  typeof text === 'string'
+    ? text
+        .replace(/વાઘીશ મંદિર/g, 'વારાહી મંદિર')
+        .replace(/Vaghish Mandir/g, 'Varahi Mandir')
+        .replace(/Vaghish\+Mandir/g, 'Varahi+Mandir')
+    : text;
+
+const normalizeRecordMandir = <T extends Record<string, unknown>>(obj: T): T => {
+  const out = { ...obj };
+  for (const key of Object.keys(out)) {
+    const val = out[key];
+    if (typeof val === 'string') {
+      (out as Record<string, unknown>)[key] = normalizeMandirText(val);
+    }
+  }
+  return out;
+};
+
 const WeddingDataContext = createContext<WeddingDataContextValue | undefined>(undefined);
 
 export const WeddingDataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -64,24 +83,28 @@ export const WeddingDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
       if (!eventsRes.error && eventsRes.data && eventsRes.data.length > 0) {
         setEvents(
-          eventsRes.data.map((row, idx) => ({
-            ...defaultWeddingEvents[idx % defaultWeddingEvents.length],
-            ...row,
-          }))
+          eventsRes.data.map((row, idx) =>
+            normalizeRecordMandir({
+              ...defaultWeddingEvents[idx % defaultWeddingEvents.length],
+              ...row,
+            })
+          )
         );
       }
 
       if (!venuesRes.error && venuesRes.data && venuesRes.data.length > 0) {
         setVenues(
-          venuesRes.data.map((row, idx) => ({
-            ...defaultVenues[idx % defaultVenues.length],
-            ...row,
-          }))
+          venuesRes.data.map((row, idx) =>
+            normalizeRecordMandir({
+              ...defaultVenues[idx % defaultVenues.length],
+              ...row,
+            })
+          )
         );
       }
 
       if (!galleryRes.error && galleryRes.data && galleryRes.data.length > 0) {
-        setGallery(galleryRes.data as GalleryItem[]);
+        setGallery(galleryRes.data.map((row) => normalizeRecordMandir(row as GalleryItem)));
       }
 
       if (!musicRes.error && musicRes.data && musicRes.data.length > 0) {
