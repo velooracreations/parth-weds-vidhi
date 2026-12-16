@@ -19,12 +19,12 @@ export const defaultVenues: VenueItem[] = [
     sort_order: 2,
     label_gujarati: 'લગ્ન સ્થળ',
     label_english: 'Venue 02 • Sacred Wedding & Hast Melap',
-    name_gujarati: 'વાઘીશ મંદિર, તળાજા.',
-    name_english: 'Vaghish Mandir, Talaja',
-    address_gujarati: 'વાઘીશ મંદિર,\nતળાજા.',
-    address_english: 'Vaghish Mandir, Talaja, Dist. Bhavnagar, Gujarat',
+    name_gujarati: 'વારાહી મંદિર, તળાજા.',
+    name_english: 'Varahi Mandir, Talaja',
+    address_gujarati: 'વારાહી મંદિર,\nતળાજા.',
+    address_english: 'Varahi Mandir, Talaja, Dist. Bhavnagar, Gujarat',
     maps_url:
-      'https://www.google.com/maps/search/?api=1&query=Vaghish+Mandir+Talaja+Bhavnagar+Gujarat',
+      'https://www.google.com/maps/search/?api=1&query=Varahi+Mandir+Talaja+Bhavnagar+Gujarat',
     illustration_type: 'temple',
   },
 ];

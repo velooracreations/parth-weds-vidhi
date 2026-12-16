@@ -19,8 +19,8 @@ export const HeroSection: React.FC = () => {
     downloadIcsFile({
       title: 'Parth Weds Vidhi — Royal Gujarati Wedding (Hast Melap)',
       description:
-        'Celebrate the royal wedding of Parth and Vidhi. Ceremonies on 27 Jan 2027 at Bandhan Party Plot, Sihor; Hast Melap on 28 Jan 2027 (12:35 PM) at Vaghish Mandir, Talaja; Bhojan Samarambh on 29 Jan 2027 at Sihor.',
-      location: 'Vaghish Mandir, Talaja & Bandhan Party Plot, Sihor, Bhavnagar',
+        'Celebrate the royal wedding of Parth and Vidhi. Ceremonies on 27 Jan 2027 at Bandhan Party Plot, Sihor; Hast Melap on 28 Jan 2027 (12:35 PM) at Varahi Mandir, Talaja; Bhojan Samarambh on 29 Jan 2027 at Sihor.',
+      location: 'Varahi Mandir, Talaja & Bandhan Party Plot, Sihor, Bhavnagar',
       startDate: '20270128T070500Z',
       endDate: '20270128T093500Z',
     });

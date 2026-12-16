@@ -108,7 +108,7 @@ export const OurStory: React.FC = () => {
           </div>
 
           <p className="mt-9 text-center font-gu-sans text-sm sm:text-base text-[#49302D] max-w-3xl mx-auto leading-loose">
-            {invitationSourceText.mainCard.closingInvitationParagraph}
+            આ શુભ લગ્ન સંવત ૨૦૮૩ પોષ વદ-૭ ને ગુરૂવાર, તા. ૨૮-૦૧-૨૦૨૭ ના શુભદિને નિર્ધાર્યા છે. તો આ શુભ પ્રસંગે રેશમની ગાંઠે વેદોક્ત મંત્ર સાથે અગ્નિ ની સાક્ષીએ ચોરી નાં ચાર ફેરા ફરી વિધાતાએ ઘડેલી ઘડી નવદંપતિને અંતરના શુભ આશિષ આપવા પધારી શોભામાં અભી વૃધ્ધી કરશોજી
           </p>
         </motion.div>
       </div>

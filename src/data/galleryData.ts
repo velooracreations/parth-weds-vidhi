@@ -31,8 +31,8 @@ export const defaultGalleryData: GalleryItem[] = [
   {
     id: 'art-4',
     sort_order: 4,
-    title: 'Vaghish Mandir, Talaja',
-    title_gujarati: 'લગ્ન સ્થળ: વાઘીશ મંદિર, તળાજા',
+    title: 'Varahi Mandir, Talaja',
+    title_gujarati: 'લગ્ન સ્થળ: વારાહી મંદિર, તળાજા',
     category: 'royal-artwork',
     image_url: '/assets/illustrations/vaghish_mandir.jpg',
     is_active: true,
