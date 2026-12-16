@@ -18,18 +18,37 @@ export const WeddingTimeline: React.FC = () => {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       if (!containerRef.current) return;
+
+      const spines = gsap.utils.toArray<HTMLElement>('.timeline-gold-spine', containerRef.current);
+      spines.forEach((spine) => {
+        gsap.fromTo(
+          spine,
+          { scaleY: 0, transformOrigin: 'top center' },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: spine,
+              start: 'top 80%',
+              end: 'bottom 55%',
+              scrub: 0.6,
+            },
+          }
+        );
+      });
+
       const items = gsap.utils.toArray<HTMLElement>('.ceremony-scroll-item', containerRef.current);
       items.forEach((item, idx) => {
-        const fromRotateY = idx % 2 === 0 ? -13 : 13;
+        const fromRotateY = idx % 2 === 0 ? -30 : 30;
         gsap.fromTo(
           item,
           {
-            opacity: 0.2,
-            y: 42,
-            scale: 0.91,
-            rotateX: 9,
+            opacity: 0.25,
+            y: 55,
+            scale: 0.82,
+            rotateX: 18,
             rotateY: fromRotateY,
-            transformPerspective: 1100,
+            transformPerspective: 950,
           },
           {
             opacity: 1,
@@ -37,12 +56,12 @@ export const WeddingTimeline: React.FC = () => {
             scale: 1,
             rotateX: 0,
             rotateY: 0,
-            duration: 0.9,
-            ease: 'power3.out',
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: item,
-              start: 'top 88%',
-              once: true,
+              start: 'top 95%',
+              end: 'top 58%',
+              scrub: 0.55,
             },
           }
         );
@@ -59,7 +78,7 @@ export const WeddingTimeline: React.FC = () => {
     <div className="relative">
       {/* Central Royal Antique Gold Spine (Desktop center, Mobile left) */}
       <div
-        className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#C5A46D]/20 via-[#C5A46D] to-[#C5A46D]/20 md:-translate-x-1/2"
+        className="timeline-gold-spine absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#C5A46D]/20 via-[#C5A46D] to-[#C5A46D]/20 md:-translate-x-1/2"
         aria-hidden="true"
       />
 

@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
           ))}
         </div>
 
-        <div className="relative z-10 max-w-2xl mx-auto px-6 py-10 rounded-3xl royal-glass-dark">
+        <div className="relative z-10 max-w-2xl mx-auto px-6 py-10 rounded-3xl royal-glass-dark cinema-3d-rise">
           <p className="font-gu-serif text-lg sm:text-xl text-[#E5D2A4] mb-3">
             || શુભ લગ્ન ||
           </p>

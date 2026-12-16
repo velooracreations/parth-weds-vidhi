@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Calendar, MapPin, UtensilsCrossed } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { RoyalDivider } from './RoyalDivider';
@@ -24,15 +23,9 @@ export const BhojanSection: React.FC = () => {
           <RoyalDivider tone="gold-on-dark" label={bhojan.subHeading} />
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8 }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
-        >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Traditional Gujarati Thali Artwork Inside Carved Gold Arch */}
-          <div className="lg:col-span-5 flex justify-center">
+          <div className="lg:col-span-5 flex justify-center cinema-wing-left">
             <Tilt3DCard
               intensity={8}
               className="w-full max-w-md rounded-t-[160px] rounded-b-2xl"
@@ -53,7 +46,7 @@ export const BhojanSection: React.FC = () => {
           </div>
 
           {/* Verbatim Reception & Bhojan Content from Photo 6 */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div className="lg:col-span-7 space-y-6 text-center lg:text-left cinema-wing-right">
             <p className="font-gu-sans text-sm sm:text-base text-[#FFF9EF]/95 leading-relaxed">
               {bhojan.introText}
             </p>
@@ -115,7 +108,7 @@ export const BhojanSection: React.FC = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

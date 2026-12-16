@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { MapPin, Navigation } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { RoyalDivider } from './RoyalDivider';
@@ -32,16 +31,12 @@ export const VenueSection: React.FC = () => {
                 : '/assets/illustrations/bandhan_party_plot.jpg';
 
             return (
-              <motion.div
+              <div
                 key={venue.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.7, delay: idx * 0.12 }}
-                className="flex"
+                className={`flex ${idx % 2 === 0 ? 'cinema-wing-left' : 'cinema-wing-right'}`}
               >
                 <Tilt3DCard
-                  intensity={7}
+                  intensity={8}
                   className="w-full rounded-t-[110px] rounded-b-3xl"
                 >
                   <div className="h-full rounded-t-[110px] rounded-b-3xl bg-[#FFF9EF] text-[#49302D] border-2 border-[#C5A46D] p-5 sm:p-7 shadow-[0_26px_65px_rgba(0,0,0,0.45)] flex flex-col justify-between">
@@ -93,7 +88,7 @@ export const VenueSection: React.FC = () => {
                   </div>
                   </div>
                 </Tilt3DCard>
-              </motion.div>
+              </div>
             );
           })}
         </div>

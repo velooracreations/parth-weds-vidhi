@@ -25,45 +25,49 @@ export const HeroSection: React.FC = () => {
 
       if (bgLayerRef.current) {
         gsap.to(bgLayerRef.current, {
-          scale: 1.22,
-          yPercent: 14,
+          scale: 1.38,
+          yPercent: 18,
           ease: 'none',
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top top',
             end: 'bottom top',
-            scrub: 0.65,
+            scrub: 0.45,
           },
         });
       }
 
       if (archLayerRef.current) {
         gsap.to(archLayerRef.current, {
-          y: -36,
-          rotateY: -8,
-          rotateX: 4,
-          scale: 1.04,
+          y: -85,
+          rotateY: -24,
+          rotateX: 12,
+          scale: 0.82,
+          opacity: 0.25,
+          transformPerspective: 1000,
           ease: 'none',
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top top',
             end: 'bottom top',
-            scrub: 0.65,
+            scrub: 0.45,
           },
         });
       }
 
       if (titleLayerRef.current) {
         gsap.to(titleLayerRef.current, {
-          y: -52,
-          scale: 0.96,
-          opacity: 0.45,
+          y: -115,
+          scale: 1.18,
+          rotateX: -14,
+          opacity: 0.2,
+          transformPerspective: 1000,
           ease: 'none',
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top top',
             end: 'bottom top',
-            scrub: 0.65,
+            scrub: 0.45,
           },
         });
       }
@@ -152,8 +156,8 @@ export const HeroSection: React.FC = () => {
           className="lg:col-span-6 order-2 lg:order-1 flex justify-center"
         >
           <Tilt3DCard
-            intensity={9}
-            className="max-w-[330px] sm:max-w-[360px] xl:max-w-[390px] w-full rounded-t-[165px] rounded-b-2xl"
+            intensity={10}
+            className="max-w-[330px] sm:max-w-[360px] xl:max-w-[390px] w-full rounded-t-[165px] rounded-b-2xl animate-float-3d"
           >
             <div className="relative w-full rounded-t-[165px] rounded-b-2xl p-2 bg-gradient-to-b from-[#C5A46D] via-[#E5D2A4]/85 to-[#C5A46D] shadow-[0_28px_70px_rgba(0,0,0,0.6)]">
               <div className="rounded-t-[158px] rounded-b-xl overflow-hidden bg-[#173B43] border border-[#641E32]/40">

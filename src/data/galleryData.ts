@@ -55,33 +55,6 @@ export const defaultGalleryData: GalleryItem[] = [
     image_url: '/assets/palace/palace_entrance.jpg',
     is_active: true,
   },
-  {
-    id: 'inv-1',
-    sort_order: 7,
-    title: 'Original Kankotri Cover',
-    title_gujarati: 'મૂળ કંકોતરી કવર',
-    category: 'original-kankotri',
-    image_url: '/assets/original-invitation/01-royal-palace-cover.jpeg',
-    is_active: true,
-  },
-  {
-    id: 'inv-2',
-    sort_order: 8,
-    title: 'Shubh Vivah Front Card',
-    title_gujarati: 'શુભ વિવાહ પ્રથમ પાનું',
-    category: 'original-kankotri',
-    image_url: '/assets/original-invitation/02-shubh-vivah-front.jpeg',
-    is_active: true,
-  },
-  {
-    id: 'inv-3',
-    sort_order: 9,
-    title: 'Mangal Ruda Avasaro',
-    title_gujarati: 'મંગલ રૂડા અવસરો',
-    category: 'original-kankotri',
-    image_url: '/assets/original-invitation/03-mangal-ruda-avasaro.jpeg',
-    is_active: true,
-  },
 ];
 
 export const defaultMusicAssets: MusicAsset[] = [

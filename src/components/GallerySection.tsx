@@ -6,14 +6,10 @@ import { Tilt3DCard } from './Tilt3DCard';
 
 export const GallerySection: React.FC = () => {
   const { gallery } = useWeddingData();
-  const [activeCategory, setActiveCategory] = useState<'all' | 'royal-artwork' | 'original-kankotri'>('all');
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
 
-  const visibleGallery =
-    activeCategory === 'all'
-      ? gallery
-      : gallery.filter((item) => item.category === activeCategory);
+  const visibleGallery = gallery;
 
   const openLightbox = (idx: number) => setSelectedIndex(idx);
   const closeLightbox = () => setSelectedIndex(null);
@@ -65,37 +61,17 @@ export const GallerySection: React.FC = () => {
           <RoyalDivider tone="gold-on-ivory" label="શાહી ચિત્રો અને કંકોતરી સંગ્રહ" />
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Category Filter Header */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
-          {(
-            [
-              ['all', 'All Treasures'],
-              ['royal-artwork', 'Royal Paintings'],
-              ['original-kankotri', 'Original Kankotri'],
-            ] as const
-          ).map(([catId, label]) => (
-            <button
-              key={catId}
-              type="button"
-              onClick={() => {
-                setSelectedIndex(null);
-                setActiveCategory(catId);
-              }}
-              className={`px-5 py-2 rounded-full text-xs font-display font-bold uppercase tracking-[0.16em] transition-all cursor-pointer ${
-                activeCategory === catId
-                  ? 'bg-[#641E32] text-[#E5D2A4] shadow-md'
-                  : 'bg-[#FFF9EF] border border-[#C5A46D]/60 text-[#49302D] hover:border-[#641E32]'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+          <span className="px-5 py-2 rounded-full text-xs font-display font-bold uppercase tracking-[0.16em] bg-[#641E32] text-[#E5D2A4] shadow-md">
+            Royal Paintings &amp; Illustrations ({visibleGallery.length})
+          </span>
         </div>
 
         {/* Curated Masonry Exhibition */}
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
           {visibleGallery.map((item, idx) => (
-            <div key={item.id} className="break-inside-avoid">
+            <div key={item.id} className="break-inside-avoid cinema-3d-rise">
               <Tilt3DCard intensity={6} className="rounded-2xl">
                 <button
                   type="button"

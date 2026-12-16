@@ -50,7 +50,7 @@ export const InvitationEnvelope: React.FC = () => {
         </div>
 
         {stage !== 'opened' ? (
-          <div className="perspective-stage flex flex-col items-center justify-center py-6">
+          <div className="perspective-stage flex flex-col items-center justify-center py-6 cinema-3d-rise">
             {/* Ivory & Antique Gold Physical Envelope Seated on Royal Velvet */}
             <motion.div
               onClick={handleOpenEnvelope}

@@ -91,23 +91,24 @@ export const Countdown: React.FC = () => {
         ) : (
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
             {boxes.map((box) => (
-              <Tilt3DCard
-                key={box.label}
-                intensity={11}
-                className="rounded-t-full rounded-b-2xl"
-              >
-                <div className="relative py-6 px-4 rounded-t-full rounded-b-2xl border border-[#C5A46D]/70 bg-[#4A1424]/60 backdrop-blur-md shadow-[0_14px_34px_rgba(0,0,0,0.28)] flex flex-col items-center justify-center">
-                  <span className="font-display text-4xl sm:text-5xl font-bold royal-gold-text tabular-nums">
-                    {String(box.value).padStart(2, '0')}
-                  </span>
-                  <span className="mt-2 font-display text-[11px] font-bold tracking-[0.24em] text-[#E5D2A4]">
-                    {box.label}
-                  </span>
-                  <span className="font-gu-sans text-[11px] text-[#FFF9EF]/75 mt-0.5">
-                    {box.gu}
-                  </span>
-                </div>
-              </Tilt3DCard>
+              <div key={box.label} className="cinema-flip-tile">
+                <Tilt3DCard
+                  intensity={12}
+                  className="rounded-t-full rounded-b-2xl"
+                >
+                  <div className="relative py-6 px-4 rounded-t-full rounded-b-2xl border border-[#C5A46D]/70 bg-[#4A1424]/60 backdrop-blur-md shadow-[0_14px_34px_rgba(0,0,0,0.28)] flex flex-col items-center justify-center">
+                    <span className="font-display text-4xl sm:text-5xl font-bold royal-gold-text tabular-nums">
+                      {String(box.value).padStart(2, '0')}
+                    </span>
+                    <span className="mt-2 font-display text-[11px] font-bold tracking-[0.24em] text-[#E5D2A4]">
+                      {box.label}
+                    </span>
+                    <span className="font-gu-sans text-[11px] text-[#FFF9EF]/75 mt-0.5">
+                      {box.gu}
+                    </span>
+                  </div>
+                </Tilt3DCard>
+              </div>
             ))}
           </div>
         )}

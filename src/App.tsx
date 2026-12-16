@@ -45,49 +45,167 @@ function AppRoutes() {
 
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const sections = gsap.utils.toArray<HTMLElement>('main > section:not(#home)');
-      sections.forEach((sec) => {
-        sec.classList.add('cinema-scene');
-
-        // Hollywood 3D Dolly-In & Focal Pull as scene enters center screen
+      // 1. Cinema Title 3D Focus Pull across Section Headlines
+      const titles = gsap.utils.toArray<HTMLElement>('main > section:not(#home) h2');
+      titles.forEach((h2) => {
         gsap.fromTo(
-          sec,
+          h2,
           {
-            opacity: 0.38,
-            scale: 0.92,
-            rotateX: 7,
-            y: 44,
+            scale: 1.18,
+            rotateX: -26,
+            y: 34,
+            opacity: 0.3,
+            transformPerspective: 900,
           },
           {
-            opacity: 1,
             scale: 1,
             rotateX: 0,
             y: 0,
+            opacity: 1,
             ease: 'power2.out',
             scrollTrigger: {
-              trigger: sec,
-              start: 'top 95%',
-              end: 'top 34%',
-              scrub: 0.75,
+              trigger: h2,
+              start: 'top 96%',
+              end: 'top 72%',
+              scrub: 0.5,
             },
           }
         );
+      });
 
-        // Smooth 3D Depth Recession as completed scene glides above the lens
+      // 2. Countdown 3D Domino Dial Tiles
+      const flipTiles = gsap.utils.toArray<HTMLElement>('.cinema-flip-tile');
+      if (flipTiles.length > 0) {
         gsap.fromTo(
-          sec,
-          { scale: 1, rotateX: 0, opacity: 1 },
+          flipTiles,
           {
-            scale: 0.955,
-            rotateX: -3.5,
-            opacity: 0.72,
-            ease: 'none',
-            immediateRender: false,
+            rotateX: 48,
+            scale: 0.74,
+            y: 64,
+            opacity: 0.25,
+            transformPerspective: 850,
+          },
+          {
+            rotateX: 0,
+            scale: 1,
+            y: 0,
+            opacity: 1,
+            stagger: 0.08,
+            ease: 'power2.out',
             scrollTrigger: {
-              trigger: sec,
-              start: 'bottom 34%',
-              end: 'bottom -12%',
-              scrub: 0.75,
+              trigger: flipTiles[0],
+              start: 'top 96%',
+              end: 'top 66%',
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+
+      // 3. Sculpted 3D Theater Wings (Groom/Bride Arches, Venues, Bhojan Split)
+      gsap.utils.toArray<HTMLElement>('.cinema-wing-left').forEach((el) => {
+        gsap.fromTo(
+          el,
+          {
+            rotateY: 32,
+            rotateX: 12,
+            x: -55,
+            scale: 0.84,
+            opacity: 0.3,
+            transformPerspective: 950,
+          },
+          {
+            rotateY: 0,
+            rotateX: 0,
+            x: 0,
+            scale: 1,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 96%',
+              end: 'top 66%',
+              scrub: 0.5,
+            },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>('.cinema-wing-right').forEach((el) => {
+        gsap.fromTo(
+          el,
+          {
+            rotateY: -32,
+            rotateX: 12,
+            x: 55,
+            scale: 0.84,
+            opacity: 0.3,
+            transformPerspective: 950,
+          },
+          {
+            rotateY: 0,
+            rotateX: 0,
+            x: 0,
+            scale: 1,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 96%',
+              end: 'top 66%',
+              scrub: 0.5,
+            },
+          }
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>('.cinema-center-crest').forEach((el) => {
+        gsap.fromTo(
+          el,
+          {
+            rotateY: 180,
+            scale: 0.45,
+            opacity: 0.25,
+            transformPerspective: 800,
+          },
+          {
+            rotateY: 0,
+            scale: 1,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 94%',
+              end: 'top 66%',
+              scrub: 0.5,
+            },
+          }
+        );
+      });
+
+      // 4. 3D Holographic Depth Rise on Envelope, Gallery Cards & Sunset Finale Crest
+      gsap.utils.toArray<HTMLElement>('.cinema-3d-rise').forEach((el) => {
+        const isFooterItem = Boolean(el.closest('footer'));
+        gsap.fromTo(
+          el,
+          {
+            rotateX: 26,
+            scale: 0.84,
+            y: 48,
+            opacity: 0.3,
+            transformPerspective: 950,
+          },
+          {
+            rotateX: 0,
+            scale: 1,
+            y: 0,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 97%',
+              end: isFooterItem ? 'bottom 98%' : 'top 70%',
+              scrub: 0.5,
             },
           }
         );
