@@ -19,55 +19,51 @@ export const HeroSection: React.FC = () => {
   const flareRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       if (!heroRef.current) return;
 
       if (bgLayerRef.current) {
         gsap.to(bgLayerRef.current, {
-          scale: 1.38,
-          yPercent: 18,
+          scale: 1.18,
+          yPercent: 12,
           ease: 'none',
+          force3D: true,
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top top',
             end: 'bottom top',
-            scrub: 0.45,
+            scrub: 1.1,
           },
         });
       }
 
       if (archLayerRef.current) {
         gsap.to(archLayerRef.current, {
-          y: -85,
-          rotateY: -24,
-          rotateX: 12,
-          scale: 0.82,
-          opacity: 0.25,
-          transformPerspective: 1000,
+          y: -36,
+          scale: 0.96,
           ease: 'none',
+          force3D: true,
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top top',
             end: 'bottom top',
-            scrub: 0.45,
+            scrub: 1.1,
           },
         });
       }
 
       if (titleLayerRef.current) {
         gsap.to(titleLayerRef.current, {
-          y: -115,
-          scale: 1.18,
-          rotateX: -14,
-          opacity: 0.2,
-          transformPerspective: 1000,
+          y: -48,
           ease: 'none',
+          force3D: true,
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top top',
             end: 'bottom top',
-            scrub: 0.45,
+            scrub: 1.1,
           },
         });
       }
@@ -75,16 +71,17 @@ export const HeroSection: React.FC = () => {
       if (flareRef.current) {
         gsap.fromTo(
           flareRef.current,
-          { scaleX: 0.75, opacity: 0.45 },
+          { scaleX: 0.85, opacity: 0.4 },
           {
-            scaleX: 1.45,
-            opacity: 0.9,
+            scaleX: 1.25,
+            opacity: 0.75,
             ease: 'none',
+            force3D: true,
             scrollTrigger: {
               trigger: heroRef.current,
               start: 'top top',
               end: 'bottom top',
-              scrub: 0.65,
+              scrub: 1.1,
             },
           }
         );
@@ -156,8 +153,8 @@ export const HeroSection: React.FC = () => {
           className="lg:col-span-6 order-2 lg:order-1 flex justify-center"
         >
           <Tilt3DCard
-            intensity={10}
-            className="max-w-[330px] sm:max-w-[360px] xl:max-w-[390px] w-full rounded-t-[165px] rounded-b-2xl animate-float-3d"
+            intensity={9}
+            className="max-w-[330px] sm:max-w-[360px] xl:max-w-[390px] w-full rounded-t-[165px] rounded-b-2xl"
           >
             <div className="relative w-full rounded-t-[165px] rounded-b-2xl p-2 bg-gradient-to-b from-[#C5A46D] via-[#E5D2A4]/85 to-[#C5A46D] shadow-[0_28px_70px_rgba(0,0,0,0.6)]">
               <div className="rounded-t-[158px] rounded-b-xl overflow-hidden bg-[#173B43] border border-[#641E32]/40">

@@ -17,21 +17,39 @@ export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
+    let rafId = 0;
+    const checkScrolled = () => {
+      rafId = 0;
+      const next = window.scrollY > 40;
+      setScrolled((prev) => (prev !== next ? next : prev));
+    };
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-      for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(NAV_ITEMS[i].id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 160) {
-            setActiveId(NAV_ITEMS[i].id);
-            break;
+      if (!rafId) rafId = window.requestAnimationFrame(checkScrolled);
+    };
+    checkScrolled();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.target.id) {
+            setActiveId(entry.target.id);
           }
         }
-      }
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+
+    NAV_ITEMS.forEach((item) => {
+      const el = document.getElementById(item.id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      observer.disconnect();
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const navigateTo = (id: string) => {

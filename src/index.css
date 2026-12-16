@@ -21,7 +21,6 @@
     background-color: var(--royal-ivory);
     color: var(--dark-brown);
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
   }
 
   body {
@@ -208,9 +207,9 @@
   animation: diyaGlow 3.6s ease-in-out infinite;
 }
 
-/* Hollywood 3D Cinema Stage & Anamorphic Light Effects */
+/* Hollywood 3D Cinema Stage */
 .cinema-stage {
-  perspective: 1150px;
+  perspective: 1400px;
   perspective-origin: 50% 45%;
 }
 
@@ -222,48 +221,14 @@
 .anamorphic-flare {
   background: radial-gradient(
     ellipse 70% 18% at 50% 50%,
-    rgba(229, 210, 164, 0.36) 0%,
-    rgba(197, 164, 109, 0.14) 42%,
+    rgba(229, 210, 164, 0.32) 0%,
+    rgba(197, 164, 109, 0.12) 42%,
     transparent 75%
   );
-  filter: blur(12px);
 }
 
 .cinema-3d-badge {
-  transform: translateZ(26px);
-  transform-style: preserve-3d;
-}
-
-@keyframes cinemaFlareSweep {
-  0% {
-    opacity: 0;
-    transform: scaleX(0.15);
-  }
-  35% {
-    opacity: 0.95;
-    transform: scaleX(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scaleX(1.35);
-  }
-}
-
-.animate-cinema-flare {
-  animation: cinemaFlareSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes float3DIdle {
-  0%, 100% {
-    transform: perspective(1000px) rotateY(-2.4deg) rotateX(1.2deg) translateY(0px);
-  }
-  50% {
-    transform: perspective(1000px) rotateY(2.4deg) rotateX(-1.2deg) translateY(-6px);
-  }
-}
-
-.animate-float-3d {
-  animation: float3DIdle 6.5s ease-in-out infinite;
+  transform: translateZ(24px);
   transform-style: preserve-3d;
 }
 

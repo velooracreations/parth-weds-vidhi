@@ -43,60 +43,64 @@ function AppRoutes() {
     if (!introDone || isAdminRoute || !mainRef.current) return;
     gsap.registerPlugin(ScrollTrigger);
 
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // 1. Cinema Title 3D Focus Pull across Section Headlines
+      // 1. Silky 3D Cinema Title Focus-Pull across Section Headlines
       const titles = gsap.utils.toArray<HTMLElement>('main > section:not(#home) h2');
       titles.forEach((h2) => {
         gsap.fromTo(
           h2,
           {
-            scale: 1.18,
-            rotateX: -26,
-            y: 34,
-            opacity: 0.3,
-            transformPerspective: 900,
+            scale: 1.1,
+            rotateX: -14,
+            y: 26,
+            opacity: 0,
+            transformPerspective: 1000,
           },
           {
             scale: 1,
             rotateX: 0,
             y: 0,
             opacity: 1,
-            ease: 'power2.out',
+            duration: 0.9,
+            ease: 'power3.out',
+            force3D: true,
             scrollTrigger: {
               trigger: h2,
-              start: 'top 96%',
-              end: 'top 72%',
-              scrub: 0.5,
+              start: 'top 88%',
+              once: true,
             },
           }
         );
       });
 
-      // 2. Countdown 3D Domino Dial Tiles
+      // 2. Countdown 3D Sculpted Dial Tiles
       const flipTiles = gsap.utils.toArray<HTMLElement>('.cinema-flip-tile');
       if (flipTiles.length > 0) {
         gsap.fromTo(
           flipTiles,
           {
-            rotateX: 48,
-            scale: 0.74,
-            y: 64,
-            opacity: 0.25,
-            transformPerspective: 850,
+            rotateX: 28,
+            scale: 0.86,
+            y: 36,
+            opacity: 0,
+            transformPerspective: 950,
           },
           {
             rotateX: 0,
             scale: 1,
             y: 0,
             opacity: 1,
-            stagger: 0.08,
-            ease: 'power2.out',
+            duration: 0.85,
+            stagger: 0.1,
+            ease: 'power3.out',
+            force3D: true,
             scrollTrigger: {
               trigger: flipTiles[0],
-              start: 'top 96%',
-              end: 'top 66%',
-              scrub: 0.5,
+              start: 'top 88%',
+              once: true,
             },
           }
         );
@@ -107,12 +111,12 @@ function AppRoutes() {
         gsap.fromTo(
           el,
           {
-            rotateY: 32,
-            rotateX: 12,
-            x: -55,
-            scale: 0.84,
-            opacity: 0.3,
-            transformPerspective: 950,
+            rotateY: 18,
+            rotateX: 8,
+            x: -36,
+            scale: 0.92,
+            opacity: 0,
+            transformPerspective: 1100,
           },
           {
             rotateY: 0,
@@ -120,12 +124,13 @@ function AppRoutes() {
             x: 0,
             scale: 1,
             opacity: 1,
-            ease: 'power2.out',
+            duration: 1.0,
+            ease: 'power3.out',
+            force3D: true,
             scrollTrigger: {
               trigger: el,
-              start: 'top 96%',
-              end: 'top 66%',
-              scrub: 0.5,
+              start: 'top 86%',
+              once: true,
             },
           }
         );
@@ -135,12 +140,12 @@ function AppRoutes() {
         gsap.fromTo(
           el,
           {
-            rotateY: -32,
-            rotateX: 12,
-            x: 55,
-            scale: 0.84,
-            opacity: 0.3,
-            transformPerspective: 950,
+            rotateY: -18,
+            rotateX: 8,
+            x: 36,
+            scale: 0.92,
+            opacity: 0,
+            transformPerspective: 1100,
           },
           {
             rotateY: 0,
@@ -148,12 +153,13 @@ function AppRoutes() {
             x: 0,
             scale: 1,
             opacity: 1,
-            ease: 'power2.out',
+            duration: 1.0,
+            ease: 'power3.out',
+            force3D: true,
             scrollTrigger: {
               trigger: el,
-              start: 'top 96%',
-              end: 'top 66%',
-              scrub: 0.5,
+              start: 'top 86%',
+              once: true,
             },
           }
         );
@@ -163,57 +169,64 @@ function AppRoutes() {
         gsap.fromTo(
           el,
           {
-            rotateY: 180,
-            scale: 0.45,
-            opacity: 0.25,
-            transformPerspective: 800,
+            rotateY: 160,
+            scale: 0.65,
+            opacity: 0,
+            transformPerspective: 900,
           },
           {
             rotateY: 0,
             scale: 1,
             opacity: 1,
-            ease: 'power2.out',
+            duration: 1.05,
+            ease: 'power3.out',
+            force3D: true,
             scrollTrigger: {
               trigger: el,
-              start: 'top 94%',
-              end: 'top 66%',
-              scrub: 0.5,
+              start: 'top 88%',
+              once: true,
             },
           }
         );
       });
 
-      // 4. 3D Holographic Depth Rise on Envelope, Gallery Cards & Sunset Finale Crest
+      // 4. 3D Depth Rise on Envelope, Gallery Cards & Sunset Finale Crest
       gsap.utils.toArray<HTMLElement>('.cinema-3d-rise').forEach((el) => {
-        const isFooterItem = Boolean(el.closest('footer'));
         gsap.fromTo(
           el,
           {
-            rotateX: 26,
-            scale: 0.84,
-            y: 48,
-            opacity: 0.3,
-            transformPerspective: 950,
+            rotateX: 16,
+            scale: 0.92,
+            y: 36,
+            opacity: 0,
+            transformPerspective: 1050,
           },
           {
             rotateX: 0,
             scale: 1,
             y: 0,
             opacity: 1,
-            ease: 'power2.out',
+            duration: 0.95,
+            ease: 'power3.out',
+            force3D: true,
             scrollTrigger: {
               trigger: el,
-              start: 'top 97%',
-              end: isFooterItem ? 'bottom 98%' : 'top 70%',
-              scrub: 0.5,
+              start: 'top 95%',
+              once: true,
             },
           }
         );
       });
     });
 
-    ScrollTrigger.refresh();
-    return () => mm.revert();
+    const refreshLater = () => ScrollTrigger.refresh();
+    window.addEventListener('load', refreshLater);
+    const tId = window.setTimeout(refreshLater, 450);
+    return () => {
+      window.removeEventListener('load', refreshLater);
+      window.clearTimeout(tId);
+      mm.revert();
+    };
   }, [introDone, isAdminRoute]);
 
   useEffect(() => {

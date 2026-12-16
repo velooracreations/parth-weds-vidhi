@@ -15,40 +15,23 @@ export const WeddingTimeline: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       if (!containerRef.current) return;
 
-      const spines = gsap.utils.toArray<HTMLElement>('.timeline-gold-spine', containerRef.current);
-      spines.forEach((spine) => {
-        gsap.fromTo(
-          spine,
-          { scaleY: 0, transformOrigin: 'top center' },
-          {
-            scaleY: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: spine,
-              start: 'top 80%',
-              end: 'bottom 55%',
-              scrub: 0.6,
-            },
-          }
-        );
-      });
-
       const items = gsap.utils.toArray<HTMLElement>('.ceremony-scroll-item', containerRef.current);
       items.forEach((item, idx) => {
-        const fromRotateY = idx % 2 === 0 ? -30 : 30;
+        const fromRotateY = idx % 2 === 0 ? -16 : 16;
         gsap.fromTo(
           item,
           {
-            opacity: 0.25,
-            y: 55,
-            scale: 0.82,
-            rotateX: 18,
+            opacity: 0,
+            y: 40,
+            scale: 0.92,
+            rotateX: 12,
             rotateY: fromRotateY,
-            transformPerspective: 950,
+            transformPerspective: 1000,
           },
           {
             opacity: 1,
@@ -56,12 +39,13 @@ export const WeddingTimeline: React.FC = () => {
             scale: 1,
             rotateX: 0,
             rotateY: 0,
-            ease: 'power2.out',
+            duration: 0.95,
+            ease: 'power3.out',
+            force3D: true,
             scrollTrigger: {
               trigger: item,
-              start: 'top 95%',
-              end: 'top 58%',
-              scrub: 0.55,
+              start: 'top 87%',
+              once: true,
             },
           }
         );
