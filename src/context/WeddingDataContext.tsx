@@ -38,15 +38,15 @@ const normalizeMandirText = (text?: string | null) =>
         .replace(/Vaghish\+Mandir/g, 'Varahi+Mandir')
     : text;
 
-const normalizeRecordMandir = <T extends Record<string, unknown>>(obj: T): T => {
-  const out = { ...obj };
+const normalizeRecordMandir = <T extends object>(obj: T): T => {
+  const out = { ...obj } as Record<string, unknown>;
   for (const key of Object.keys(out)) {
     const val = out[key];
     if (typeof val === 'string') {
-      (out as Record<string, unknown>)[key] = normalizeMandirText(val);
+      out[key] = normalizeMandirText(val);
     }
   }
-  return out;
+  return out as T;
 };
 
 const WeddingDataContext = createContext<WeddingDataContextValue | undefined>(undefined);
