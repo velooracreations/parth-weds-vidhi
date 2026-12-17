@@ -15,12 +15,12 @@ export const BhojanSection: React.FC = () => {
       <div className="max-w-5xl mx-auto relative z-10">
         <div className="text-center mb-12">
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#E5D2A4] font-semibold">
-            Satkar &amp; Royal Wedding Feast
+            Reception
           </p>
           <h2 className="mt-2 font-gu-serif text-3xl sm:text-5xl font-bold royal-gold-text">
-            {bhojan.heading}
+            સત્કાર સમારંભ
           </h2>
-          <RoyalDivider tone="gold-on-dark" label={bhojan.subHeading} />
+          <RoyalDivider tone="gold-on-dark" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
