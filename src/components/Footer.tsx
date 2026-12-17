@@ -1,6 +1,7 @@
 import React from 'react';
 import { RotateCcw } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
+import { RoyalAtmosphere } from './RoyalAtmosphere';
 
 interface FooterProps {
   onReplayIntro: () => void;
@@ -23,22 +24,8 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0D2126] via-[#173B43]/65 to-[#173B43]/85" />
 
-        {/* Subtle Falling Rose Petals */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          {['12%', '34%', '56%', '78%'].map((left, i) => (
-            <span
-              key={left}
-              style={{
-                left,
-                animationDelay: `${i * 1.9}s`,
-                animationDuration: '12s',
-                width: 11,
-                height: 8,
-              }}
-              className="animate-float-petal absolute -top-4 rounded-full bg-[#F3C5C5]/75"
-            />
-          ))}
-        </div>
+        {/* Royal Rose Petals Shower */}
+        <RoyalAtmosphere variant="gold-petals" />
 
         <div className="relative z-10 max-w-2xl mx-auto px-6 py-10 rounded-3xl royal-glass-dark cinema-3d-rise">
           <p className="font-gu-serif text-lg sm:text-xl text-[#E5D2A4] mb-3">
