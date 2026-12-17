@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { RoyalDivider } from './RoyalDivider';
@@ -122,56 +123,74 @@ export const GallerySection: React.FC = () => {
         </div>
       </div>
 
-      {/* Full-Screen Swipeable Lightbox */}
-      {selectedIndex !== null && visibleGallery[selectedIndex] && (
-        <div
-          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Gallery Lightbox"
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
-          <button
-            type="button"
+      {/* Full-Screen Swipeable Lightbox rendered in document.body to escape 3D perspective */}
+      {selectedIndex !== null &&
+        visibleGallery[selectedIndex] &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[9999] bg-black/92 backdrop-blur-sm flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Gallery Lightbox"
             onClick={closeLightbox}
-            aria-label="Close gallery"
-            className="absolute top-5 right-5 p-3 rounded-full bg-white/10 text-white hover:bg-white/25 transition-colors cursor-pointer"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
           >
-            <X className="w-6 h-6" />
-          </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                closeLightbox();
+              }}
+              aria-label="Close gallery"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#641E32] border border-[#E5D2A4]/80 text-[#FFF9EF] hover:bg-[#4A1424] shadow-xl transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+              <span className="font-display text-[11px] font-bold uppercase tracking-wider">Close</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={prevImage}
-            aria-label="Previous photo"
-            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-white/25 transition-colors cursor-pointer"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                prevImage();
+              }}
+              aria-label="Previous photo"
+              className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-black/60 border border-[#C5A46D]/60 text-white hover:bg-[#641E32] transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
 
-          <div className="max-w-5xl max-h-[88vh] flex flex-col items-center">
-            <img
-              src={visibleGallery[selectedIndex].image_url}
-              alt={visibleGallery[selectedIndex].title}
-              className="max-h-[78vh] w-auto max-w-full object-contain rounded-lg border border-[#C5A46D]/60 shadow-2xl"
-            />
-            <p className="mt-3 font-gu-serif text-sm sm:text-base text-[#E5D2A4] text-center">
-              {visibleGallery[selectedIndex].title_gujarati || visibleGallery[selectedIndex].title}{' '}
-              ({selectedIndex + 1}/{visibleGallery.length})
-            </p>
-          </div>
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="max-w-5xl max-h-[86vh] flex flex-col items-center px-8 sm:px-14"
+            >
+              <img
+                src={visibleGallery[selectedIndex].image_url}
+                alt={visibleGallery[selectedIndex].title}
+                className="max-h-[74vh] w-auto max-w-full object-contain rounded-lg border border-[#C5A46D]/60 shadow-2xl"
+              />
+              <p className="mt-3 font-gu-serif text-sm sm:text-base text-[#E5D2A4] text-center">
+                {visibleGallery[selectedIndex].title_gujarati || visibleGallery[selectedIndex].title}{' '}
+                ({selectedIndex + 1}/{visibleGallery.length})
+              </p>
+            </div>
 
-          <button
-            type="button"
-            onClick={nextImage}
-            aria-label="Next photo"
-            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-white/25 transition-colors cursor-pointer"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-        </div>
-      )}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                nextImage();
+              }}
+              aria-label="Next photo"
+              className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-black/60 border border-[#C5A46D]/60 text-white hover:bg-[#641E32] transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </div>,
+          document.body
+        )}
     </section>
   );
 };
