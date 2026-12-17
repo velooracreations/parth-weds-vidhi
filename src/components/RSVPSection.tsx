@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { CheckCircle2, Send, AlertCircle, Flame } from 'lucide-react';
+import { CheckCircle2, Send, AlertCircle } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { royalAudio } from '../utils/royalAudio';
 import { trackFootprint } from '../utils/footprintTracker';
@@ -111,26 +111,161 @@ export const RSVPSection: React.FC = () => {
           <RoyalDivider tone="gold-on-ivory" label="આપની ઉપસ્થિતિ અમારા પ્રસંગની શોભા વધારશે" />
         </div>
 
-        {/* Interactive Signature Cultural Moment: Light a Wishing Diya */}
-        <div className="mb-8 flex flex-col items-center text-center">
+        {/* Interactive Signature Cultural Moment: Ultra-Realistic Brass Oil Diya */}
+        <div className="mb-9 flex flex-col items-center text-center">
           <button
             type="button"
             onClick={handleLightDiya}
             aria-pressed={diyaLit}
-            className={`group relative px-7 py-4 rounded-full border transition-all duration-300 flex items-center gap-3 cursor-pointer ${
+            className={`group relative px-7 sm:px-9 py-4 rounded-2xl border-2 transition-all duration-500 flex items-center gap-4 sm:gap-5 cursor-pointer overflow-visible ${
               diyaLit
-                ? 'bg-[#641E32] border-[#C5A46D] text-[#E5D2A4] shadow-[0_0_30px_rgba(245,158,11,0.35)]'
-                : 'bg-[#FFFDF8] border-[#C5A46D] text-[#641E32] hover:bg-[#641E32]/5 shadow-sm'
+                ? 'bg-gradient-to-b from-[#4F1426] via-[#641E32] to-[#3B0E1B] border-[#E5D2A4] text-[#FFF9EF] shadow-[0_18px_45px_rgba(100,30,50,0.45),0_0_55px_rgba(245,158,11,0.35)]'
+                : 'bg-[#FFFDF8] border-[#C5A46D] text-[#641E32] hover:border-[#641E32] hover:bg-[#FFF9EF] shadow-[0_10px_28px_rgba(73,48,45,0.1)]'
             }`}
           >
-            <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-[#173B43] text-[#F59E0B]">
-              <Flame className={`w-4 h-4 ${diyaLit ? 'animate-pulse fill-amber-400' : 'opacity-65'}`} />
+            {/* Ultra-Realistic Sculpted Brass & Terracotta Diya + Multi-Layered Flame */}
+            <span className="relative flex items-center justify-center w-16 h-16 shrink-0">
+              {/* Warm Ambient Flame Halo when Lit */}
+              {diyaLit && (
+                <motion.span
+                  aria-hidden="true"
+                  animate={{
+                    scale: [1, 1.18, 0.96, 1.12, 1],
+                    opacity: [0.55, 0.85, 0.6, 0.8, 0.55],
+                  }}
+                  transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute -top-3 w-16 h-16 rounded-full bg-[radial-gradient(circle,rgba(253,224,71,0.75)_0%,rgba(245,158,11,0.38)_42%,transparent_72%)] pointer-events-none"
+                />
+              )}
+
+              <svg viewBox="0 0 80 80" className="w-16 h-16 relative z-10 overflow-visible" aria-hidden="true">
+                <defs>
+                  <linearGradient id="diyaBrassOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#F3DC9F" />
+                    <stop offset="35%" stopColor="#C59B4E" />
+                    <stop offset="70%" stopColor="#8C6226" />
+                    <stop offset="100%" stopColor="#5C3D14" />
+                  </linearGradient>
+                  <linearGradient id="diyaBrassRim" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#9A7032" />
+                    <stop offset="35%" stopColor="#F7E5B4" />
+                    <stop offset="65%" stopColor="#D4AF6A" />
+                    <stop offset="100%" stopColor="#7E5720" />
+                  </linearGradient>
+                  <radialGradient id="diyaOilPool" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stopColor={diyaLit ? '#FBBF24' : '#D9A441'} />
+                    <stop offset="65%" stopColor="#8B5A19" />
+                    <stop offset="100%" stopColor="#4A2C0A" />
+                  </radialGradient>
+                  <linearGradient id="flameOuterGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+                    <stop offset="0%" stopColor="#DC2626" />
+                    <stop offset="45%" stopColor="#F97316" />
+                    <stop offset="85%" stopColor="#FACC15" />
+                    <stop offset="100%" stopColor="#FEF08A" />
+                  </linearGradient>
+                  <linearGradient id="flameCoreGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+                    <stop offset="0%" stopColor="#F59E0B" />
+                    <stop offset="50%" stopColor="#FEF08A" />
+                    <stop offset="100%" stopColor="#FFFFFF" />
+                  </linearGradient>
+                </defs>
+
+                {/* Soft Ground Shadow */}
+                <ellipse cx="40" cy="67" rx="22" ry="4" fill="rgba(0,0,0,0.32)" />
+
+                {/* Sculpted Brass Pedestal Base */}
+                <path d="M30 62 L50 62 L53 66 Q40 69 27 66 Z" fill="url(#diyaBrassOuter)" />
+
+                {/* Diya Bowl Body */}
+                <path
+                  d="M14 48 Q18 64 40 64 Q62 64 66 48 Q56 54 40 54 Q24 54 14 48 Z"
+                  fill="url(#diyaBrassOuter)"
+                  stroke="#F3DC9F"
+                  strokeWidth="0.6"
+                />
+
+                {/* Carved Decorative Flutes on Bowl */}
+                <path d="M24 54 Q26 60 30 62" stroke="#5C3D14" strokeWidth="1" opacity="0.55" fill="none" />
+                <path d="M40 55 L40 63" stroke="#5C3D14" strokeWidth="1" opacity="0.55" fill="none" />
+                <path d="M56 54 Q54 60 50 62" stroke="#5C3D14" strokeWidth="1" opacity="0.55" fill="none" />
+
+                {/* Top Spout & Brass Rim */}
+                <ellipse cx="40" cy="48" rx="26" ry="7.5" fill="url(#diyaBrassRim)" />
+
+                {/* Pooled Ghee / Oil */}
+                <ellipse cx="40" cy="48" rx="22" ry="5.5" fill="url(#diyaOilPool)" />
+
+                {/* Specular Oil Reflection when Lit */}
+                {diyaLit && (
+                  <ellipse cx="40" cy="49" rx="11" ry="2.2" fill="#FEF08A" opacity="0.48" />
+                )}
+
+                {/* Cotton Wick */}
+                <path d="M38.5 47 Q40 41 40.5 37" stroke="#E8DCC8" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+                <circle cx="40.3" cy="37" r="1.4" fill={diyaLit ? '#F59E0B' : '#49302D'} />
+
+                {/* Animated Live Flickering Flame */}
+                {diyaLit && (
+                  <motion.g
+                    style={{ transformOrigin: '40px 38px' }}
+                    animate={{
+                      scaleY: [1, 1.12, 0.94, 1.08, 1],
+                      scaleX: [1, 0.93, 1.05, 0.96, 1],
+                      skewX: [0, -3, 2.5, -1.5, 0],
+                    }}
+                    transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+                  >
+                    {/* Outer Saffron-Gold Teardrop */}
+                    <path
+                      d="M40 38 C32 35, 31 24, 40 12 C49 24, 48 35, 40 38 Z"
+                      fill="url(#flameOuterGrad)"
+                    />
+                    {/* Incandescent White-Gold Inner Core */}
+                    <path
+                      d="M40 37 C36 35, 35.5 27, 40 19 C44.5 27, 44 35, 40 37 Z"
+                      fill="url(#flameCoreGrad)"
+                    />
+                    {/* Faint Blue-Hot Wick Base */}
+                    <ellipse cx="40" cy="35.5" rx="2.2" ry="1.3" fill="#60A5FA" opacity="0.55" />
+                  </motion.g>
+                )}
+              </svg>
+
+              {/* Floating Ember Sparks when Lit */}
+              {diyaLit && (
+                <>
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ y: [-2, -22], x: [0, -4], opacity: [0, 0.95, 0], scale: [0.6, 1, 0.3] }}
+                    transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
+                    className="absolute top-2 left-1/2 w-1 h-1 rounded-full bg-amber-300 pointer-events-none"
+                  />
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ y: [-1, -26], x: [1, 5], opacity: [0, 0.85, 0], scale: [0.5, 1, 0.2] }}
+                    transition={{ duration: 2.2, delay: 0.7, repeat: Infinity, ease: 'easeOut' }}
+                    className="absolute top-3 left-1/2 w-1 h-1 rounded-full bg-yellow-200 pointer-events-none"
+                  />
+                </>
+              )}
             </span>
-            <span className="font-display text-xs font-bold uppercase tracking-[0.18em]">
-              {diyaLit
-                ? 'Blessing Diya Lit for Parth & Vidhi ✨'
-                : 'Tap to Light a Blessing Diya for Parth & Vidhi'}
-            </span>
+
+            <div className="text-left">
+              <span className="block font-display text-xs sm:text-sm font-bold uppercase tracking-[0.16em]">
+                {diyaLit
+                  ? 'Blessing Diya Lit for Parth & Vidhi'
+                  : 'Tap to Light a Blessing Diya'}
+              </span>
+              <span
+                className={`block font-gu-serif text-xs mt-0.5 ${
+                  diyaLit ? 'text-[#E5D2A4]' : 'text-[#8F6B35]'
+                }`}
+              >
+                {diyaLit
+                  ? '|| શુભ આશીર્વાદ || અંતરના આશીર્વાદ અર્પણ'
+                  : 'પાર્થ અને વિધિ માટે મંગલ દીપ પ્રગટાવો'}
+              </span>
+            </div>
           </button>
         </div>
 
