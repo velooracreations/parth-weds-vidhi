@@ -104,9 +104,10 @@ export const WeddingDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
       }
 
       if (!galleryRes.error && galleryRes.data && galleryRes.data.length > 0) {
-        const filteredGallery = galleryRes.data.filter(
-          (row) => !String((row as GalleryItem).image_url || '').includes('original-invitation')
-        );
+        const filteredGallery = galleryRes.data.filter((row) => {
+          const url = String((row as GalleryItem).image_url || '');
+          return !url.includes('original-invitation') && !url.includes('palace_entrance.jpg');
+        });
         if (filteredGallery.length > 0) {
           setGallery(filteredGallery.map((row) => normalizeRecordMandir(row as GalleryItem)));
         }

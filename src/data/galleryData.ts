@@ -46,15 +46,6 @@ export const defaultGalleryData: GalleryItem[] = [
     image_url: '/assets/illustrations/bhojan_thali.jpg',
     is_active: true,
   },
-  {
-    id: 'art-6',
-    sort_order: 6,
-    title: 'The Royal Palace Dusk',
-    title_gujarati: 'શાહી રાજમહેલ સ્વાગત',
-    category: 'royal-artwork',
-    image_url: '/assets/palace/palace_entrance.jpg',
-    is_active: true,
-  },
 ];
 
 export const defaultMusicAssets: MusicAsset[] = [
