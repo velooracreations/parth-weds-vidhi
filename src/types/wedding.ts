@@ -6,7 +6,8 @@ export type IllustrationKey =
   | 'haldi'
   | 'raas'
   | 'baraat'
-  | 'hastmelap';
+  | 'hastmelap'
+  | 'bhojan';
 
 export interface WeddingDetails {
   groom: string;

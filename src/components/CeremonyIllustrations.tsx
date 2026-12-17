@@ -124,6 +124,20 @@ export const CeremonyIllustration: React.FC<CeremonyIllustrationProps> = ({
           <circle cx="32" cy="19" r="3" fill="#D97706" />
         </svg>
       );
+    case 'bhojan':
+      return (
+        <svg viewBox="0 0 64 64" className={className} fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" stroke="#C5A46D" strokeWidth="1.5" fill="#FFFDF8" />
+          {/* Royal Golden Thali & Bowls */}
+          <circle cx="32" cy="33" r="16" fill="#E5D2A4" stroke="#641E32" strokeWidth="1.5" />
+          <circle cx="32" cy="33" r="11" fill="#FFF9EF" stroke="#C5A46D" strokeWidth="1.2" />
+          <circle cx="26" cy="28" r="2.8" fill="#641E32" opacity="0.85" />
+          <circle cx="38" cy="28" r="2.8" fill="#D97706" opacity="0.85" />
+          <circle cx="32" cy="38" r="3.4" fill="#641E32" opacity="0.8" />
+          {/* Festive Top Diya Flame */}
+          <path d="M32 10 Q35 14 32 17 Q29 14 32 10 Z" fill="#D97706" />
+        </svg>
+      );
   }
 };
 

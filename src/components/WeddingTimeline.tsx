@@ -56,7 +56,8 @@ export const WeddingTimeline: React.FC = () => {
   }, [events]);
 
   const day1Events = events.filter((e) => e.day_group === 'day1');
-  const day2Events = events.filter((e) => e.day_group !== 'day1');
+  const day2Events = events.filter((e) => e.day_group === 'day2');
+  const day3Events = events.filter((e) => e.day_group === 'day3');
 
   const renderTimelineGroup = (groupEvents: typeof events, startIdx: number) => (
     <div className="relative">
@@ -193,7 +194,7 @@ export const WeddingTimeline: React.FC = () => {
         </div>
 
         {/* Day 2 */}
-        <div>
+        <div className={day3Events.length > 0 ? 'mb-16' : ''}>
           <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#173B43] text-[#FFF9EF] border border-[#C5A46D]/70 shadow-md">
             <span className="block font-display text-[11px] uppercase tracking-[0.25em] text-[#E5D2A4]">
               Day 02 • Thursday, 28 January 2027 (The Royal Wedding Day)
@@ -205,6 +206,22 @@ export const WeddingTimeline: React.FC = () => {
 
           {renderTimelineGroup(day2Events, day1Events.length)}
         </div>
+
+        {/* Day 3 */}
+        {day3Events.length > 0 && (
+          <div>
+            <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#641E32] text-[#FFF9EF] border border-[#C5A46D]/70 shadow-md">
+              <span className="block font-display text-[11px] uppercase tracking-[0.25em] text-[#E5D2A4]">
+                Day 03 • Friday, 29 January 2027 (Reception &amp; Royal Feast)
+              </span>
+              <h3 className="font-gu-serif text-sm sm:text-lg font-semibold mt-0.5">
+                તા. ૨૯-૦૧-૨૦૨૭ ને શુક્રવાર • સત્કાર અને ભોજન સમારંભ (બંધન પાર્ટી પ્લોટ, સિહોર)
+              </h3>
+            </div>
+
+            {renderTimelineGroup(day3Events, day1Events.length + day2Events.length)}
+          </div>
+        )}
       </div>
     </section>
   );

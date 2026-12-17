@@ -68,41 +68,60 @@ export const GallerySection: React.FC = () => {
           </span>
         </div>
 
-        {/* Curated Masonry Exhibition */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-          {visibleGallery.map((item, idx) => (
-            <div key={item.id} className="break-inside-avoid cinema-3d-rise">
-              <Tilt3DCard intensity={6} className="rounded-2xl">
-                <button
-                  type="button"
-                  onClick={() => openLightbox(idx)}
-                  className="group relative block w-full rounded-2xl overflow-hidden border-2 border-[#C5A46D]/70 bg-[#173B43] shadow-lg hover:shadow-2xl transition-all duration-300 text-left cursor-pointer"
-                >
-                  <div className="overflow-hidden bg-[#173B43]">
-                    <img
-                      src={item.image_url}
-                      alt={item.title}
-                      loading="lazy"
-                      width={800}
-                      height={600}
-                      className="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-4 bg-[#FFFDF8] border-t border-[#C5A46D]/40 flex items-center justify-between gap-3">
-                    <div>
-                      <p className="font-gu-serif text-sm font-bold text-[#641E32]">
-                        {item.title_gujarati || item.title}
-                      </p>
-                      <p className="text-[11px] font-display uppercase tracking-wider text-[#8F6B35]">
-                        {item.title}
-                      </p>
+        {/* Balanced Editorial Bento / Uniform Exhibition Grid */}
+        <div
+          className={
+            visibleGallery.length === 5
+              ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6'
+              : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
+          }
+        >
+          {visibleGallery.map((item, idx) => {
+            const isFiveBento = visibleGallery.length === 5;
+            const spanClass = isFiveBento
+              ? idx < 2
+                ? 'lg:col-span-3'
+                : idx === 4
+                ? 'sm:col-span-2 lg:col-span-2'
+                : 'lg:col-span-2'
+              : '';
+            const aspectClass =
+              isFiveBento && idx < 2 ? 'aspect-[4/3] sm:aspect-[16/10]' : 'aspect-[4/3]';
+
+            return (
+              <div key={item.id} className={`${spanClass} cinema-3d-rise`}>
+                <Tilt3DCard intensity={6} className="h-full rounded-2xl">
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(idx)}
+                    className="group relative flex flex-col w-full h-full rounded-2xl overflow-hidden border-2 border-[#C5A46D]/70 bg-[#173B43] shadow-lg hover:shadow-2xl transition-all duration-300 text-left cursor-pointer"
+                  >
+                    <div className={`w-full ${aspectClass} overflow-hidden bg-[#173B43]`}>
+                      <img
+                        src={item.image_url}
+                        alt={item.title}
+                        loading="lazy"
+                        width={800}
+                        height={600}
+                        className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-500"
+                      />
                     </div>
-                    <ZoomIn className="w-4 h-4 text-[#641E32] shrink-0" />
-                  </div>
-                </button>
-              </Tilt3DCard>
-            </div>
-          ))}
+                    <div className="mt-auto p-4 bg-[#FFFDF8] border-t border-[#C5A46D]/40 flex items-center justify-between gap-3">
+                      <div>
+                        <p className="font-gu-serif text-sm font-bold text-[#641E32]">
+                          {item.title_gujarati || item.title}
+                        </p>
+                        <p className="text-[11px] font-display uppercase tracking-wider text-[#8F6B35]">
+                          {item.title}
+                        </p>
+                      </div>
+                      <ZoomIn className="w-4 h-4 text-[#641E32] shrink-0" />
+                    </div>
+                  </button>
+                </Tilt3DCard>
+              </div>
+            );
+          })}
         </div>
       </div>
 

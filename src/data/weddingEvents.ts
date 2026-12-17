@@ -149,4 +149,24 @@ export const defaultWeddingEvents: WeddingEventItem[] = [
     start_iso: '20270128T070500Z',
     end_iso: '20270128T093500Z',
   },
+  {
+    id: 'reception-bhojan',
+    sort_order: 9,
+    gujarati_title: 'સત્કાર અને ભોજન સમારંભ',
+    english_title: 'Reception & Bhojan Samarambh',
+    date_gujarati: 'તા. ૨૯-૦૧-૨૦૨૭ ને શુક્રવાર',
+    date_english: 'Friday, 29 January 2027',
+    time_gujarati: 'સાંજે ૭-૦૦ કલાક થી આપના આગમન સુધી',
+    time_english: '7:00 PM Onwards',
+    venue_gujarati: 'સ્થળ :- બંધન પાર્ટી પ્લોટ, સિહોર.',
+    venue_english: 'Bandhan Party Plot, Bhavnagar–Rajkot Road, Sihor',
+    description_gujarati:
+      'ચિ. પાર્થ ના શુભ લગ્ન પ્રસંગે યોજેલ સત્કાર અને ભોજન સમારંભમાં આપ શ્રી / બંન્ને / સહ કુટુંબ પધારી અમારા રાજયગુરૂ પરિવારનું ગૌરવ વધારશોજી.',
+    description_english:
+      'Warm reception and traditional Gujarati wedding feast welcoming all family and loved ones.',
+    illustration_key: 'bhojan',
+    day_group: 'day3',
+    start_iso: '20270129T133000Z',
+    end_iso: '20270129T170000Z',
+  },
 ];

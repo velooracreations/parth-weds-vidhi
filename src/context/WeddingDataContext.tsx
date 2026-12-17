@@ -82,14 +82,18 @@ export const WeddingDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
       ]);
 
       if (!eventsRes.error && eventsRes.data && eventsRes.data.length > 0) {
-        setEvents(
-          eventsRes.data.map((row, idx) =>
-            normalizeRecordMandir({
-              ...defaultWeddingEvents[idx % defaultWeddingEvents.length],
-              ...row,
-            })
-          )
+        const mappedEvents = eventsRes.data.map((row, idx) =>
+          normalizeRecordMandir({
+            ...defaultWeddingEvents[idx % defaultWeddingEvents.length],
+            ...row,
+          })
         );
+        const hasDay3 = mappedEvents.some((e) => e.day_group === 'day3');
+        if (!hasDay3) {
+          const day3Defaults = defaultWeddingEvents.filter((e) => e.day_group === 'day3');
+          mappedEvents.push(...day3Defaults);
+        }
+        setEvents(mappedEvents);
       }
 
       if (!venuesRes.error && venuesRes.data && venuesRes.data.length > 0) {
