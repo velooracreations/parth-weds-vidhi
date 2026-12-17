@@ -97,7 +97,7 @@ export const InvitationEnvelope: React.FC = () => {
                   <span className="px-2.5 py-0.5 border border-[#C5A46D]/60 rounded-full">ૐ</span>
                 </div>
 
-                <div className="text-center mt-14">
+                <div className="text-center mt-24 sm:mt-28">
                   <p className="font-gu-serif text-xl sm:text-2xl font-bold text-[#641E32]">
                     ચિ. પાર્થ &nbsp;સંગ&nbsp; ચિ. વિધિ
                   </p>
@@ -107,8 +107,8 @@ export const InvitationEnvelope: React.FC = () => {
                 </div>
 
                 <div className="text-center">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-display font-semibold tracking-[0.2em] uppercase text-[#641E32]">
-                    <Sparkles className="w-3.5 h-3.5 text-[#C5A46D]" />
+                  <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full royal-gold-foil text-[#2C1814] text-[11px] sm:text-xs font-display font-bold tracking-[0.18em] uppercase shadow-[0_8px_24px_rgba(197,164,109,0.45)] ring-2 ring-[#E5D2A4]/70">
+                    <Sparkles className="w-3.5 h-3.5 animate-pulse shrink-0" />
                     <span>
                       {stage === 'closed' ? 'Tap Wax Seal to Break & Unfold' : 'Unfolding Royal Card...'}
                     </span>
@@ -131,21 +131,36 @@ export const InvitationEnvelope: React.FC = () => {
                 />
               </motion.div>
 
-              {/* Antique Gold & Maroon Wax Seal */}
+              {/* Antique Gold & Maroon Wax Seal with Pulsing Golden Attention Halo */}
               <motion.div
                 initial={{ scale: 1, opacity: 1 }}
                 animate={
                   stage === 'opening'
                     ? { scale: 1.4, opacity: 0, rotate: 28 }
-                    : { scale: 1, opacity: 1, rotate: 0 }
+                    : { scale: [1, 1.06, 1], opacity: 1, rotate: 0 }
                 }
-                transition={{ duration: 0.45 }}
-                className="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 z-40 w-20 h-20 rounded-full bg-gradient-to-br from-[#872943] via-[#641E32] to-[#42111F] border-2 border-[#E5D2A4] shadow-[0_12px_28px_rgba(100,30,50,0.5)] flex flex-col items-center justify-center"
+                transition={
+                  stage === 'opening'
+                    ? { duration: 0.45 }
+                    : { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
+                }
+                className="absolute left-1/2 top-[43%] -translate-x-1/2 -translate-y-1/2 z-40 w-20 h-20 rounded-full bg-gradient-to-br from-[#872943] via-[#641E32] to-[#42111F] border-2 border-[#E5D2A4] shadow-[0_0_28px_rgba(229,210,164,0.7),0_12px_28px_rgba(100,30,50,0.55)] flex flex-col items-center justify-center"
               >
+                {stage === 'closed' && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -inset-2 rounded-full border-2 border-[#E5D2A4]/75 animate-ping pointer-events-none"
+                  />
+                )}
                 <span className="font-display text-base font-bold text-[#E5D2A4] tracking-wider">
                   P&amp;V
                 </span>
-                <span className="font-gu-serif text-[10px] text-[#E5D2A4]/85">શુભ વિવાહ</span>
+                <span className="font-gu-serif text-[10px] text-[#E5D2A4]/90">શુભ વિવાહ</span>
+                {stage === 'closed' && (
+                  <span className="absolute -bottom-2.5 px-2 py-0.5 rounded-full bg-[#E5D2A4] text-[#641E32] font-display text-[8px] font-extrabold tracking-[0.2em] uppercase shadow-sm">
+                    TAP
+                  </span>
+                )}
               </motion.div>
             </motion.div>
           </div>
