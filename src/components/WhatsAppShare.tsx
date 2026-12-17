@@ -4,6 +4,7 @@ import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
 import { trackFootprint } from '../utils/footprintTracker';
+import { Tilt3DCard } from './Tilt3DCard';
 
 export const WhatsAppShare: React.FC = () => {
   const { details } = useWeddingData();
@@ -29,7 +30,9 @@ export const WhatsAppShare: React.FC = () => {
 
   return (
     <section className="py-16 px-4 sm:px-6 bg-[#FFF9EF] ivory-paper-surface">
-      <div className="max-w-3xl mx-auto royal-stationery-card rounded-3xl p-8 sm:p-10 text-center">
+      <div className="max-w-3xl mx-auto">
+        <Tilt3DCard intensity={5} className="rounded-3xl">
+          <div className="royal-stationery-card rounded-3xl p-8 sm:p-10 text-center">
         <p className="font-display text-xs uppercase tracking-[0.3em] text-[#641E32] font-semibold">
           {t.eyebrow}
         </p>
@@ -59,6 +62,8 @@ export const WhatsAppShare: React.FC = () => {
             <span>{copied ? t.copied : t.copyBtn}</span>
           </button>
         </div>
+          </div>
+        </Tilt3DCard>
       </div>
     </section>
   );

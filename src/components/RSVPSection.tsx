@@ -8,6 +8,7 @@ import { trackFootprint } from '../utils/footprintTracker';
 import { RoyalDivider } from './RoyalDivider';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
+import { Tilt3DCard } from './Tilt3DCard';
 
 export const RSVPSection: React.FC = () => {
   const { lang } = useLanguage();
@@ -117,30 +118,47 @@ export const RSVPSection: React.FC = () => {
 
         {/* Interactive Signature Cultural Moment: Ultra-Realistic Brass Oil Diya */}
         <div className="mb-9 flex flex-col items-center text-center">
-          <button
-            type="button"
-            onClick={handleLightDiya}
-            aria-pressed={diyaLit}
-            className={`group relative px-7 sm:px-9 py-4 rounded-2xl border-2 transition-all duration-500 flex items-center gap-4 sm:gap-5 cursor-pointer overflow-visible ${
-              diyaLit
-                ? 'bg-gradient-to-b from-[#4F1426] via-[#641E32] to-[#3B0E1B] border-[#E5D2A4] text-[#FFF9EF] shadow-[0_18px_45px_rgba(100,30,50,0.45),0_0_55px_rgba(245,158,11,0.35)]'
-                : 'bg-[#FFFDF8] border-[#C5A46D] text-[#641E32] hover:border-[#641E32] hover:bg-[#FFF9EF] shadow-[0_10px_28px_rgba(73,48,45,0.1)]'
-            }`}
-          >
-            {/* Ultra-Realistic Sculpted Brass & Terracotta Diya + Multi-Layered Flame */}
-            <span className="relative flex items-center justify-center w-16 h-16 shrink-0">
-              {/* Warm Ambient Flame Halo when Lit */}
-              {diyaLit && (
-                <motion.span
+          <Tilt3DCard intensity={6} className="w-full max-w-xl rounded-2xl">
+            <button
+              type="button"
+              onClick={handleLightDiya}
+              aria-pressed={diyaLit}
+              className={`group relative w-full px-5 sm:px-7 py-4 sm:py-5 rounded-2xl border-2 transition-all duration-500 flex flex-col sm:flex-row items-center justify-between gap-4 cursor-pointer overflow-hidden ${
+                diyaLit
+                  ? 'bg-gradient-to-r from-[#4F1426] via-[#641E32] to-[#3B0E1B] border-[#E5D2A4] text-[#FFF9EF] shadow-[0_18px_45px_rgba(100,30,50,0.45),0_0_55px_rgba(245,158,11,0.35)]'
+                  : 'bg-gradient-to-r from-[#173B43] via-[#1F4F5A] to-[#173B43] border-[#E5D2A4] text-[#FFF9EF] shadow-[0_16px_40px_rgba(16,42,48,0.35),0_0_25px_rgba(197,164,109,0.22)] hover:brightness-110'
+              }`}
+            >
+              {/* Subtle Gold Shimmer Sweep when Unlit to Catch Eye */}
+              {!diyaLit && (
+                <span
                   aria-hidden="true"
-                  animate={{
-                    scale: [1, 1.18, 0.96, 1.12, 1],
-                    opacity: [0.55, 0.85, 0.6, 0.8, 0.55],
-                  }}
-                  transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute -top-3 w-16 h-16 rounded-full bg-[radial-gradient(circle,rgba(253,224,71,0.75)_0%,rgba(245,158,11,0.38)_42%,transparent_72%)] pointer-events-none"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[#E5D2A4]/15 to-transparent -translate-x-full animate-[glassShimmer_4.5s_ease-in-out_infinite]"
                 />
               )}
+
+              <div className="flex items-center gap-4">
+                {/* Ultra-Realistic Sculpted Brass & Terracotta Diya + Multi-Layered Flame */}
+                <span className="relative flex items-center justify-center w-16 h-16 shrink-0">
+                  {!diyaLit && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-2 w-6 h-6 rounded-full border border-[#E5D2A4]/80 animate-ping pointer-events-none"
+                    />
+                  )}
+
+                  {/* Warm Ambient Flame Halo when Lit */}
+                  {diyaLit && (
+                    <motion.span
+                      aria-hidden="true"
+                      animate={{
+                        scale: [1, 1.18, 0.96, 1.12, 1],
+                        opacity: [0.55, 0.85, 0.6, 0.8, 0.55],
+                      }}
+                      transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut' }}
+                      className="absolute -top-3 w-16 h-16 rounded-full bg-[radial-gradient(circle,rgba(253,224,71,0.75)_0%,rgba(245,158,11,0.38)_42%,transparent_72%)] pointer-events-none"
+                    />
+                  )}
 
               <svg viewBox="0 0 80 80" className="w-16 h-16 relative z-10 overflow-visible" aria-hidden="true">
                 <defs>
@@ -254,19 +272,26 @@ export const RSVPSection: React.FC = () => {
               )}
             </span>
 
-            <div className="text-left">
-              <span className="block font-display text-xs sm:text-sm font-bold uppercase tracking-[0.16em]">
-                {diyaLit ? t.diyaLitTitle : t.diyaUnlitTitle}
-              </span>
-              <span
-                className={`block font-gu-serif text-xs mt-0.5 ${
-                  diyaLit ? 'text-[#E5D2A4]' : 'text-[#8F6B35]'
-                }`}
-              >
-                {diyaLit ? t.diyaLitSub : t.diyaUnlitSub}
-              </span>
-            </div>
-          </button>
+                <div className="text-center sm:text-left">
+                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E5D2A4]/15 border border-[#E5D2A4]/45 font-display text-[9px] uppercase tracking-[0.22em] text-[#E5D2A4] mb-1">
+                    {diyaLit ? 'Sacred Wish Offered' : 'Interactive Moment'}
+                  </span>
+                  <span className="block font-display text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-[#FFF9EF]">
+                    {diyaLit ? t.diyaLitTitle : t.diyaUnlitTitle}
+                  </span>
+                  <span className="block font-gu-serif text-xs mt-0.5 text-[#E5D2A4]">
+                    {diyaLit ? t.diyaLitSub : t.diyaUnlitSub}
+                  </span>
+                </div>
+              </div>
+
+              {!diyaLit && (
+                <span className="shrink-0 px-4 py-2 rounded-full royal-gold-foil text-[#2C1814] font-display text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] shadow-[0_6px_18px_rgba(229,210,164,0.45)] group-hover:scale-105 transition-transform">
+                  Light Diya
+                </span>
+              )}
+            </button>
+          </Tilt3DCard>
         </div>
 
         <motion.div

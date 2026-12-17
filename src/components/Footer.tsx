@@ -4,6 +4,7 @@ import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
 import { RoyalAtmosphere } from './RoyalAtmosphere';
+import { Tilt3DCard } from './Tilt3DCard';
 
 interface FooterProps {
   onReplayIntro: () => void;
@@ -31,7 +32,9 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
         {/* Royal Rose Petals Shower */}
         <RoyalAtmosphere variant="gold-petals" />
 
-        <div className="relative z-10 max-w-2xl mx-auto px-6 py-10 rounded-3xl royal-glass-dark cinema-3d-rise">
+        <div className="relative z-10 max-w-2xl w-full mx-auto cinema-3d-rise">
+          <Tilt3DCard intensity={5} className="rounded-3xl">
+            <div className="px-6 py-10 rounded-3xl royal-glass-dark">
           <p className="font-gu-serif text-lg sm:text-xl text-[#E5D2A4] mb-3">
             || શુભ લગ્ન ||
           </p>
@@ -64,6 +67,8 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
               <span>{t.replay}</span>
             </button>
           </div>
+            </div>
+          </Tilt3DCard>
         </div>
       </div>
 
