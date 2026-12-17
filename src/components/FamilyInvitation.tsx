@@ -26,7 +26,7 @@ export const FamilyInvitation: React.FC = () => {
           <h2 className="mt-2 font-gu-serif text-3xl sm:text-5xl font-bold text-[#641E32]">
             આશિષ ના અવસર
           </h2>
-          <RoyalDivider tone="gold-on-ivory" label="Samagra Rajyaguru Parivar & Mosal Paksh" />
+          <RoyalDivider tone="gold-on-ivory" label="સમગ્ર રાજ્યગુરૂ પરિવાર & મોસાળપક્ષ" />
         </motion.div>
 
         {/* Engraved Patrika Ledger (open ivory typography, antique gold hairlines) */}
