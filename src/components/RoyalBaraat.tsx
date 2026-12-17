@@ -8,7 +8,7 @@ export const RoyalBaraat: React.FC = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 1.0, ease: 'easeOut' }}
-      className="relative w-screen h-screen flex flex-col items-center justify-end bg-[#173B43] overflow-hidden"
+      className="relative w-full h-full min-h-dvh flex flex-col items-center justify-end bg-[#173B43] overflow-hidden"
     >
       {/* Full-Bleed Royal Elephant Baraat Canvas */}
       <motion.img
@@ -44,12 +44,12 @@ export const RoyalBaraat: React.FC = () => {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.45, duration: 0.85 }}
-        className="relative z-10 text-center pb-10 px-6"
+        className="relative z-10 text-center pb-20 sm:pb-12 px-4 sm:px-6 max-w-full"
       >
-        <p className="font-gu-serif text-xl sm:text-3xl text-[#E5D2A4] drop-shadow-lg">
+        <p className="font-gu-serif text-lg sm:text-3xl text-[#E5D2A4] drop-shadow-lg leading-snug">
           શાહી જાન પ્રસ્થાન અને મંગલ સ્વાગત
         </p>
-        <p className="font-display text-xs sm:text-sm uppercase tracking-[0.34em] text-[#FFF9EF] mt-1.5 drop-shadow">
+        <p className="font-display text-[10px] sm:text-sm uppercase tracking-[0.18em] sm:tracking-[0.34em] text-[#FFF9EF] mt-1.5 drop-shadow">
           The Royal Elephant Procession
         </p>
       </motion.div>
