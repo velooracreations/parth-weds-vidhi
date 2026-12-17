@@ -2,6 +2,7 @@ import { useState, useEffect, lazy, Suspense, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WeddingDataProvider } from './context/WeddingDataContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { PalaceIntro } from './components/PalaceIntro';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -319,8 +320,10 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <WeddingDataProvider>
-      <AppRoutes />
-    </WeddingDataProvider>
+    <LanguageProvider>
+      <WeddingDataProvider>
+        <AppRoutes />
+      </WeddingDataProvider>
+    </LanguageProvider>
   );
 }

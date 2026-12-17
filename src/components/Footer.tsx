@@ -1,6 +1,8 @@
 import React from 'react';
 import { RotateCcw } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
+import { useLanguage } from '../context/LanguageContext';
+import { uiText } from '../data/translations';
 import { RoyalAtmosphere } from './RoyalAtmosphere';
 
 interface FooterProps {
@@ -9,6 +11,8 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
   const { details } = useWeddingData();
+  const { lang } = useLanguage();
+  const t = uiText[lang].footer;
 
   return (
     <footer className="relative overflow-hidden bg-[#173B43] text-[#FFF9EF]">
@@ -37,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
           </h2>
 
           <p className="mt-3 font-serif-royal italic text-lg sm:text-xl text-[#FFF9EF]/95">
-            A New Beginning. A Lifetime of Togetherness.
+            {t.sub}
           </p>
 
           <p className="mt-2 font-display text-sm tracking-[0.3em] text-[#E5D2A4] font-semibold">
@@ -47,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
           <div className="my-6 h-px w-28 mx-auto bg-[#C5A46D]/60" />
 
           <p className="text-xs sm:text-sm text-[#FFF9EF]/85 max-w-md mx-auto leading-relaxed">
-            &ldquo;Thank you for being a part of our beautiful celebration. Your love, blessings and presence mean everything to us.&rdquo;
+            &ldquo;{t.quote}&rdquo;
           </p>
 
           <div className="mt-7">
@@ -57,7 +61,7 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
               className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full royal-gold-foil text-[#2C1814] font-display text-xs font-bold tracking-[0.18em] uppercase shadow-xl hover:brightness-105 transition-all cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
-              <span>Replay The Royal Experience</span>
+              <span>{t.replay}</span>
             </button>
           </div>
         </div>

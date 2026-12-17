@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Calendar, Clock, MapPin, CalendarPlus } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
+import { useLanguage } from '../context/LanguageContext';
+import { uiText, eventHiTranslations } from '../data/translations';
 import { CeremonyIllustration } from './CeremonyIllustrations';
 import { invitationSourceText } from '../data/invitationContent';
 import { generateGoogleCalendarUrl } from '../utils/calendar';
@@ -12,6 +14,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const WeddingTimeline: React.FC = () => {
   const { events } = useWeddingData();
+  const { lang } = useLanguage();
+  const t = uiText[lang].events;
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -71,6 +75,24 @@ export const WeddingTimeline: React.FC = () => {
         {groupEvents.map((event, idx) => {
           const isLeftOnDesktop = idx % 2 === 0;
           const displayNum = startIdx + idx + 1;
+          const hi = eventHiTranslations[event.id];
+          const primaryTitle =
+            lang === 'en' ? event.english_title : lang === 'hi' && hi ? hi.title : event.gujarati_title;
+          const secondaryTitle =
+            lang === 'en' ? event.gujarati_title : event.english_title;
+          const descPrimary =
+            lang === 'en'
+              ? event.description_english
+              : lang === 'hi' && hi
+              ? hi.description
+              : event.description_gujarati;
+          const descSecondary = lang === 'en' ? '' : event.description_english;
+          const dateText =
+            lang === 'en' ? event.date_english : lang === 'hi' && hi ? hi.date : event.date_gujarati;
+          const timeText =
+            lang === 'en' ? event.time_english : lang === 'hi' && hi ? hi.time : event.time_gujarati;
+          const venueText =
+            lang === 'en' ? event.venue_english : lang === 'hi' && hi ? hi.venue : event.venue_gujarati;
 
           return (
             <div
@@ -88,10 +110,10 @@ export const WeddingTimeline: React.FC = () => {
                         Ritual 0{displayNum}
                       </span>
                       <h4 className="font-gu-serif text-2xl font-bold text-[#641E32] mt-0.5">
-                        {event.gujarati_title}
+                        {primaryTitle}
                       </h4>
                       <p className="font-display text-xs uppercase tracking-[0.16em] text-[#49302D]/75 font-semibold">
-                        {event.english_title}
+                        {secondaryTitle}
                       </p>
                     </div>
 
@@ -101,28 +123,30 @@ export const WeddingTimeline: React.FC = () => {
                   </div>
 
                   <p className="mt-3 font-gu-sans text-xs sm:text-sm text-[#49302D] leading-relaxed">
-                    {event.description_gujarati}
+                    {descPrimary}
                   </p>
-                  <p className="mt-1 text-xs text-[#49302D]/75 italic">
-                    {event.description_english}
-                  </p>
+                  {descSecondary && (
+                    <p className="mt-1 text-xs text-[#49302D]/75 italic">
+                      {descSecondary}
+                    </p>
+                  )}
 
                   <div className="mt-4 pt-3 border-t border-[#E8DCC8] space-y-1.5 text-xs font-gu-sans text-[#49302D]">
                     <p className="flex items-center gap-2 font-semibold">
                       <Calendar className="w-3.5 h-3.5 text-[#641E32] shrink-0" />
-                      <span>{event.date_gujarati}</span>
+                      <span>{dateText}</span>
                     </p>
                     <p className="flex items-center gap-2 font-bold text-[#641E32]">
                       <Clock className="w-3.5 h-3.5 text-[#641E32] shrink-0" />
-                      <span>{event.time_gujarati}</span>
+                      <span>{timeText}</span>
                     </p>
                     <p className="flex items-start gap-2">
                       <MapPin className="w-3.5 h-3.5 text-[#641E32] shrink-0 mt-0.5" />
-                      <span>{event.venue_gujarati}</span>
+                      <span>{venueText}</span>
                     </p>
                   </div>
 
-                  {event.card_spelling_note && (
+                  {event.card_spelling_note && lang === 'gu' && (
                     <p className="mt-3 text-[11px] font-gu-sans text-[#8F6B35] italic">
                       {event.card_spelling_note}
                     </p>
@@ -142,7 +166,7 @@ export const WeddingTimeline: React.FC = () => {
                       className="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-display font-bold uppercase tracking-[0.16em] text-[#641E32] hover:text-[#8F6B35] transition-colors"
                     >
                       <CalendarPlus className="w-3.5 h-3.5 shrink-0" />
-                      <span>Add To Calendar</span>
+                      <span>{t.addToCal}</span>
                     </a>
                   </div>
                 </article>
@@ -168,12 +192,12 @@ export const WeddingTimeline: React.FC = () => {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-14">
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#641E32] font-semibold">
-            Mangalik Prasango
+            {t.eyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-[#641E32]">
-            The Wedding Celebrations
+            {t.heading}
           </h2>
-          <RoyalDivider tone="gold-on-ivory" label="માંગલિક પ્રસંગો" />
+          <RoyalDivider tone="gold-on-ivory" label={t.divider} />
           <p className="mt-1 font-gu-sans text-xs sm:text-sm text-[#49302D]/85 max-w-2xl mx-auto">
             {invitationSourceText.invocations.vakratunda}
           </p>
@@ -183,10 +207,10 @@ export const WeddingTimeline: React.FC = () => {
         <div className="mb-16">
           <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#641E32] text-[#FFF9EF] border border-[#C5A46D]/70 shadow-md">
             <span className="block font-display text-[11px] uppercase tracking-[0.25em] text-[#E5D2A4]">
-              Day 01 • Wednesday, 27 January 2027
+              {t.day1Title}
             </span>
             <h3 className="font-gu-serif text-sm sm:text-lg font-semibold mt-0.5">
-              તા. ૨૭-૦૧-૨૦૨૭ ને બુધવાર, પોષ વદ ૬ • શુભ સ્થળ: બંધન પાર્ટી પ્લોટ, સિહોર
+              {t.day1Sub}
             </h3>
           </div>
 
@@ -197,10 +221,10 @@ export const WeddingTimeline: React.FC = () => {
         <div className={day3Events.length > 0 ? 'mb-16' : ''}>
           <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#173B43] text-[#FFF9EF] border border-[#C5A46D]/70 shadow-md">
             <span className="block font-display text-[11px] uppercase tracking-[0.25em] text-[#E5D2A4]">
-              Day 02 • Thursday, 28 January 2027 (The Royal Wedding Day)
+              {t.day2Title}
             </span>
             <h3 className="font-gu-serif text-sm sm:text-lg font-semibold mt-0.5">
-              તા. ૨૮-૦૧-૨૦૨૭ ને ગુરૂવાર, પોષ વદ ૭ • જાન પ્રયાણ અને હસ્ત મેળાપ
+              {t.day2Sub}
             </h3>
           </div>
 
@@ -212,10 +236,10 @@ export const WeddingTimeline: React.FC = () => {
           <div>
             <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#641E32] text-[#FFF9EF] border border-[#C5A46D]/70 shadow-md">
               <span className="block font-display text-[11px] uppercase tracking-[0.25em] text-[#E5D2A4]">
-                Day 03 • Friday, 29 January 2027 (Reception &amp; Royal Feast)
+                {t.day3Title}
               </span>
               <h3 className="font-gu-serif text-sm sm:text-lg font-semibold mt-0.5">
-                તા. ૨૯-૦૧-૨૦૨૭ ને શુક્રવાર • સત્કાર અને ભોજન સમારંભ (બંધન પાર્ટી પ્લોટ, સિહોર)
+                {t.day3Sub}
               </h3>
             </div>
 

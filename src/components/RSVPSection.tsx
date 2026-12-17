@@ -6,8 +6,12 @@ import { supabase } from '../lib/supabase';
 import { royalAudio } from '../utils/royalAudio';
 import { trackFootprint } from '../utils/footprintTracker';
 import { RoyalDivider } from './RoyalDivider';
+import { useLanguage } from '../context/LanguageContext';
+import { uiText } from '../data/translations';
 
 export const RSVPSection: React.FC = () => {
+  const { lang } = useLanguage();
+  const t = uiText[lang].rsvp;
   const [guestName, setGuestName] = useState('');
   const [mobileNumber, setMobileNumber] = useState('');
   const [guestCount, setGuestCount] = useState('2');
@@ -103,12 +107,12 @@ export const RSVPSection: React.FC = () => {
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-10">
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#641E32] font-semibold">
-            RSVP &amp; Digital Blessings
+            {t.eyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-[#641E32]">
-            Your Presence Is Our Greatest Gift
+            {t.heading}
           </h2>
-          <RoyalDivider tone="gold-on-ivory" label="આપની ઉપસ્થિતિ અમારા પ્રસંગની શોભા વધારશે" />
+          <RoyalDivider tone="gold-on-ivory" label={t.divider} />
         </div>
 
         {/* Interactive Signature Cultural Moment: Ultra-Realistic Brass Oil Diya */}
@@ -252,18 +256,14 @@ export const RSVPSection: React.FC = () => {
 
             <div className="text-left">
               <span className="block font-display text-xs sm:text-sm font-bold uppercase tracking-[0.16em]">
-                {diyaLit
-                  ? 'Blessing Diya Lit for Parth & Vidhi'
-                  : 'Tap to Light a Blessing Diya'}
+                {diyaLit ? t.diyaLitTitle : t.diyaUnlitTitle}
               </span>
               <span
                 className={`block font-gu-serif text-xs mt-0.5 ${
                   diyaLit ? 'text-[#E5D2A4]' : 'text-[#8F6B35]'
                 }`}
               >
-                {diyaLit
-                  ? '|| શુભ આશીર્વાદ || અંતરના આશીર્વાદ અર્પણ'
-                  : 'પાર્થ અને વિધિ માટે મંગલ દીપ પ્રગટાવો'}
+                {diyaLit ? t.diyaLitSub : t.diyaUnlitSub}
               </span>
             </div>
           </button>
@@ -285,10 +285,10 @@ export const RSVPSection: React.FC = () => {
             >
               <CheckCircle2 className="w-16 h-16 text-[#173B43] mx-auto" />
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#641E32]">
-                Thank You For Your Response!
+                {t.thankTitle}
               </h3>
               <p className="font-gu-serif text-lg text-[#8F6B35]">
-                આપના શુભ આશીર્વાદ બદલ હૃદયપૂર્વક આભાર.
+                {t.thankSub}
               </p>
               <p className="text-sm text-[#49302D] max-w-md mx-auto">
                 Your response has been securely recorded for the Rajyaguru &amp; Joshi families.
@@ -311,7 +311,7 @@ export const RSVPSection: React.FC = () => {
                   htmlFor="rsvp-guest-name"
                   className="block font-display text-xs uppercase tracking-[0.18em] font-bold text-[#641E32] mb-2"
                 >
-                  Guest Name *
+                  {t.guestName}
                 </label>
                 <input
                   id="rsvp-guest-name"
@@ -332,7 +332,7 @@ export const RSVPSection: React.FC = () => {
                     htmlFor="rsvp-mobile"
                     className="block font-display text-xs uppercase tracking-[0.18em] font-bold text-[#641E32] mb-2"
                   >
-                    Mobile Number *
+                    {t.mobile}
                   </label>
                   <input
                     id="rsvp-mobile"
@@ -352,7 +352,7 @@ export const RSVPSection: React.FC = () => {
                     htmlFor="rsvp-count"
                     className="block font-display text-xs uppercase tracking-[0.18em] font-bold text-[#641E32] mb-2"
                   >
-                    Number of Guests *
+                    {t.guestCount}
                   </label>
                   <input
                     id="rsvp-count"
@@ -370,7 +370,7 @@ export const RSVPSection: React.FC = () => {
 
               <div>
                 <span className="block font-display text-xs uppercase tracking-[0.18em] font-bold text-[#641E32] mb-2">
-                  Attendance Confirmation *
+                  {t.attendance}
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <button
@@ -382,7 +382,7 @@ export const RSVPSection: React.FC = () => {
                         : 'bg-white text-[#49302D] border-[#C5A46D]/60 hover:border-[#641E32]'
                     }`}
                   >
-                    Happily Accept
+                    {t.accept}
                   </button>
 
                   <button
@@ -394,7 +394,7 @@ export const RSVPSection: React.FC = () => {
                         : 'bg-white text-[#49302D] border-[#C5A46D]/60 hover:border-[#173B43]'
                     }`}
                   >
-                    Regretfully Decline
+                    {t.decline}
                   </button>
                 </div>
               </div>
@@ -404,7 +404,7 @@ export const RSVPSection: React.FC = () => {
                   htmlFor="rsvp-message"
                   className="block font-display text-xs uppercase tracking-[0.18em] font-bold text-[#641E32] mb-2"
                 >
-                  Personal Message &amp; Blessings
+                  {t.message}
                 </label>
                 <textarea
                   id="rsvp-message"
@@ -424,7 +424,7 @@ export const RSVPSection: React.FC = () => {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 rounded-full royal-gold-foil text-[#2C1814] font-display text-xs font-bold tracking-[0.2em] uppercase shadow-lg hover:brightness-105 disabled:opacity-60 transition-all cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
-                  <span>{submitting ? 'Sending...' : 'Send My Response'}</span>
+                  <span>{submitting ? t.submitting : t.submit}</span>
                 </button>
               </div>
             </form>

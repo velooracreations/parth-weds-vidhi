@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 import { CalendarPlus, ChevronDown, ScrollText } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
+import { useLanguage } from '../context/LanguageContext';
+import { uiText } from '../data/translations';
 import { downloadIcsFile } from '../utils/calendar';
 import { RoyalAtmosphere } from './RoyalAtmosphere';
 import { Tilt3DCard } from './Tilt3DCard';
@@ -12,6 +14,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const HeroSection: React.FC = () => {
   const { details } = useWeddingData();
+  const { lang } = useLanguage();
+  const t = uiText[lang].hero;
   const heroRef = useRef<HTMLElement>(null);
   const bgLayerRef = useRef<HTMLDivElement>(null);
   const archLayerRef = useRef<HTMLDivElement>(null);
@@ -168,7 +172,7 @@ export const HeroSection: React.FC = () => {
               </div>
               <div className="mt-2 py-2 px-4 rounded-lg bg-[#641E32] border border-[#C5A46D]/70 text-center cinema-3d-badge shadow-lg">
                 <p className="font-gu-serif text-sm sm:text-base text-[#E5D2A4]">
-                  {details.groomGujarati} &nbsp;સંગ&nbsp; {details.brideGujarati}
+                  {t.coupleBanner}
                 </p>
               </div>
             </div>
@@ -184,11 +188,11 @@ export const HeroSection: React.FC = () => {
             className="text-center lg:text-left"
           >
           <p className="font-gu-serif text-base sm:text-lg text-[#E5D2A4] mb-2">
-            || શ્રી ગણેશાય નમોસ્તુભ્યમ્ ||
+            {t.ganesh}
           </p>
 
           <span className="inline-block px-4 py-1 rounded-full border border-[#C5A46D]/60 bg-[#641E32]/80 text-[#E5D2A4] font-display text-[10px] sm:text-[11px] uppercase tracking-[0.28em] mb-4">
-            The Royal Wedding Invitation
+            {t.badge}
           </span>
 
           <h1 className="font-display text-4xl sm:text-6xl xl:text-[68px] font-bold tracking-[0.08em] royal-gold-text leading-[1.06]">
@@ -200,16 +204,16 @@ export const HeroSection: React.FC = () => {
           </h1>
 
           <p className="mt-4 font-serif-royal italic text-xl sm:text-2xl text-[#FFF9EF]/95 max-w-xl mx-auto lg:mx-0">
-            &ldquo;{details.tagline}&rdquo;
+            &ldquo;{t.tagline}&rdquo;
           </p>
 
           <div className="mt-5 inline-flex flex-wrap items-center justify-center lg:justify-start gap-3">
             <div className="px-5 py-2.5 rounded-xl bg-[#FFF9EF]/10 border border-[#C5A46D]/60 backdrop-blur-xs">
               <span className="block font-display text-xs sm:text-sm font-bold tracking-[0.22em] text-[#E5D2A4]">
-                {details.weddingDate}
+                {t.date}
               </span>
               <span className="block font-gu-sans text-xs text-[#FFF9EF]/85 mt-0.5">
-                {details.weddingDateGujarati}
+                {t.dateSub}
               </span>
             </div>
           </div>
@@ -221,7 +225,7 @@ export const HeroSection: React.FC = () => {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full royal-gold-foil text-[#2C1814] font-display text-xs font-bold tracking-[0.18em] uppercase shadow-[0_12px_30px_rgba(197,164,109,0.35)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer"
             >
               <ScrollText className="w-4 h-4" />
-              <span>Explore The Invitation</span>
+              <span>{t.exploreBtn}</span>
             </button>
 
             <button
@@ -230,7 +234,7 @@ export const HeroSection: React.FC = () => {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full border border-[#C5A46D] bg-[#173B43]/75 text-[#E5D2A4] font-display text-xs font-semibold tracking-[0.18em] uppercase hover:bg-[#641E32] transition-colors cursor-pointer"
             >
               <CalendarPlus className="w-4 h-4" />
-              <span>Save The Date</span>
+              <span>{t.saveBtn}</span>
             </button>
           </div>
           </motion.div>
@@ -247,7 +251,7 @@ export const HeroSection: React.FC = () => {
         className="relative z-10 mt-6 flex flex-col items-center gap-1 text-[#E5D2A4]/85 hover:text-[#E5D2A4] transition-colors cursor-pointer"
         aria-label="Scroll to countdown"
       >
-        <span className="font-display text-[10px] uppercase tracking-[0.3em]">Scroll Down</span>
+        <span className="font-display text-[10px] uppercase tracking-[0.3em]">{t.scrollDown}</span>
         <ChevronDown className="w-5 h-5 animate-bounce" />
       </button>
     </section>

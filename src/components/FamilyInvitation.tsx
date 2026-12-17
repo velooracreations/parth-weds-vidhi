@@ -2,10 +2,14 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Phone, MapPin } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
+import { useLanguage } from '../context/LanguageContext';
+import { uiText } from '../data/translations';
 import { RoyalDivider } from './RoyalDivider';
 
 export const FamilyInvitation: React.FC = () => {
   const { family } = useWeddingData();
+  const { lang } = useLanguage();
+  const t = uiText[lang].family;
 
   return (
     <section
@@ -21,12 +25,12 @@ export const FamilyInvitation: React.FC = () => {
           className="text-center mb-12"
         >
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#641E32] font-semibold">
-            With The Blessings Of Our Elders
+            {t.eyebrow}
           </p>
           <h2 className="mt-2 font-gu-serif text-3xl sm:text-5xl font-bold text-[#641E32]">
-            આશિષ ના અવસર
+            {t.heading}
           </h2>
-          <RoyalDivider tone="gold-on-ivory" label="સમગ્ર રાજ્યગુરૂ પરિવાર & મોસાળપક્ષ" />
+          <RoyalDivider tone="gold-on-ivory" label={t.divider} />
         </motion.div>
 
         {/* Engraved Patrika Ledger (open ivory typography, antique gold hairlines) */}
@@ -34,7 +38,7 @@ export const FamilyInvitation: React.FC = () => {
           {/* 1. લિ. સ્નેહાધિન */}
           <div>
             <h3 className="font-gu-serif text-xl sm:text-2xl font-bold text-[#641E32] text-center mb-5">
-              ❀ લિ. સ્નેહાધિન ❀
+              {t.snehadhin}
             </h3>
 
             <div className="space-y-2 max-w-3xl mx-auto">
@@ -53,7 +57,7 @@ export const FamilyInvitation: React.FC = () => {
           {/* 2. સ્વાગતોત્સુક */}
           <div className="text-center">
             <h3 className="font-gu-serif text-xl sm:text-2xl font-bold text-[#641E32] mb-4">
-              ❀ સ્વાગતોત્સુક ❀
+              {t.swagatotsuk}
             </h3>
             <div className="space-y-1.5 font-gu-sans text-sm sm:text-base text-[#49302D] font-medium">
               {family.swagatotsuk.map((person, idx) => (
@@ -65,7 +69,7 @@ export const FamilyInvitation: React.FC = () => {
           {/* 3. મોસાળ પક્ષ */}
           <div>
             <h3 className="font-gu-serif text-xl sm:text-2xl font-bold text-[#641E32] text-center mb-5">
-              ❀ મોસાળ પક્ષ ❀
+              {t.mosal}
             </h3>
 
             <div className="space-y-2 max-w-3xl mx-auto">
@@ -88,7 +92,7 @@ export const FamilyInvitation: React.FC = () => {
           {/* 4. દર્શનાભિલાષી */}
           <div>
             <h3 className="font-gu-serif text-xl sm:text-2xl font-bold text-[#641E32] text-center mb-5">
-              ❀ દર્શનાભિલાષી ❀
+              {t.darshanabhilashi}
             </h3>
 
             <div className="space-y-2 max-w-3xl mx-auto">
@@ -106,7 +110,7 @@ export const FamilyInvitation: React.FC = () => {
 
           {/* 5. નિવાસ સ્થાન & Contact */}
           <div className="pt-7 border-t border-[#C5A46D]/50 text-center space-y-2">
-            <p className="font-gu-serif text-lg font-bold text-[#641E32]">નિવાસ સ્થાન</p>
+            <p className="font-gu-serif text-lg font-bold text-[#641E32]">{t.niwas}</p>
             <p className="font-gu-sans text-base font-bold text-[#49302D]">
               {family.residence.head}
             </p>

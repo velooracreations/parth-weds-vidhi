@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useWeddingData } from '../context/WeddingDataContext';
+import { useLanguage } from '../context/LanguageContext';
+import { uiText } from '../data/translations';
 import { RoyalDivider } from './RoyalDivider';
 import { Tilt3DCard } from './Tilt3DCard';
 
@@ -25,6 +27,8 @@ function getTargetKolkataEpoch(isoTarget: string): number {
 
 export const Countdown: React.FC = () => {
   const { details } = useWeddingData();
+  const { lang } = useLanguage();
+  const t = uiText[lang].countdown;
 
   const computeTime = (): TimeParts => {
     const nowMs = getKolkataNowEpoch();
@@ -55,10 +59,10 @@ export const Countdown: React.FC = () => {
   }, [details.weddingIsoTarget]);
 
   const boxes = [
-    { label: 'DAYS', gu: 'દિવસો', value: time.days },
-    { label: 'HOURS', gu: 'કલાક', value: time.hours },
-    { label: 'MINUTES', gu: 'મિનિટ', value: time.minutes },
-    { label: 'SECONDS', gu: 'સેકન્ડ', value: time.seconds },
+    { label: 'DAYS', gu: t.days, value: time.days },
+    { label: 'HOURS', gu: t.hours, value: time.hours },
+    { label: 'MINUTES', gu: t.minutes, value: time.minutes },
+    { label: 'SECONDS', gu: t.seconds, value: time.seconds },
   ];
 
   return (
@@ -71,10 +75,10 @@ export const Countdown: React.FC = () => {
 
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <p className="font-display text-xs uppercase tracking-[0.34em] text-[#E5D2A4] font-semibold">
-          The Royal Celebration Begins In
+          {t.title}
         </p>
         <p className="font-gu-serif text-sm sm:text-base text-[#FFF9EF]/90 mt-1">
-          શુભ વિવાહ મુહૂર્ત • ૨૮ જાન્યુઆરી ૨૦૨૭ (IST)
+          {t.sub}
         </p>
 
         <RoyalDivider tone="gold-on-dark" />
@@ -82,7 +86,7 @@ export const Countdown: React.FC = () => {
         {time.arrived ? (
           <div className="mt-6 py-8 px-6 rounded-2xl border border-[#C5A46D] bg-[#4A1424]/80 max-w-2xl mx-auto">
             <h2 className="font-display text-2xl sm:text-4xl font-bold royal-gold-text tracking-wider">
-              THE CELEBRATION OF LOVE HAS BEGUN!
+              {t.arrivedTitle}
             </h2>
             <p className="font-gu-serif text-base text-[#E5D2A4] mt-2">
               || શુભ વિવાહ || ચિ. પાર્થ સંગ ચિ. વિધિ

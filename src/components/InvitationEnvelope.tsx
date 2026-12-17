@@ -6,10 +6,14 @@ import { royalAudio } from '../utils/royalAudio';
 import { trackFootprint } from '../utils/footprintTracker';
 import { RoyalDivider } from './RoyalDivider';
 import { Sparkles } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { uiText } from '../data/translations';
 
 type EnvelopeStage = 'closed' | 'opening' | 'opened';
 
 export const InvitationEnvelope: React.FC = () => {
+  const { lang } = useLanguage();
+  const t = uiText[lang].envelope;
   const [stage, setStage] = useState<EnvelopeStage>('closed');
 
   const handleOpenEnvelope = () => {
@@ -43,12 +47,12 @@ export const InvitationEnvelope: React.FC = () => {
       <div className="max-w-5xl mx-auto relative z-10">
         <div className="text-center mb-12">
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#E5D2A4] font-semibold">
-            The Royal Keepsake
+            {t.eyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold royal-gold-text">
-            Open The Royal Wedding Invitation
+            {t.heading}
           </h2>
-          <RoyalDivider tone="gold-on-dark" label="શુભ વિવાહ કંકોતરી • ૨૮ જાન્યુઆરી ૨૦૨૭" />
+          <RoyalDivider tone="gold-on-dark" label={t.divider} />
         </div>
 
         {stage !== 'opened' ? (
@@ -112,7 +116,7 @@ export const InvitationEnvelope: React.FC = () => {
                   <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full royal-gold-foil text-[#2C1814] text-[11px] sm:text-xs font-display font-bold tracking-[0.18em] uppercase shadow-[0_8px_24px_rgba(197,164,109,0.45)] ring-2 ring-[#E5D2A4]/70">
                     <Sparkles className="w-3.5 h-3.5 animate-pulse shrink-0" />
                     <span>
-                      {stage === 'closed' ? 'Tap Wax Seal to Break & Unfold' : 'Unfolding Royal Card...'}
+                      {stage === 'closed' ? t.tapPrompt : t.unfolding}
                     </span>
                   </span>
                 </div>

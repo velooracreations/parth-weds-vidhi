@@ -2,6 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { BookOpen } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
+import { useLanguage } from '../context/LanguageContext';
+import { uiText } from '../data/translations';
 import { invitationSourceText } from '../data/invitationContent';
 
 interface InvitationCardProps {
@@ -10,6 +12,9 @@ interface InvitationCardProps {
 
 export const InvitationCard: React.FC<InvitationCardProps> = ({ onCloseEnvelope }) => {
   const { family } = useWeddingData();
+  const { lang } = useLanguage();
+  const t = uiText[lang].envelope;
+  const st = uiText[lang].story;
 
   return (
     <motion.div
@@ -22,7 +27,7 @@ export const InvitationCard: React.FC<InvitationCardProps> = ({ onCloseEnvelope 
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#C5A46D]/40">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#641E32] text-[#E5D2A4] text-xs font-display font-semibold tracking-wider uppercase">
           <BookOpen className="w-3.5 h-3.5" />
-          <span>Royal Patrika • શુભ વિવાહ</span>
+          <span>{t.patrikaBadge}</span>
         </div>
 
         {onCloseEnvelope && (
@@ -31,7 +36,7 @@ export const InvitationCard: React.FC<InvitationCardProps> = ({ onCloseEnvelope 
             onClick={onCloseEnvelope}
             className="text-xs font-display uppercase tracking-widest text-[#641E32] hover:underline cursor-pointer"
           >
-            Refold Envelope
+            {t.refold}
           </button>
         )}
       </div>
@@ -89,15 +94,15 @@ export const InvitationCard: React.FC<InvitationCardProps> = ({ onCloseEnvelope 
 
         <div className="pt-4 border-t border-[#C5A46D]/30 space-y-3 text-sm font-gu-sans text-[#49302D] max-w-2xl mx-auto leading-loose">
           <p className="font-semibold text-[#641E32]">
-            {invitationSourceText.mainCard.openingBlessing}
+            {t.openingBlessing}
           </p>
-          <p>{invitationSourceText.mainCard.groomParentLine}</p>
-          <p className="font-bold text-[#641E32]">{invitationSourceText.mainCard.brideOrigin}</p>
-          <p>{invitationSourceText.mainCard.closingInvitationParagraph}</p>
+          <p>{st.groomParents}</p>
+          <p className="font-bold text-[#641E32]">{st.brideOrigin}</p>
+          <p>{t.closingParagraph}</p>
         </div>
 
         <div className="pt-4 border-t border-[#C5A46D]/30 text-sm font-gu-sans text-[#641E32]">
-          <p className="font-bold">{invitationSourceText.frontCard.nimantrakLabel}</p>
+          <p className="font-bold">{t.nimantrak}</p>
           <p className="font-semibold mt-1">{family.residence.head}</p>
           <p className="text-xs text-[#49302D] mt-0.5">{family.residence.address}</p>
           <p className="text-xs font-semibold mt-1">

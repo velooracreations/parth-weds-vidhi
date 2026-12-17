@@ -1,11 +1,15 @@
 import React from 'react';
 import { Calendar, MapPin, UtensilsCrossed } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
+import { useLanguage } from '../context/LanguageContext';
+import { uiText } from '../data/translations';
 import { RoyalDivider } from './RoyalDivider';
 import { Tilt3DCard } from './Tilt3DCard';
 
 export const BhojanSection: React.FC = () => {
   const { bhojan } = useWeddingData();
+  const { lang } = useLanguage();
+  const t = uiText[lang].bhojan;
 
   return (
     <section
@@ -15,10 +19,10 @@ export const BhojanSection: React.FC = () => {
       <div className="max-w-5xl mx-auto relative z-10">
         <div className="text-center mb-12">
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#E5D2A4] font-semibold">
-            Reception
+            {t.eyebrow}
           </p>
           <h2 className="mt-2 font-gu-serif text-3xl sm:text-5xl font-bold royal-gold-text">
-            સત્કાર સમારંભ
+            {t.heading}
           </h2>
           <RoyalDivider tone="gold-on-dark" />
         </div>
@@ -48,28 +52,28 @@ export const BhojanSection: React.FC = () => {
           {/* Verbatim Reception & Bhojan Content from Photo 6 */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left cinema-wing-right">
             <p className="font-gu-sans text-sm sm:text-base text-[#FFF9EF]/95 leading-relaxed">
-              {bhojan.introText}
+              {t.intro}
             </p>
 
             <div className="p-6 rounded-2xl bg-[#4A1424]/85 border border-[#C5A46D]/60 space-y-3 shadow-lg">
               <div className="inline-flex items-center gap-2 text-[#E5D2A4] font-gu-serif font-bold text-lg">
                 <UtensilsCrossed className="w-4 h-4 text-[#C5A46D]" />
-                <span>{bhojan.heading}</span>
+                <span>{t.cardHeading}</span>
               </div>
 
-              <p className="font-gu-sans text-sm text-[#FFF9EF]/90">{bhojan.inviteLine}</p>
+              <p className="font-gu-sans text-sm text-[#FFF9EF]/90">{t.inviteLine}</p>
 
               <div className="pt-2 space-y-1.5 font-gu-sans text-sm font-semibold text-[#E5D2A4]">
                 <p className="flex items-center justify-center lg:justify-start gap-2">
                   <Calendar className="w-4 h-4 text-[#C5A46D] shrink-0" />
-                  <span>{bhojan.dateTimeGujarati}</span>
+                  <span>{t.dateTime}</span>
                 </p>
                 <p className="text-xs font-display uppercase tracking-wider text-[#FFF9EF]/75 lg:pl-6">
                   {bhojan.dateTimeEnglish}
                 </p>
                 <p className="flex items-center justify-center lg:justify-start gap-2 pt-1">
                   <MapPin className="w-4 h-4 text-[#C5A46D] shrink-0" />
-                  <span>{bhojan.venueGujarati}</span>
+                  <span>{t.venue}</span>
                 </p>
               </div>
             </div>
@@ -77,10 +81,10 @@ export const BhojanSection: React.FC = () => {
             {/* ટહુકો */}
             <div className="p-5 rounded-2xl bg-[#FFF9EF] text-[#49302D] border border-[#C5A46D] text-center shadow-md">
               <h3 className="font-gu-serif text-lg font-bold text-[#641E32]">
-                ❀ {bhojan.tahukoHeading} ❀
+                {t.tahukoTitle}
               </h3>
               <p className="mt-2 font-gu-sans text-xs sm:text-sm leading-loose italic">
-                &ldquo;{bhojan.tahukoVerse}&rdquo;
+                &ldquo;{t.tahukoVerse}&rdquo;
               </p>
               <p className="mt-2 font-gu-sans text-sm font-bold text-[#641E32]">
                 {bhojan.tahukoKids}
@@ -90,7 +94,7 @@ export const BhojanSection: React.FC = () => {
             {/* નિમંત્રક */}
             <div className="pt-1 text-center lg:text-left">
               <p className="font-gu-serif text-base font-bold text-[#E5D2A4] mb-1.5">
-                {bhojan.nimantrakHeading}
+                {t.nimantrak}
               </p>
               <div className="flex flex-wrap justify-center lg:justify-start gap-x-4 gap-y-1 font-gu-sans text-xs sm:text-sm text-[#FFF9EF]/90">
                 {bhojan.nimantrakList.map((name, idx) => (

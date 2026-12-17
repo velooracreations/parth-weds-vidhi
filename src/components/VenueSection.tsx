@@ -1,11 +1,15 @@
 import React from 'react';
 import { MapPin, Navigation } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
+import { useLanguage } from '../context/LanguageContext';
+import { uiText } from '../data/translations';
 import { RoyalDivider } from './RoyalDivider';
 import { Tilt3DCard } from './Tilt3DCard';
 
 export const VenueSection: React.FC = () => {
   const { venues } = useWeddingData();
+  const { lang } = useLanguage();
+  const t = uiText[lang].venues;
 
   return (
     <section
@@ -15,12 +19,12 @@ export const VenueSection: React.FC = () => {
       <div className="max-w-5xl mx-auto relative z-10">
         <div className="text-center mb-14">
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#E5D2A4] font-semibold">
-            Royal Venues
+            {t.eyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold royal-gold-text">
-            Celebrate With Us
+            {t.heading}
           </h2>
-          <RoyalDivider tone="gold-on-dark" label="શુભ સ્થળ અને લગ્ન સ્થળ" />
+          <RoyalDivider tone="gold-on-dark" label={t.divider} />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -83,7 +87,7 @@ export const VenueSection: React.FC = () => {
                       className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-full royal-gold-foil text-[#2C1814] font-display text-xs font-bold tracking-[0.18em] uppercase shadow-md hover:brightness-105 transition-all"
                     >
                       <Navigation className="w-4 h-4" />
-                      <span>Get Directions</span>
+                      <span>{t.directions}</span>
                     </a>
                   </div>
                   </div>

@@ -1,11 +1,15 @@
 import React from 'react';
 import { useWeddingData } from '../context/WeddingDataContext';
+import { useLanguage } from '../context/LanguageContext';
+import { uiText } from '../data/translations';
 import { invitationSourceText } from '../data/invitationContent';
 import { RoyalDivider } from './RoyalDivider';
 import { Tilt3DCard } from './Tilt3DCard';
 
 export const OurStory: React.FC = () => {
-  const { details, family } = useWeddingData();
+  const { details } = useWeddingData();
+  const { lang } = useLanguage();
+  const t = uiText[lang].story;
 
   return (
     <section
@@ -23,12 +27,12 @@ export const OurStory: React.FC = () => {
       <div className="max-w-5xl mx-auto relative z-10">
         <div className="text-center mb-12">
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#641E32] font-semibold">
-            A Beautiful Beginning
+            {t.eyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-[#641E32] tracking-wide">
             {details.groom} &amp; {details.bride}
           </h2>
-          <RoyalDivider tone="gold-on-ivory" label="મંગલ રૂડા અવસરો" />
+          <RoyalDivider tone="gold-on-ivory" label={t.divider} />
         </div>
 
         {/* Open Ornamental Manuscript Scroll */}
@@ -49,10 +53,10 @@ export const OurStory: React.FC = () => {
           {/* Prayer Verse */}
           <div className="text-center my-8">
             <p className="font-gu-serif text-base sm:text-lg text-[#641E32] max-w-2xl mx-auto leading-relaxed">
-              {invitationSourceText.mainCard.prayerVerse}
+              {t.prayer}
             </p>
             <p className="mt-4 text-sm sm:text-base font-serif-royal italic text-[#49302D] max-w-2xl mx-auto">
-              {details.storyNote}
+              {t.note}
             </p>
           </div>
 
@@ -62,16 +66,16 @@ export const OurStory: React.FC = () => {
               <Tilt3DCard intensity={7} className="rounded-t-[100px] rounded-b-xl">
                 <div className="py-7 px-6 rounded-t-[100px] rounded-b-xl border border-[#C5A46D]/65 bg-[#FFFDF8]/85 text-center shadow-sm">
                   <span className="inline-block px-3 py-0.5 rounded-full bg-[#641E32]/10 text-[#641E32] font-display text-[10px] uppercase tracking-[0.22em] font-bold mb-2">
-                    Groom • વરરાજા
+                    {t.groomBadge}
                   </span>
                   <h3 className="font-gu-serif text-2xl sm:text-3xl font-bold text-[#641E32]">
-                    {family.groomLineage.name}
+                    {t.groomName}
                   </h3>
                   <p className="font-gu-sans text-xs font-semibold text-[#8F6B35] mt-2">
-                    {family.groomLineage.origin}
+                    {t.groomOrigin}
                   </p>
                   <p className="font-gu-sans text-sm text-[#49302D] mt-2 leading-relaxed">
-                    {family.groomLineage.parents}
+                    {t.groomParents}
                   </p>
                 </div>
               </Tilt3DCard>
@@ -79,7 +83,7 @@ export const OurStory: React.FC = () => {
 
             <div className="md:col-span-1 flex flex-col items-center justify-center cinema-center-crest">
               <div className="w-14 h-14 rounded-full border-2 border-[#C5A46D] bg-[#641E32] text-[#E5D2A4] flex items-center justify-center font-gu-serif text-sm font-bold shadow-lg">
-                સંગે
+                {t.sang}
               </div>
             </div>
 
@@ -87,16 +91,16 @@ export const OurStory: React.FC = () => {
               <Tilt3DCard intensity={7} className="rounded-t-[100px] rounded-b-xl">
                 <div className="py-7 px-6 rounded-t-[100px] rounded-b-xl border border-[#C5A46D]/65 bg-[#FFFDF8]/85 text-center shadow-sm">
                   <span className="inline-block px-3 py-0.5 rounded-full bg-[#641E32]/10 text-[#641E32] font-display text-[10px] uppercase tracking-[0.22em] font-bold mb-2">
-                    Bride • કન્યા
+                    {t.brideBadge}
                   </span>
                   <h3 className="font-gu-serif text-2xl sm:text-3xl font-bold text-[#641E32]">
-                    {family.brideLineage.name}
+                    {t.brideName}
                   </h3>
                   <p className="font-gu-sans text-xs font-semibold text-[#8F6B35] mt-2">
-                    {family.brideLineage.origin}
+                    {t.brideOrigin}
                   </p>
                   <p className="font-gu-sans text-sm text-[#49302D] mt-2 leading-relaxed">
-                    {family.brideLineage.parents}
+                    {t.brideParents}
                   </p>
                 </div>
               </Tilt3DCard>
@@ -104,7 +108,7 @@ export const OurStory: React.FC = () => {
           </div>
 
           <p className="mt-9 text-center font-gu-sans text-sm sm:text-base text-[#49302D] max-w-3xl mx-auto leading-loose">
-            આ શુભ લગ્ન સંવત ૨૦૮૩ પોષ વદ-૭ ને ગુરૂવાર, તા. ૨૮-૦૧-૨૦૨૭ ના શુભદિને નિર્ધાર્યા છે. તો આ શુભ પ્રસંગે રેશમની ગાંઠે વેદોક્ત મંત્ર સાથે અગ્નિ ની સાક્ષીએ ચોરી નાં ચાર ફેરા ફરી વિધાતાએ ઘડેલી ઘડી નવદંપતિને અંતરના શુભ આશિષ આપવા પધારી શોભામાં અભી વૃધ્ધી કરશોજી
+            {t.closing}
           </p>
         </div>
       </div>

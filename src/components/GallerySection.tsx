@@ -2,11 +2,15 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
+import { useLanguage } from '../context/LanguageContext';
+import { uiText } from '../data/translations';
 import { RoyalDivider } from './RoyalDivider';
 import { Tilt3DCard } from './Tilt3DCard';
 
 export const GallerySection: React.FC = () => {
   const { gallery } = useWeddingData();
+  const { lang } = useLanguage();
+  const t = uiText[lang].gallery;
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
 
@@ -54,18 +58,18 @@ export const GallerySection: React.FC = () => {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#641E32] font-semibold">
-            Royal Artworks &amp; Archives
+            {t.eyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-[#641E32]">
-            Moments Of Celebration
+            {t.heading}
           </h2>
-          <RoyalDivider tone="gold-on-ivory" label="શાહી ચિત્રો અને કંકોતરી સંગ્રહ" />
+          <RoyalDivider tone="gold-on-ivory" label={t.divider} />
         </div>
 
         {/* Category Filter Header */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
           <span className="px-5 py-2 rounded-full text-xs font-display font-bold uppercase tracking-[0.16em] bg-[#641E32] text-[#E5D2A4] shadow-md">
-            Royal Paintings &amp; Illustrations ({visibleGallery.length})
+            {t.badge} ({visibleGallery.length})
           </span>
         </div>
 
