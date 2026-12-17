@@ -314,3 +314,32 @@ CREATE POLICY "Admin upload wedding music" ON storage.objects
 DROP POLICY IF EXISTS "Admin delete wedding music" ON storage.objects;
 CREATE POLICY "Admin delete wedding music" ON storage.objects
   FOR DELETE USING (bucket_id = 'wedding-music' AND public.is_pv_wedding_admin());
+
+-- 10. Guest Footprint & Funnel Analytics (Anonymous visit & section engagement tracking)
+CREATE TABLE IF NOT EXISTS public.pv_wedding_footprints (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  visitor_id text NOT NULL,
+  session_id text NOT NULL,
+  event_type text NOT NULL,
+  section_id text NOT NULL DEFAULT '',
+  device_type text NOT NULL DEFAULT 'mobile',
+  referrer text NOT NULL DEFAULT 'Direct',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_pv_footprints_created_at
+  ON public.pv_wedding_footprints (created_at DESC);
+
+ALTER TABLE public.pv_wedding_footprints ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Anyone can log footprint" ON public.pv_wedding_footprints;
+CREATE POLICY "Anyone can log footprint" ON public.pv_wedding_footprints
+  FOR INSERT WITH CHECK (true);
+
+DROP POLICY IF EXISTS "Admins read footprints" ON public.pv_wedding_footprints;
+CREATE POLICY "Admins read footprints" ON public.pv_wedding_footprints
+  FOR SELECT USING (public.is_pv_wedding_admin());
+
+DROP POLICY IF EXISTS "Admins delete footprints" ON public.pv_wedding_footprints;
+CREATE POLICY "Admins delete footprints" ON public.pv_wedding_footprints
+  FOR DELETE USING (public.is_pv_wedding_admin());

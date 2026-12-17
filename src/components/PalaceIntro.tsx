@@ -6,6 +6,7 @@ import { RoyalBaraat } from './RoyalBaraat';
 import { CoupleReveal } from './CoupleReveal';
 import { RoyalAtmosphere } from './RoyalAtmosphere';
 import { royalAudio } from '../utils/royalAudio';
+import { trackFootprint } from '../utils/footprintTracker';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { Volume2, VolumeX, SkipForward } from 'lucide-react';
 
@@ -113,7 +114,10 @@ export const PalaceIntro: React.FC<PalaceIntroProps> = ({ onComplete }) => {
         </button>
 
         <button
-          onClick={finishIntro}
+          onClick={() => {
+            trackFootprint('intro_skipped');
+            finishIntro();
+          }}
           type="button"
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FFF9EF]/95 border border-[#C5A46D] text-[#641E32] text-xs font-display font-bold tracking-wider uppercase shadow-md hover:bg-white transition-colors cursor-pointer"
         >

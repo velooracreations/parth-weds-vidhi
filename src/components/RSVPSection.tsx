@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { CheckCircle2, Send, AlertCircle, Flame } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { royalAudio } from '../utils/royalAudio';
+import { trackFootprint } from '../utils/footprintTracker';
 import { RoyalDivider } from './RoyalDivider';
 
 export const RSVPSection: React.FC = () => {
@@ -79,6 +80,7 @@ export const RSVPSection: React.FC = () => {
       }
 
       setSubmitted(true);
+      trackFootprint('rsvp_submitted');
       if (!diyaLit) setDiyaLit(true);
       void confetti({
         particleCount: 65,

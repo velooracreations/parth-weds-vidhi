@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { Sparkles, ChevronsRight, KeyRound } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { royalAudio } from '../utils/royalAudio';
+import { trackFootprint } from '../utils/footprintTracker';
 
 interface CoupleRevealProps {
   onEnter: () => void;
@@ -25,6 +26,7 @@ export const CoupleReveal: React.FC<CoupleRevealProps> = ({ onEnter }) => {
     setUnlocked(true);
     setDragProgress(1);
     royalAudio.playDoorOpenSfx();
+    trackFootprint('intro_completed');
 
     void confetti({
       particleCount: 42,

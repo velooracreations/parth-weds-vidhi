@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { MessageCircle, Copy, Check } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
+import { trackFootprint } from '../utils/footprintTracker';
 
 export const WhatsAppShare: React.FC = () => {
   const { details } = useWeddingData();
   const [copied, setCopied] = useState(false);
 
   const handleWhatsAppShare = () => {
+    trackFootprint('whatsapp_shared');
     const waUrl = `https://wa.me/?text=${encodeURIComponent(details.whatsappShareMessage)}`;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   };

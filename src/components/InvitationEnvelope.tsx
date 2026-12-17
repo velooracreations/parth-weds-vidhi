@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { InvitationCard } from './InvitationCard';
 import { royalAudio } from '../utils/royalAudio';
+import { trackFootprint } from '../utils/footprintTracker';
 import { RoyalDivider } from './RoyalDivider';
 import { Sparkles } from 'lucide-react';
 
@@ -14,6 +15,7 @@ export const InvitationEnvelope: React.FC = () => {
   const handleOpenEnvelope = () => {
     if (stage !== 'closed') return;
     royalAudio.playWaxSealSfx();
+    trackFootprint('envelope_opened');
     setStage('opening');
 
     // Royal golden-and-maroon celebratory burst

@@ -18,6 +18,7 @@ import { WhatsAppShare } from './components/WhatsAppShare';
 import { MusicController } from './components/MusicController';
 import { Footer } from './components/Footer';
 import { ScrollProgress } from './components/ScrollProgress';
+import { startSectionFootprintObserver, trackFootprint } from './utils/footprintTracker';
 
 const AdminDashboard = lazy(() =>
   import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
@@ -39,8 +40,15 @@ function AppRoutes() {
   });
 
   useEffect(() => {
+    if (!isAdminRoute) {
+      trackFootprint('page_visit');
+    }
+  }, [isAdminRoute]);
+
+  useEffect(() => {
     if (!introDone || isAdminRoute || !mainRef.current) return;
     gsap.registerPlugin(ScrollTrigger);
+    const stopSectionObserver = startSectionFootprintObserver();
 
     ScrollTrigger.config({ ignoreMobileResize: true });
 
@@ -222,6 +230,7 @@ function AppRoutes() {
     window.addEventListener('load', refreshLater);
     const tId = window.setTimeout(refreshLater, 450);
     return () => {
+      stopSectionObserver();
       window.removeEventListener('load', refreshLater);
       window.clearTimeout(tId);
       mm.revert();

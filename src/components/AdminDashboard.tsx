@@ -11,9 +11,11 @@ import {
   Copy,
   Check,
   RefreshCw,
+  BarChart3,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useWeddingData } from '../context/WeddingDataContext';
+import type { FootprintRecord } from '../utils/footprintTracker';
 import type {
   RSVPSubmission,
   WeddingEventItem,
@@ -26,7 +28,7 @@ interface AdminDashboardProps {
   onBackToSite: () => void;
 }
 
-type AdminTab = 'rsvps' | 'events' | 'venues' | 'gallery' | 'content' | 'music';
+type AdminTab = 'rsvps' | 'footprints' | 'events' | 'venues' | 'gallery' | 'content' | 'music';
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) => {
   const { details, events, venues, gallery, musicAssets, supabaseReady, refreshWeddingData } =
@@ -45,6 +47,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
 
   // RSVPs state
   const [rsvps, setRsvps] = useState<RSVPSubmission[]>([]);
+  const [footprints, setFootprints] = useState<FootprintRecord[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterAttendance, setFilterAttendance] = useState<'all' | 'accept' | 'decline'>('all');
 
@@ -75,6 +78,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
     }
   }, []);
 
+  const loadFootprints = useCallback(async () => {
+    const { data, error } = await supabase
+      .from('pv_wedding_footprints')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(5000);
+    if (!error && data) {
+      setFootprints(data as FootprintRecord[]);
+    }
+  }, []);
+
   const checkSession = useCallback(async () => {
     setAuthLoading(true);
     const {
@@ -91,7 +105,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
 
       if (!error && adminRow) {
         setIsAdminVerified(true);
-        await loadRsvps();
+        await Promise.all([loadRsvps(), loadFootprints()]);
       } else {
         setIsAdminVerified(false);
       }
@@ -100,7 +114,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
       setIsAdminVerified(false);
     }
     setAuthLoading(false);
-  }, [loadRsvps]);
+  }, [loadRsvps, loadFootprints]);
 
   useEffect(() => {
     void checkSession();
@@ -493,6 +507,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
               {(
                 [
                   ['rsvps', 'RSVP Responses'],
+                  ['footprints', 'Guest Footprints'],
                   ['events', 'Ceremonies'],
                   ['venues', 'Venues'],
                   ['gallery', 'Gallery'],
@@ -514,6 +529,219 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
                 </button>
               ))}
             </div>
+
+            {/* TAB 2: GUEST FOOTPRINTS & JOURNEY ANALYTICS */}
+            {activeTab === 'footprints' && (() => {
+              const uniqueVisitors = new Set(footprints.map((f) => f.visitor_id)).size;
+              const uniqueSessions = new Set(footprints.map((f) => f.session_id)).size;
+              const gateOpened = new Set(
+                footprints.filter((f) => f.event_type === 'intro_completed').map((f) => f.session_id)
+              ).size;
+              const introSkipped = new Set(
+                footprints.filter((f) => f.event_type === 'intro_skipped').map((f) => f.session_id)
+              ).size;
+              const envelopeOpened = new Set(
+                footprints.filter((f) => f.event_type === 'envelope_opened').map((f) => f.session_id)
+              ).size;
+              const rsvpCompleted = new Set(
+                footprints.filter((f) => f.event_type === 'rsvp_submitted').map((f) => f.session_id)
+              ).size;
+              const waShared = new Set(
+                footprints.filter((f) => f.event_type === 'whatsapp_shared').map((f) => f.session_id)
+              ).size;
+
+              const visitRows = footprints.filter((f) => f.event_type === 'page_visit');
+              const deviceCounts = { mobile: 0, tablet: 0, desktop: 0 };
+              const referrerMap = new Map<string, number>();
+              visitRows.forEach((v) => {
+                if (v.device_type === 'mobile') deviceCounts.mobile += 1;
+                else if (v.device_type === 'tablet') deviceCounts.tablet += 1;
+                else deviceCounts.desktop += 1;
+                const ref = v.referrer || 'Direct';
+                referrerMap.set(ref, (referrerMap.get(ref) || 0) + 1);
+              });
+
+              const funnelSections = [
+                { id: 'home', label: 'Hero & Baraat' },
+                { id: 'countdown', label: 'Live Countdown' },
+                { id: 'our-story', label: 'Our Story (Lineage)' },
+                { id: 'invitation', label: 'Royal Envelope Section' },
+                { id: 'events', label: 'Ceremony Timeline' },
+                { id: 'venues', label: 'Royal Venues' },
+                { id: 'family', label: 'Family Blessings' },
+                { id: 'bhojan', label: 'Reception / Bhojan' },
+                { id: 'gallery', label: 'Moments Gallery' },
+                { id: 'rsvp', label: 'RSVP Form' },
+              ].map((sec) => {
+                const count = new Set(
+                  footprints
+                    .filter((f) => f.event_type === 'section_view' && f.section_id === sec.id)
+                    .map((f) => f.session_id)
+                ).size;
+                const pct = uniqueSessions > 0 ? Math.round((count / uniqueSessions) * 100) : 0;
+                return { ...sec, count, pct };
+              });
+
+              const exportFootprintsCsv = () => {
+                const header = ['Timestamp', 'VisitorID', 'SessionID', 'EventType', 'Section', 'Device', 'Referrer'];
+                const rows = footprints.map((f) => [
+                  f.created_at || '',
+                  f.visitor_id,
+                  f.session_id,
+                  f.event_type,
+                  f.section_id,
+                  f.device_type,
+                  f.referrer,
+                ]);
+                const csv = [header, ...rows]
+                  .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+                  .join('\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'parth-vidhi-footprints.csv';
+                link.click();
+                URL.revokeObjectURL(url);
+              };
+
+              return (
+                <div className="royal-stationery-card rounded-2xl p-6 space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <BarChart3 className="w-5 h-5 text-[#641E32]" />
+                      <div>
+                        <h3 className="font-display text-lg font-bold text-[#641E32]">
+                          Guest Footprints &amp; Journey Funnel
+                        </h3>
+                        <p className="text-xs text-[#8F6B35]">
+                          Track how many guests open the invite, unlock the gates, and read each section.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void loadFootprints()}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#C5A46D] text-xs font-semibold text-[#641E32] hover:bg-[#FFF9EF] cursor-pointer"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        <span>Refresh</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={exportFootprintsCsv}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#173B43] text-[#E5D2A4] text-xs font-semibold cursor-pointer"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Export CSV</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Top Metrics */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div className="p-4 rounded-xl bg-white border border-[#C5A46D]/40 text-center">
+                      <p className="text-2xl font-display font-bold text-[#641E32]">{uniqueVisitors}</p>
+                      <p className="text-[11px] uppercase tracking-wider text-[#8F6B35] mt-1">
+                        Unique Guests
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-xl bg-white border border-[#C5A46D]/40 text-center">
+                      <p className="text-2xl font-display font-bold text-[#173B43]">{uniqueSessions}</p>
+                      <p className="text-[11px] uppercase tracking-wider text-[#8F6B35] mt-1">
+                        Total Visits
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-xl bg-white border border-emerald-200 text-center">
+                      <p className="text-2xl font-display font-bold text-emerald-700">
+                        {uniqueSessions > 0 ? `${Math.round((gateOpened / uniqueSessions) * 100)}%` : '0%'}
+                      </p>
+                      <p className="text-[11px] uppercase tracking-wider text-emerald-700 mt-1">
+                        Unlocked Gates ({gateOpened})
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-xl bg-white border border-amber-200 text-center">
+                      <p className="text-2xl font-display font-bold text-amber-700">
+                        {uniqueSessions > 0 ? `${Math.round((envelopeOpened / uniqueSessions) * 100)}%` : '0%'}
+                      </p>
+                      <p className="text-[11px] uppercase tracking-wider text-amber-700 mt-1">
+                        Broke Wax Seal ({envelopeOpened})
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Key Actions & Device Split */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="p-4 rounded-xl bg-white border border-[#E8DCC8] space-y-2 text-xs">
+                      <p className="font-display font-bold uppercase tracking-wider text-[#641E32]">
+                        Key Interactions
+                      </p>
+                      <div className="flex justify-between py-1 border-b border-[#FFF9EF]">
+                        <span>Skipped Intro</span>
+                        <span className="font-bold text-[#641E32]">{introSkipped}</span>
+                      </div>
+                      <div className="flex justify-between py-1 border-b border-[#FFF9EF]">
+                        <span>Submitted RSVP</span>
+                        <span className="font-bold text-emerald-700">{rsvpCompleted}</span>
+                      </div>
+                      <div className="flex justify-between py-1">
+                        <span>Clicked WhatsApp Share</span>
+                        <span className="font-bold text-[#173B43]">{waShared}</span>
+                      </div>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white border border-[#E8DCC8] space-y-2 text-xs">
+                      <p className="font-display font-bold uppercase tracking-wider text-[#641E32]">
+                        Devices &amp; Sources
+                      </p>
+                      <div className="flex justify-between py-1 border-b border-[#FFF9EF]">
+                        <span>Mobile / Tablet / Desktop</span>
+                        <span className="font-bold text-[#49302D]">
+                          {deviceCounts.mobile} / {deviceCounts.tablet} / {deviceCounts.desktop}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {Array.from(referrerMap.entries()).map(([src, cnt]) => (
+                          <span
+                            key={src}
+                            className="px-2.5 py-1 rounded-full bg-[#FFF9EF] border border-[#C5A46D]/45 text-[11px] font-medium text-[#641E32]"
+                          >
+                            {src}: {cnt}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Section-by-Section Scroll Funnel */}
+                  <div className="p-4 rounded-xl bg-white border border-[#E8DCC8] space-y-3">
+                    <p className="font-display text-xs font-bold uppercase tracking-wider text-[#641E32]">
+                      Section-by-Section Guest Reach (Drop-off Funnel)
+                    </p>
+                    <div className="space-y-2.5">
+                      {funnelSections.map((sec) => (
+                        <div key={sec.id} className="space-y-1">
+                          <div className="flex justify-between text-xs">
+                            <span className="font-medium text-[#49302D]">{sec.label}</span>
+                            <span className="font-bold text-[#641E32]">
+                              {sec.count} visits ({sec.pct}%)
+                            </span>
+                          </div>
+                          <div className="h-2 rounded-full bg-[#F7EEDF] overflow-hidden">
+                            <div
+                              style={{ width: `${Math.min(100, sec.pct)}%` }}
+                              className="h-full royal-gold-foil rounded-full transition-all duration-500"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* TAB 1: RSVPs */}
             {activeTab === 'rsvps' && (
