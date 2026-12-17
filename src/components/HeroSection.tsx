@@ -30,44 +30,42 @@ export const HeroSection: React.FC = () => {
 
       if (bgLayerRef.current) {
         gsap.to(bgLayerRef.current, {
-          scale: 1.18,
-          yPercent: 12,
+          yPercent: 10,
           ease: 'none',
           force3D: true,
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top top',
             end: 'bottom top',
-            scrub: 1.1,
+            scrub: true,
           },
         });
       }
 
       if (archLayerRef.current) {
         gsap.to(archLayerRef.current, {
-          y: -36,
-          scale: 0.96,
+          y: -26,
           ease: 'none',
           force3D: true,
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top top',
             end: 'bottom top',
-            scrub: 1.1,
+            scrub: true,
           },
         });
       }
 
       if (titleLayerRef.current) {
         gsap.to(titleLayerRef.current, {
-          y: -48,
+          y: -36,
           ease: 'none',
           force3D: true,
           scrollTrigger: {
             trigger: heroRef.current,
             start: 'top top',
             end: 'bottom top',
-            scrub: 1.1,
+            scrub: true,
           },
         });
       }

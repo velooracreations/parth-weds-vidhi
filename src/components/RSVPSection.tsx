@@ -294,13 +294,7 @@ export const RSVPSection: React.FC = () => {
           </Tilt3DCard>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7 }}
-          className="royal-stationery-card rounded-3xl p-6 sm:p-10 md:p-12"
-        >
+        <div className="royal-stationery-card rounded-3xl p-6 sm:p-10 md:p-12 cinema-3d-rise">
           {submitted ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
@@ -454,7 +448,7 @@ export const RSVPSection: React.FC = () => {
               </div>
             </form>
           )}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
