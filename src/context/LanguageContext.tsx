@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState } from 'react';
 
-export type WeddingLanguage = 'gu' | 'hi' | 'en';
+export type WeddingLanguage = 'gu' | 'en';
 
 interface LanguageContextValue {
   lang: WeddingLanguage;
@@ -13,7 +13,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [lang, setLangState] = useState<WeddingLanguage>(() => {
     try {
       const saved = localStorage.getItem('pv_wedding_lang');
-      if (saved === 'gu' || saved === 'hi' || saved === 'en') return saved;
+      if (saved === 'gu' || saved === 'en') return saved;
     } catch {
       // ignore storage errors
     }

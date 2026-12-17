@@ -15,7 +15,6 @@ const NAV_KEYS = [
 
 const LANG_OPTIONS: { code: WeddingLanguage; label: string }[] = [
   { code: 'gu', label: 'ગુજ' },
-  { code: 'hi', label: 'हिंदी' },
   { code: 'en', label: 'EN' },
 ];
 

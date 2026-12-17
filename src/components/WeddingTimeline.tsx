@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Calendar, Clock, MapPin, CalendarPlus } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
-import { uiText, eventHiTranslations } from '../data/translations';
+import { uiText } from '../data/translations';
 import { CeremonyIllustration } from './CeremonyIllustrations';
 import { invitationSourceText } from '../data/invitationContent';
 import { generateGoogleCalendarUrl } from '../utils/calendar';
@@ -75,24 +75,13 @@ export const WeddingTimeline: React.FC = () => {
         {groupEvents.map((event, idx) => {
           const isLeftOnDesktop = idx % 2 === 0;
           const displayNum = startIdx + idx + 1;
-          const hi = eventHiTranslations[event.id];
-          const primaryTitle =
-            lang === 'en' ? event.english_title : lang === 'hi' && hi ? hi.title : event.gujarati_title;
-          const secondaryTitle =
-            lang === 'en' ? event.gujarati_title : event.english_title;
-          const descPrimary =
-            lang === 'en'
-              ? event.description_english
-              : lang === 'hi' && hi
-              ? hi.description
-              : event.description_gujarati;
+          const primaryTitle = lang === 'en' ? event.english_title : event.gujarati_title;
+          const secondaryTitle = lang === 'en' ? event.gujarati_title : event.english_title;
+          const descPrimary = lang === 'en' ? event.description_english : event.description_gujarati;
           const descSecondary = lang === 'en' ? '' : event.description_english;
-          const dateText =
-            lang === 'en' ? event.date_english : lang === 'hi' && hi ? hi.date : event.date_gujarati;
-          const timeText =
-            lang === 'en' ? event.time_english : lang === 'hi' && hi ? hi.time : event.time_gujarati;
-          const venueText =
-            lang === 'en' ? event.venue_english : lang === 'hi' && hi ? hi.venue : event.venue_gujarati;
+          const dateText = lang === 'en' ? event.date_english : event.date_gujarati;
+          const timeText = lang === 'en' ? event.time_english : event.time_gujarati;
+          const venueText = lang === 'en' ? event.venue_english : event.venue_gujarati;
 
           return (
             <div
