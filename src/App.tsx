@@ -18,7 +18,6 @@ import { WhatsAppShare } from './components/WhatsAppShare';
 import { MusicController } from './components/MusicController';
 import { Footer } from './components/Footer';
 import { ScrollProgress } from './components/ScrollProgress';
-import { CinematicDirector } from './components/CinematicDirector';
 
 const AdminDashboard = lazy(() =>
   import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
@@ -289,7 +288,6 @@ function AppRoutes() {
 
       <Navbar />
       <MusicController />
-      <CinematicDirector active={introDone && !isAdminRoute} />
 
       <main ref={mainRef} className="cinema-stage">
         <HeroSection />

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { RoyalDivider } from './RoyalDivider';
 import { Tilt3DCard } from './Tilt3DCard';
@@ -106,16 +106,13 @@ export const GallerySection: React.FC = () => {
                         className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-500"
                       />
                     </div>
-                    <div className="mt-auto p-4 bg-[#FFFDF8] border-t border-[#C5A46D]/40 flex items-center justify-between gap-3">
-                      <div>
-                        <p className="font-gu-serif text-sm font-bold text-[#641E32]">
-                          {item.title_gujarati || item.title}
-                        </p>
-                        <p className="text-[11px] font-display uppercase tracking-wider text-[#8F6B35]">
-                          {item.title}
-                        </p>
-                      </div>
-                      <ZoomIn className="w-4 h-4 text-[#641E32] shrink-0" />
+                    <div className="mt-auto p-4 bg-[#FFFDF8] border-t border-[#C5A46D]/40">
+                      <p className="font-gu-serif text-sm font-bold text-[#641E32]">
+                        {item.title_gujarati || item.title}
+                      </p>
+                      <p className="text-[11px] font-display uppercase tracking-wider text-[#8F6B35]">
+                        {item.title}
+                      </p>
                     </div>
                   </button>
                 </Tilt3DCard>
