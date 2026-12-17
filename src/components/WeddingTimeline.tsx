@@ -92,7 +92,7 @@ export const WeddingTimeline: React.FC = () => {
             >
               {/* Content Half */}
               <div className="w-full md:w-1/2 pl-16 md:pl-0 md:px-10">
-                <article className="p-6 rounded-t-[40px] rounded-b-2xl bg-[#FFFDF8] border border-[#C5A46D]/65 shadow-[0_14px_36px_rgba(73,48,45,0.08)] hover:border-[#641E32]/65 transition-colors">
+                <article className="p-6 rounded-t-[40px] rounded-b-2xl bg-white/55 backdrop-blur-md border border-white/80 ring-1 ring-[#C5A46D]/45 shadow-[0_18px_42px_rgba(73,48,45,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] hover:bg-white/70 hover:border-[#C5A46D] transition-all duration-300">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <span className="font-display text-[10px] uppercase tracking-[0.24em] text-[#8F6B35] font-bold">
@@ -176,9 +176,23 @@ export const WeddingTimeline: React.FC = () => {
     <section
       id="events"
       ref={containerRef}
-      className="py-20 sm:py-28 px-4 sm:px-6 bg-[#F7EEDF] text-[#49302D] relative overflow-hidden"
+      className="py-20 sm:py-28 px-4 sm:px-6 bg-gradient-to-b from-[#F7EEDF] via-[#FBF4E8] to-[#F4E8D6] text-[#49302D] relative overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto">
+      {/* Soft Pastel Ambient Light Orbs for Glassmorphism Refraction */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(197,164,109,0.22)_0%,transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 -right-24 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(100,30,50,0.12)_0%,transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-1/3 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(23,59,67,0.12)_0%,transparent_70%)]"
+      />
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <div className="text-center mb-14">
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#641E32] font-semibold">
             {t.eyebrow}
@@ -194,7 +208,7 @@ export const WeddingTimeline: React.FC = () => {
 
         {/* Day 1 */}
         <div className="mb-16">
-          <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#641E32] text-[#FFF9EF] border border-[#C5A46D]/70 shadow-md">
+          <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#641E32]/85 backdrop-blur-md text-[#FFF9EF] border border-[#E5D2A4]/60 shadow-[0_14px_34px_rgba(100,30,50,0.25),inset_0_1px_0_rgba(255,255,255,0.2)]">
             <span className="block font-display text-[11px] uppercase tracking-[0.25em] text-[#E5D2A4]">
               {t.day1Title}
             </span>
@@ -208,7 +222,7 @@ export const WeddingTimeline: React.FC = () => {
 
         {/* Day 2 */}
         <div className={day3Events.length > 0 ? 'mb-16' : ''}>
-          <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#173B43] text-[#FFF9EF] border border-[#C5A46D]/70 shadow-md">
+          <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#173B43]/85 backdrop-blur-md text-[#FFF9EF] border border-[#E5D2A4]/60 shadow-[0_14px_34px_rgba(23,59,67,0.25),inset_0_1px_0_rgba(255,255,255,0.2)]">
             <span className="block font-display text-[11px] uppercase tracking-[0.25em] text-[#E5D2A4]">
               {t.day2Title}
             </span>
@@ -223,7 +237,7 @@ export const WeddingTimeline: React.FC = () => {
         {/* Day 3 */}
         {day3Events.length > 0 && (
           <div>
-            <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#641E32] text-[#FFF9EF] border border-[#C5A46D]/70 shadow-md">
+            <div className="max-w-3xl mx-auto mb-10 text-center py-4 px-6 rounded-full bg-[#641E32]/85 backdrop-blur-md text-[#FFF9EF] border border-[#E5D2A4]/60 shadow-[0_14px_34px_rgba(100,30,50,0.25),inset_0_1px_0_rgba(255,255,255,0.2)]">
               <span className="block font-display text-[11px] uppercase tracking-[0.25em] text-[#E5D2A4]">
                 {t.day3Title}
               </span>
