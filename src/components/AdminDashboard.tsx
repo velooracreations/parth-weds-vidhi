@@ -620,7 +620,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={() => void loadFootprints()}
@@ -636,6 +636,32 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>Export CSV</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (
+                            !window.confirm(
+                              'Reset all Guest Footprints? This will clear all visit & funnel analytics.'
+                            )
+                          ) {
+                            return;
+                          }
+                          const { error } = await supabase
+                            .from('pv_wedding_footprints')
+                            .delete()
+                            .neq('id', '00000000-0000-0000-0000-000000000000');
+                          if (error) {
+                            setStatusMsg(`Error resetting footprints: ${error.message}`);
+                          } else {
+                            setFootprints([]);
+                            setStatusMsg('Guest footprints reset to zero.');
+                          }
+                        }}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#641E32] text-[#FFF9EF] text-xs font-semibold hover:bg-[#4A1424] cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Reset Footprints</span>
                       </button>
                     </div>
                   </div>

@@ -10,18 +10,35 @@ import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
 import { Tilt3DCard } from './Tilt3DCard';
 
+const VIBE_OPTIONS = [
+  '🙏 Heartfelt Blessings',
+  '💃 Ready for Garba Night!',
+  '🍛 Here for the Royal Feast!',
+  '🥂 Forever Happy Together!',
+] as const;
+
+const QUICK_BLESSINGS = [
+  'Wishing Parth & Vidhi a lifetime of love, laughter & togetherness! ❤️',
+  'Saving all my energy for Raas-Garba & Bhojan Samarambh! 💃🕺',
+  'પાર્થ અને વિધિને શુભ લગ્નના હાર્દિક આશીર્વાદ અને શુભેચ્છાઓ! 🙏',
+];
+
 export const RSVPSection: React.FC = () => {
   const { lang } = useLanguage();
   const t = uiText[lang].rsvp;
   const [guestName, setGuestName] = useState('');
-  const [mobileNumber, setMobileNumber] = useState('');
-  const [guestCount, setGuestCount] = useState('2');
-  const [attendance, setAttendance] = useState<'accept' | 'decline'>('accept');
+  const [relationOrCity, setRelationOrCity] = useState('');
+  const [vibe, setVibe] = useState<string>(VIBE_OPTIONS[0]);
   const [personalMessage, setPersonalMessage] = useState('');
   const [diyaLit, setDiyaLit] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [lastSubmittedNote, setLastSubmittedNote] = useState<{
+    name: string;
+    vibe: string;
+    message: string;
+  } | null>(null);
 
   const handleLightDiya = () => {
     if (!diyaLit) {
@@ -41,55 +58,55 @@ export const RSVPSection: React.FC = () => {
     setErrorMsg('');
 
     const cleanName = guestName.trim();
-    const digits = mobileNumber.replace(/[^0-9]/g, '');
-    const countNum = parseInt(guestCount, 10);
+    const cleanRelation = relationOrCity.trim();
+    const cleanMessage = personalMessage.trim();
 
     if (cleanName.length < 2) {
-      setErrorMsg('Please enter your full name.');
+      setErrorMsg('Please enter your name or family name.');
       return;
     }
-    if (digits.length < 10 || digits.length > 15) {
-      setErrorMsg('Please enter a valid 10-to-15 digit mobile number.');
+    if (cleanMessage.length < 2) {
+      setErrorMsg('Please write a short blessing or fun wish for Parth & Vidhi!');
       return;
     }
-    if (Number.isNaN(countNum) || countNum < 1 || countNum > 50) {
-      setErrorMsg('Number of guests must be between 1 and 50.');
-      return;
-    }
+
+    const syntheticRef = String(Date.now()).slice(-10);
+    const formattedMessage = `[${vibe}]${cleanRelation ? ` (${cleanRelation})` : ''} — ${cleanMessage}`;
 
     setSubmitting(true);
     try {
       const { data, error } = await supabase.rpc('submit_pv_rsvp', {
         p_guest_name: cleanName,
-        p_mobile: mobileNumber.trim(),
-        p_guest_count: countNum,
-        p_attendance: attendance,
-        p_message: personalMessage.trim(),
+        p_mobile: syntheticRef,
+        p_guest_count: 1,
+        p_attendance: 'accept',
+        p_message: formattedMessage,
       });
 
       if (error) {
         if (error.code === 'PGRST202' || error.message?.includes('submit_pv_rsvp')) {
           setErrorMsg(
-            'RSVP database is not initialized yet. Please run supabase/schema.sql in your Supabase SQL Editor first.'
+            'Blessings database is not initialized yet. Please run supabase/schema.sql in your Supabase SQL Editor first.'
           );
         } else {
-          setErrorMsg(error.message || 'Unable to submit RSVP. Please try again.');
+          setErrorMsg(error.message || 'Unable to send your blessing. Please try again.');
         }
         return;
       }
 
       const result = data as { ok?: boolean; error?: string } | null;
       if (!result || !result.ok) {
-        setErrorMsg(result?.error || 'Could not record RSVP.');
+        setErrorMsg(result?.error || 'Could not record your blessing.');
         return;
       }
 
+      setLastSubmittedNote({ name: cleanName, vibe, message: cleanMessage });
       setSubmitted(true);
       trackFootprint('rsvp_submitted');
       if (!diyaLit) setDiyaLit(true);
       void confetti({
-        particleCount: 65,
-        spread: 80,
+        particleCount: 75,
+        spread: 85,
         origin: { y: 0.65 },
         colors: ['#C5A46D', '#E5D2A4', '#641E32', '#F59E0B'],
       });
@@ -309,9 +326,31 @@ export const RSVPSection: React.FC = () => {
               <p className="font-gu-serif text-lg text-[#8F6B35]">
                 {t.thankSub}
               </p>
-              <p className="text-sm text-[#49302D] max-w-md mx-auto">
-                Your response has been securely recorded for the Rajyaguru &amp; Joshi families.
-              </p>
+              {lastSubmittedNote && (
+                <div className="max-w-md mx-auto rounded-2xl border border-[#C5A46D]/60 bg-[#FFFDF8] p-4 text-left shadow-sm">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-display font-bold text-[#641E32]">
+                      {lastSubmittedNote.name}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#641E32]/10 text-[#641E32] font-medium">
+                      {lastSubmittedNote.vibe}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm text-[#49302D] font-gu-sans">
+                    &ldquo;{lastSubmittedNote.message}&rdquo;
+                  </p>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setSubmitted(false);
+                  setPersonalMessage('');
+                }}
+                className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#C5A46D] text-xs font-display font-bold uppercase tracking-wider text-[#641E32] hover:bg-[#E8DCC8]/40 transition-colors cursor-pointer"
+              >
+                Send Another Blessing ✨
+              </button>
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6" noValidate>
@@ -325,42 +364,22 @@ export const RSVPSection: React.FC = () => {
                 </div>
               )}
 
-              <div>
-                <label
-                  htmlFor="rsvp-guest-name"
-                  className="block font-display text-xs uppercase tracking-[0.18em] font-bold text-[#641E32] mb-2"
-                >
-                  {t.guestName}
-                </label>
-                <input
-                  id="rsvp-guest-name"
-                  name="guestName"
-                  type="text"
-                  autoComplete="name"
-                  value={guestName}
-                  onChange={(e) => setGuestName(e.target.value)}
-                  placeholder="Enter your full name / family name"
-                  required
-                  className="w-full px-4 py-3 rounded-xl bg-white border border-[#C5A46D]/60 text-sm text-[#49302D] focus:outline-none focus:ring-2 focus:ring-[#641E32]/40"
-                />
-              </div>
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label
-                    htmlFor="rsvp-mobile"
+                    htmlFor="rsvp-guest-name"
                     className="block font-display text-xs uppercase tracking-[0.18em] font-bold text-[#641E32] mb-2"
                   >
-                    {t.mobile}
+                    {t.guestName}
                   </label>
                   <input
-                    id="rsvp-mobile"
-                    name="mobile"
-                    type="tel"
-                    autoComplete="tel"
-                    value={mobileNumber}
-                    onChange={(e) => setMobileNumber(e.target.value)}
-                    placeholder="+91 98765 43210"
+                    id="rsvp-guest-name"
+                    name="guestName"
+                    type="text"
+                    autoComplete="name"
+                    value={guestName}
+                    onChange={(e) => setGuestName(e.target.value)}
+                    placeholder="e.g. Rakeshbhai & Family"
                     required
                     className="w-full px-4 py-3 rounded-xl bg-white border border-[#C5A46D]/60 text-sm text-[#49302D] focus:outline-none focus:ring-2 focus:ring-[#641E32]/40"
                   />
@@ -368,20 +387,18 @@ export const RSVPSection: React.FC = () => {
 
                 <div>
                   <label
-                    htmlFor="rsvp-count"
+                    htmlFor="rsvp-relation"
                     className="block font-display text-xs uppercase tracking-[0.18em] font-bold text-[#641E32] mb-2"
                   >
-                    {t.guestCount}
+                    {t.mobile}
                   </label>
                   <input
-                    id="rsvp-count"
-                    name="guestCount"
-                    type="number"
-                    min={1}
-                    max={50}
-                    value={guestCount}
-                    onChange={(e) => setGuestCount(e.target.value)}
-                    required
+                    id="rsvp-relation"
+                    name="relationOrCity"
+                    type="text"
+                    value={relationOrCity}
+                    onChange={(e) => setRelationOrCity(e.target.value)}
+                    placeholder="e.g. Groom's Friend • Bhavnagar"
                     className="w-full px-4 py-3 rounded-xl bg-white border border-[#C5A46D]/60 text-sm text-[#49302D] focus:outline-none focus:ring-2 focus:ring-[#641E32]/40"
                   />
                 </div>
@@ -391,30 +408,21 @@ export const RSVPSection: React.FC = () => {
                 <span className="block font-display text-xs uppercase tracking-[0.18em] font-bold text-[#641E32] mb-2">
                   {t.attendance}
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <button
-                    type="button"
-                    onClick={() => setAttendance('accept')}
-                    className={`py-3.5 px-4 rounded-xl border text-xs font-display font-bold uppercase tracking-[0.16em] transition-all cursor-pointer ${
-                      attendance === 'accept'
-                        ? 'bg-[#641E32] text-[#E5D2A4] border-[#641E32] shadow-md'
-                        : 'bg-white text-[#49302D] border-[#C5A46D]/60 hover:border-[#641E32]'
-                    }`}
-                  >
-                    {t.accept}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setAttendance('decline')}
-                    className={`py-3.5 px-4 rounded-xl border text-xs font-display font-bold uppercase tracking-[0.16em] transition-all cursor-pointer ${
-                      attendance === 'decline'
-                        ? 'bg-[#173B43] text-[#E5D2A4] border-[#173B43] shadow-md'
-                        : 'bg-white text-[#49302D] border-[#C5A46D]/60 hover:border-[#173B43]'
-                    }`}
-                  >
-                    {t.decline}
-                  </button>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {VIBE_OPTIONS.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setVibe(option)}
+                      className={`py-3 px-4 rounded-xl border text-xs font-display font-bold tracking-[0.08em] transition-all cursor-pointer ${
+                        vibe === option
+                          ? 'bg-[#641E32] text-[#E5D2A4] border-[#641E32] shadow-md'
+                          : 'bg-white text-[#49302D] border-[#C5A46D]/60 hover:border-[#641E32]'
+                      }`}
+                    >
+                      {option}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -425,13 +433,28 @@ export const RSVPSection: React.FC = () => {
                 >
                   {t.message}
                 </label>
+
+                <div className="flex flex-wrap gap-2 mb-2.5">
+                  {QUICK_BLESSINGS.map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setPersonalMessage(preset)}
+                      className="text-left text-[11px] font-gu-sans px-3 py-1.5 rounded-full bg-[#FFFDF8] border border-[#C5A46D]/60 text-[#641E32] hover:bg-[#E5D2A4]/30 transition-colors cursor-pointer"
+                    >
+                      + {preset}
+                    </button>
+                  ))}
+                </div>
+
                 <textarea
                   id="rsvp-message"
                   name="personalMessage"
                   rows={3}
                   value={personalMessage}
                   onChange={(e) => setPersonalMessage(e.target.value)}
-                  placeholder="Write your blessings for Parth & Vidhi..."
+                  placeholder="Write your heartfelt blessings, memories, or a fun wedding wish for Parth & Vidhi..."
+                  required
                   className="w-full px-4 py-3 rounded-xl bg-white border border-[#C5A46D]/60 text-sm text-[#49302D] focus:outline-none focus:ring-2 focus:ring-[#641E32]/40 resize-none"
                 />
               </div>
