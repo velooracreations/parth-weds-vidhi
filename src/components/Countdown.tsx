@@ -70,39 +70,23 @@ export const Countdown: React.FC = () => {
       id="countdown"
       className="py-16 sm:py-20 px-4 bg-[#641E32] text-[#FFF9EF] border-y-2 border-[#C5A46D]/60 relative overflow-hidden"
     >
-      {/* Subtle Pre-Wedding Sunset Backdrop (Mobile / Tablet only) */}
-      <img
-        src="/assets/photos/parth-vidhi-prewedding.jpg"
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        decoding="async"
-        className="lg:hidden absolute inset-0 w-full h-full object-cover object-[36%_26%] sm:object-[center_25%] opacity-32 pointer-events-none"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#641E32]/80 via-[#641E32]/55 to-[#4A1424]/90 pointer-events-none" />
+      {/* Pre-Wedding Sunset Background Image (Left-aligned on Desktop so couple faces stay clear of counter) */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <img
+          src="/assets/photos/parth-vidhi-prewedding.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          className="w-full h-full lg:w-[60%] lg:max-w-[880px] object-cover object-[36%_24%] lg:object-[38%_22%] opacity-45 lg:opacity-65"
+        />
+        <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#641E32]/25 via-[#641E32]/75 to-[#641E32]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#641E32]/75 via-[#641E32]/35 to-[#4A1424]/85" />
+      </div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(229,210,164,0.12)_0%,transparent_70%)] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto relative z-10 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
-        {/* Desktop Left-Side Couple Portrait (keeps faces clear of the counter) */}
-        <div className="hidden lg:block lg:col-span-4">
-          <div className="relative mx-auto max-w-[300px] aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border-2 border-[#C5A46D]/75 bg-[#4A1424] shadow-[0_24px_55px_rgba(0,0,0,0.42)]">
-            <img
-              src="/assets/photos/parth-vidhi-prewedding.jpg"
-              alt="Parth and Vidhi Pre-Wedding"
-              loading="eager"
-              decoding="async"
-              className="w-full h-full object-cover object-[38%_22%]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#4A1424]/85 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-3.5 inset-x-0 text-center pointer-events-none">
-              <p className="font-gu-serif text-sm text-[#E5D2A4] tracking-wide drop-shadow">
-                ચિ. પાર્થ ❤️ ચિ. વિધિ
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="lg:col-span-8 text-center">
+      <div className="max-w-6xl mx-auto relative z-10 flex justify-center lg:justify-end">
+        <div className="w-full lg:w-[68%] text-center rounded-3xl border border-[#E5D2A4]/25 bg-[#4A1424]/35 backdrop-blur-md shadow-[0_24px_60px_rgba(0,0,0,0.35)] px-5 py-8 sm:px-8 sm:py-10">
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#E5D2A4] font-semibold">
             {t.title}
           </p>
@@ -113,7 +97,7 @@ export const Countdown: React.FC = () => {
           <RoyalDivider tone="gold-on-dark" />
 
           {time.arrived ? (
-            <div className="mt-6 py-8 px-6 rounded-2xl border border-[#C5A46D] bg-[#4A1424]/80 max-w-2xl mx-auto">
+            <div className="mt-6 py-8 px-6 rounded-2xl border border-[#C5A46D] bg-[#4A1424]/60 backdrop-blur-md max-w-2xl mx-auto">
               <h2 className="font-display text-2xl sm:text-4xl font-bold royal-gold-text tracking-wider">
                 {t.arrivedTitle}
               </h2>
@@ -129,7 +113,7 @@ export const Countdown: React.FC = () => {
                     intensity={12}
                     className="rounded-t-full rounded-b-2xl"
                   >
-                    <div className="relative py-6 px-4 rounded-t-full rounded-b-2xl border border-[#C5A46D]/70 bg-[#4A1424]/60 backdrop-blur-md shadow-[0_14px_34px_rgba(0,0,0,0.28)] flex flex-col items-center justify-center">
+                    <div className="relative py-6 px-4 rounded-t-full rounded-b-2xl border border-[#E5D2A4]/40 bg-[#FFF9EF]/10 backdrop-blur-lg shadow-[0_14px_34px_rgba(0,0,0,0.28)] flex flex-col items-center justify-center">
                       <span className="font-display text-4xl sm:text-5xl font-bold royal-gold-text tabular-nums">
                         {String(box.value).padStart(2, '0')}
                       </span>

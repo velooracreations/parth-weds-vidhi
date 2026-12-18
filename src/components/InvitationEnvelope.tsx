@@ -44,16 +44,19 @@ export const InvitationEnvelope: React.FC = () => {
       id="invitation"
       className="py-20 sm:py-28 px-4 sm:px-6 royal-teal-panel text-[#FFF9EF] relative overflow-hidden"
     >
-      {/* Subtle Golden Hour Temple Ambient Backdrop */}
-      <img
-        src="/assets/photos/golden-hour-temple-romance.jpg"
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        decoding="async"
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.16] pointer-events-none"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#173B43]/88 via-[#173B43]/72 to-[#102A30]/92 pointer-events-none" />
+      {/* Golden Hour Temple Couple Background Image */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <img
+          src="/assets/photos/golden-hour-temple-romance.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          className="w-full h-full lg:w-[55%] lg:max-w-[780px] object-cover object-[center_30%] opacity-40 lg:opacity-60"
+        />
+        <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#173B43]/25 via-[#173B43]/78 to-[#173B43]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#173B43]/80 via-[#173B43]/50 to-[#102A30]/90" />
+      </div>
 
       <div className="max-w-5xl mx-auto relative z-10">
         <div className="text-center mb-12">
@@ -67,27 +70,8 @@ export const InvitationEnvelope: React.FC = () => {
         </div>
 
         {stage !== 'opened' ? (
-          <div className="lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
-            {/* Couple Royal Temple Portrait */}
-            <div className="lg:col-span-5 mb-8 lg:mb-0 flex justify-center cinema-3d-rise">
-              <div className="relative w-full max-w-[240px] sm:max-w-[270px] lg:max-w-[330px] aspect-[3/4] rounded-t-full rounded-b-3xl overflow-hidden border-2 border-[#C5A46D]/85 bg-[#102A30] shadow-[0_28px_65px_rgba(0,0,0,0.55)]">
-                <img
-                  src="/assets/photos/golden-hour-temple-romance.jpg"
-                  alt="Parth and Vidhi — Golden Hour Temple Portrait"
-                  loading="eager"
-                  decoding="async"
-                  className="w-full h-full object-cover object-[center_30%]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#102A30]/80 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-3.5 inset-x-0 text-center pointer-events-none">
-                  <p className="font-gu-serif text-sm sm:text-base text-[#E5D2A4] tracking-wide drop-shadow">
-                    ચિ. પાર્થ ❤️ ચિ. વિધિ
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 perspective-stage flex flex-col items-center justify-center py-4 cinema-3d-rise">
+          <div className="flex justify-center lg:justify-end">
+            <div className="w-full max-w-xl rounded-3xl border border-[#E5D2A4]/30 bg-[#102A30]/35 backdrop-blur-md shadow-[0_24px_60px_rgba(0,0,0,0.45)] p-5 sm:p-8 perspective-stage flex flex-col items-center justify-center cinema-3d-rise">
             {/* Ivory & Antique Gold Physical Envelope Seated on Royal Velvet */}
             <motion.div
               onClick={handleOpenEnvelope}
