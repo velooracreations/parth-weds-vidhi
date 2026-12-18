@@ -47,12 +47,12 @@ export const InvitationEnvelope: React.FC = () => {
       {/* Golden Hour Temple Couple Background Image: upper showcase on mobile, left full-fit on desktop */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div
-          className="absolute top-36 sm:top-40 inset-x-0 h-[300px] sm:h-[340px] lg:inset-y-6 lg:top-6 lg:left-6 lg:right-auto lg:h-auto lg:w-[40%] flex items-center justify-center"
+          className="absolute top-36 sm:top-40 inset-x-0 h-[300px] sm:h-[340px] lg:inset-y-6 lg:top-6 lg:left-6 lg:right-auto lg:h-auto lg:w-[38%] flex items-center justify-center"
           style={{
             WebkitMaskImage:
-              'radial-gradient(ellipse at center, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 96%)',
+              'radial-gradient(ellipse 68% 72% at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0) 92%)',
             maskImage:
-              'radial-gradient(ellipse at center, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 96%)',
+              'radial-gradient(ellipse 68% 72% at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0) 92%)',
           }}
         >
           <img
@@ -64,15 +64,19 @@ export const InvitationEnvelope: React.FC = () => {
             className="w-full h-full object-contain object-center opacity-80 lg:opacity-85"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#173B43]/75 via-[#173B43]/15 to-[#102A30]/90 lg:bg-gradient-to-r lg:from-transparent lg:via-[#173B43]/35 lg:to-[#173B43]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#173B43]/75 via-[#173B43]/15 to-[#102A30]/90 lg:bg-gradient-to-r lg:from-transparent lg:via-[#173B43]/40 lg:to-[#173B43]" />
       </div>
 
-      <div className="max-w-5xl mx-auto relative z-10">
-        <div className="text-center mb-10 lg:mb-12">
-          <p className="font-display text-xs uppercase tracking-[0.34em] text-[#E5D2A4] font-semibold">
+      <div className="max-w-6xl mx-auto relative z-10">
+        <div
+          className={`text-center mb-10 lg:mb-12 ${
+            stage !== 'opened' ? 'lg:w-[58%] lg:ml-auto' : ''
+          }`}
+        >
+          <p className="font-display text-xs uppercase tracking-[0.34em] text-[#E5D2A4] font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]">
             {t.eyebrow}
           </p>
-          <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold royal-gold-text">
+          <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold royal-gold-text drop-shadow-[0_3px_12px_rgba(0,0,0,0.7)]">
             {t.heading}
           </h2>
           <RoyalDivider tone="gold-on-dark" label={t.divider} />
@@ -80,7 +84,7 @@ export const InvitationEnvelope: React.FC = () => {
 
         {stage !== 'opened' ? (
           <div className="flex justify-center lg:justify-end mt-56 sm:mt-64 lg:mt-0">
-            <div className="w-full max-w-xl rounded-3xl border border-[#E5D2A4]/30 bg-[#102A30]/35 backdrop-blur-md shadow-[0_24px_60px_rgba(0,0,0,0.45)] p-5 sm:p-8 perspective-stage flex flex-col items-center justify-center cinema-3d-rise">
+            <div className="w-full lg:w-[58%] max-w-xl lg:max-w-none rounded-3xl border border-[#E5D2A4]/30 bg-[#102A30]/35 backdrop-blur-md shadow-[0_24px_60px_rgba(0,0,0,0.45)] p-5 sm:p-8 perspective-stage flex flex-col items-center justify-center cinema-3d-rise">
             {/* Ivory & Antique Gold Physical Envelope Seated on Royal Velvet */}
             <motion.div
               onClick={handleOpenEnvelope}
