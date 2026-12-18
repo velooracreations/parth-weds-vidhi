@@ -16,6 +16,16 @@ export const GallerySection: React.FC = () => {
 
   const visibleGallery = gallery;
 
+  useEffect(() => {
+    visibleGallery.forEach((item) => {
+      if (!item.image_url) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = item.image_url;
+      img.decode?.().catch(() => {});
+    });
+  }, [visibleGallery]);
+
   const openLightbox = (idx: number) => setSelectedIndex(idx);
   const closeLightbox = () => setSelectedIndex(null);
 
@@ -105,7 +115,8 @@ export const GallerySection: React.FC = () => {
                       <img
                         src={item.image_url}
                         alt={item.title}
-                        loading="lazy"
+                        loading="eager"
+                        decoding="async"
                         width={800}
                         height={600}
                         className="w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-500"

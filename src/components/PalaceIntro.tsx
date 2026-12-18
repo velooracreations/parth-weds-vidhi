@@ -31,8 +31,25 @@ export const PalaceIntro: React.FC<PalaceIntroProps> = ({ onComplete }) => {
     ];
     preloadUrls.forEach((src) => {
       const img = new Image();
+      img.decoding = 'async';
       img.src = src;
+      img.decode?.().catch(() => {});
     });
+
+    // Warm up gallery & pre-wedding images right after slide assets start
+    const warmTimer = window.setTimeout(() => {
+      [
+        '/assets/illustrations/raas_garba.jpg',
+        '/assets/illustrations/bandhan_party_plot.jpg',
+        '/assets/illustrations/vaghish_mandir.jpg',
+        '/assets/illustrations/bhojan_thali.jpg',
+        '/assets/photos/parth-vidhi-prewedding.jpg',
+      ].forEach((src) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+      });
+    }, 600);
 
     const trackUrl = musicAssets[0]?.audio_url || '/assets/music/Wedding.mp3';
     royalAudio.setCustomAudioUrl(trackUrl);
@@ -42,7 +59,10 @@ export const PalaceIntro: React.FC<PalaceIntroProps> = ({ onComplete }) => {
     const id = window.setInterval(() => {
       setMusicEnabled(!royalAudio.isUserMuted());
     }, 300);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(warmTimer);
+      clearInterval(id);
+    };
   }, [musicAssets]);
 
   const finishIntro = useCallback(() => {
@@ -173,6 +193,8 @@ export const PalaceIntro: React.FC<PalaceIntroProps> = ({ onComplete }) => {
             <motion.img
               src="/assets/palace/palace_entrance.jpg"
               alt="Royal Rajasthani Palace Entrance"
+              fetchPriority="high"
+              decoding="sync"
               initial={{ scale: 1.02 }}
               animate={{ scale: 1.1 }}
               transition={{ duration: 4.5, ease: 'easeOut' }}
