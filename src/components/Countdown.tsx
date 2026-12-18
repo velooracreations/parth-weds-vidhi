@@ -70,23 +70,32 @@ export const Countdown: React.FC = () => {
       id="countdown"
       className="py-16 sm:py-20 px-4 bg-[#641E32] text-[#FFF9EF] border-y-2 border-[#C5A46D]/60 relative overflow-hidden"
     >
-      {/* Pre-Wedding Sunset Background Image (Left-aligned on Desktop so couple faces stay clear of counter) */}
+      {/* Pre-Wedding Sunset Background Image: upper showcase on mobile, left full-fit on desktop */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <img
-          src="/assets/photos/parth-vidhi-prewedding.jpg"
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-          className="w-full h-full lg:w-[60%] lg:max-w-[880px] object-cover object-[36%_24%] lg:object-[38%_22%] opacity-45 lg:opacity-65"
-        />
-        <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#641E32]/25 via-[#641E32]/75 to-[#641E32]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#641E32]/75 via-[#641E32]/35 to-[#4A1424]/85" />
+        <div
+          className="absolute top-0 inset-x-0 h-[250px] sm:h-[290px] lg:inset-y-4 lg:left-6 lg:right-auto lg:h-auto lg:w-[42%] flex items-center justify-center"
+          style={{
+            WebkitMaskImage:
+              'radial-gradient(ellipse at center, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 96%)',
+            maskImage:
+              'radial-gradient(ellipse at center, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 96%)',
+          }}
+        >
+          <img
+            src="/assets/photos/parth-vidhi-prewedding.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            className="w-full h-full object-cover object-[38%_24%] lg:object-contain lg:object-center opacity-80 lg:opacity-85"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#641E32]/40 via-[#641E32]/20 to-[#4A1424]/90 lg:bg-gradient-to-r lg:from-transparent lg:via-[#641E32]/35 lg:to-[#641E32]" />
       </div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(229,210,164,0.12)_0%,transparent_70%)] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto relative z-10 flex justify-center lg:justify-end">
-        <div className="w-full lg:w-[68%] text-center rounded-3xl border border-[#E5D2A4]/25 bg-[#4A1424]/35 backdrop-blur-md shadow-[0_24px_60px_rgba(0,0,0,0.35)] px-5 py-8 sm:px-8 sm:py-10">
+      <div className="max-w-6xl mx-auto relative z-10 flex justify-center lg:justify-end mt-40 sm:mt-48 lg:mt-0">
+        <div className="w-full lg:w-[62%] text-center rounded-3xl border border-[#E5D2A4]/30 bg-[#4A1424]/40 backdrop-blur-md shadow-[0_24px_60px_rgba(0,0,0,0.35)] px-5 py-8 sm:px-8 sm:py-10">
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#E5D2A4] font-semibold">
             {t.title}
           </p>

@@ -44,22 +44,31 @@ export const InvitationEnvelope: React.FC = () => {
       id="invitation"
       className="py-20 sm:py-28 px-4 sm:px-6 royal-teal-panel text-[#FFF9EF] relative overflow-hidden"
     >
-      {/* Golden Hour Temple Couple Background Image */}
+      {/* Golden Hour Temple Couple Background Image: upper showcase on mobile, left full-fit on desktop */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <img
-          src="/assets/photos/golden-hour-temple-romance.jpg"
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-          className="w-full h-full lg:w-[55%] lg:max-w-[780px] object-cover object-[center_30%] opacity-40 lg:opacity-60"
-        />
-        <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#173B43]/25 via-[#173B43]/78 to-[#173B43]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#173B43]/80 via-[#173B43]/50 to-[#102A30]/90" />
+        <div
+          className="absolute top-36 sm:top-40 inset-x-0 h-[300px] sm:h-[340px] lg:inset-y-6 lg:top-6 lg:left-6 lg:right-auto lg:h-auto lg:w-[40%] flex items-center justify-center"
+          style={{
+            WebkitMaskImage:
+              'radial-gradient(ellipse at center, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 96%)',
+            maskImage:
+              'radial-gradient(ellipse at center, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 96%)',
+          }}
+        >
+          <img
+            src="/assets/photos/golden-hour-temple-romance.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            className="w-full h-full object-contain object-center opacity-80 lg:opacity-85"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#173B43]/75 via-[#173B43]/15 to-[#102A30]/90 lg:bg-gradient-to-r lg:from-transparent lg:via-[#173B43]/35 lg:to-[#173B43]" />
       </div>
 
       <div className="max-w-5xl mx-auto relative z-10">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10 lg:mb-12">
           <p className="font-display text-xs uppercase tracking-[0.34em] text-[#E5D2A4] font-semibold">
             {t.eyebrow}
           </p>
@@ -70,7 +79,7 @@ export const InvitationEnvelope: React.FC = () => {
         </div>
 
         {stage !== 'opened' ? (
-          <div className="flex justify-center lg:justify-end">
+          <div className="flex justify-center lg:justify-end mt-56 sm:mt-64 lg:mt-0">
             <div className="w-full max-w-xl rounded-3xl border border-[#E5D2A4]/30 bg-[#102A30]/35 backdrop-blur-md shadow-[0_24px_60px_rgba(0,0,0,0.45)] p-5 sm:p-8 perspective-stage flex flex-col items-center justify-center cinema-3d-rise">
             {/* Ivory & Antique Gold Physical Envelope Seated on Royal Velvet */}
             <motion.div
