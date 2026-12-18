@@ -113,14 +113,7 @@ export const WeddingDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
           return !url.includes('original-invitation') && !url.includes('palace_entrance.jpg');
         });
         if (filteredGallery.length > 0) {
-          const normalized = filteredGallery.map((row) => normalizeRecordMandir(row as GalleryItem));
-          const hasPreWedding = normalized.some((item) =>
-            item.image_url.includes('parth-vidhi-prewedding.jpg')
-          );
-          if (!hasPreWedding) {
-            normalized.unshift(defaultGalleryData[0]);
-          }
-          setGallery(normalized);
+          setGallery(filteredGallery.map((row) => normalizeRecordMandir(row as GalleryItem)));
         }
       }
 
