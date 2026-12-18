@@ -6,7 +6,7 @@ class RoyalAudioEngine {
   private padTimer: number | null = null;
   private externalAudio: HTMLAudioElement | null = null;
   private playing = false;
-  private volume = 0.5;
+  private volume = 0.22;
   private sfxEnabled = true;
   private userMuted = false;
   private customUrl: string | null = null;
