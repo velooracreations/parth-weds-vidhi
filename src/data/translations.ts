@@ -212,7 +212,7 @@ export const uiText: Record<
       day1Title: 'Day 01 • Wednesday, 27 January 2027',
       day1Sub: 'તા. ૨૭-૦૧-૨૦૨૭ ને બુધવાર, પોષ વદ ૬ • શુભ સ્થળ: બંધન પાર્ટી પ્લોટ, સિહોર',
       day2Title: 'Day 02 • Thursday, 28 January 2027 (The Royal Wedding Day)',
-      day2Sub: 'તા. ૨૮-૦૧-૨૦૨૭ ને ગુરૂવાર, પોષ વદ ૭ • જાન પ્રયાણ અને હસ્ત મેળાપ',
+      day2Sub: 'તા. ૨૮-૦૧-૨૦૨૭ ને ગુરૂવાર, પોષ વદ ૭ • જાન પ્રસ્થાન અને હસ્ત મેળાપ',
       day3Title: 'Day 03 • Friday, 29 January 2027 (Reception & Royal Feast)',
       day3Sub: 'તા. ૨૯-૦૧-૨૦૨૭ ને શુક્રવાર • સત્કાર અને ભોજન સમારંભ (બંધન પાર્ટી પ્લોટ, સિહોર)',
       addToCal: 'Add To Calendar',

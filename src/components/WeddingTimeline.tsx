@@ -135,12 +135,6 @@ export const WeddingTimeline: React.FC = () => {
                     </p>
                   </div>
 
-                  {event.card_spelling_note && lang === 'gu' && (
-                    <p className="mt-3 text-[11px] font-gu-sans text-[#8F6B35] italic">
-                      {event.card_spelling_note}
-                    </p>
-                  )}
-
                   <div className="mt-4 pt-3 border-t border-[#E8DCC8]/70">
                     <a
                       href={generateGoogleCalendarUrl({

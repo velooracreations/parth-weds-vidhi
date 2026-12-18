@@ -36,6 +36,10 @@ const normalizeMandirText = (text?: string | null) =>
         .replace(/વાઘીશ મંદિર/g, 'વારાહી મંદિર')
         .replace(/Vaghish Mandir/g, 'Varahi Mandir')
         .replace(/Vaghish\+Mandir/g, 'Varahi+Mandir')
+        .replace(/સાંજના ગીત/g, 'સાંજીનાં ગીત')
+        .replace(/Sanjna Geet/g, 'Sanjina Geet')
+        .replace(/જાન પ્રયાણ/g, 'જાન પ્રસ્થાન')
+        .replace(/Jan Prayan/g, 'Jan Prasthan')
     : text;
 
 const normalizeRecordMandir = <T extends object>(obj: T): T => {

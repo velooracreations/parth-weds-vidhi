@@ -115,11 +115,6 @@ export const Countdown: React.FC = () => {
                     <span className="mt-2 font-display text-[11px] font-bold tracking-[0.24em] text-[#E5D2A4]">
                       {box.label}
                     </span>
-                    {box.gu !== box.label && (
-                      <span className="font-gu-sans text-[11px] text-[#FFF9EF]/75 mt-0.5">
-                        {box.gu}
-                      </span>
-                    )}
                   </div>
                 </Tilt3DCard>
               </div>
