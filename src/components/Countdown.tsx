@@ -76,9 +76,9 @@ export const Countdown: React.FC = () => {
         alt=""
         aria-hidden="true"
         loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover object-[center_38%] opacity-22 pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover object-[36%_26%] sm:object-[center_25%] opacity-32 pointer-events-none"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#641E32]/85 via-[#641E32]/65 to-[#4A1424]/90 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#641E32]/75 via-[#641E32]/45 to-[#4A1424]/85 pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(229,210,164,0.12)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto text-center relative z-10">
@@ -115,9 +115,11 @@ export const Countdown: React.FC = () => {
                     <span className="mt-2 font-display text-[11px] font-bold tracking-[0.24em] text-[#E5D2A4]">
                       {box.label}
                     </span>
-                    <span className="font-gu-sans text-[11px] text-[#FFF9EF]/75 mt-0.5">
-                      {box.gu}
-                    </span>
+                    {box.gu !== box.label && (
+                      <span className="font-gu-sans text-[11px] text-[#FFF9EF]/75 mt-0.5">
+                        {box.gu}
+                      </span>
+                    )}
                   </div>
                 </Tilt3DCard>
               </div>
