@@ -7,7 +7,7 @@ interface PalaceDoorsProps {
 
 export const PalaceDoors: React.FC<PalaceDoorsProps> = ({ doorsOpen }) => {
   return (
-    <div className="relative w-screen h-screen flex items-center justify-center overflow-hidden bg-[#173B43] perspective-stage">
+    <div className="relative w-full h-full flex items-center justify-center overflow-hidden bg-[#173B43] perspective-stage">
       {/* Radiant Royal Courtyard Revealed Behind Opening Doors */}
       <motion.img
         src="/assets/illustrations/royal_baraat.jpg"

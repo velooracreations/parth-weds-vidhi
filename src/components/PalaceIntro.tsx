@@ -23,6 +23,17 @@ export const PalaceIntro: React.FC<PalaceIntroProps> = ({ onComplete }) => {
   const [musicEnabled, setMusicEnabled] = useState(() => !royalAudio.isUserMuted());
 
   useEffect(() => {
+    const preloadUrls = [
+      '/assets/palace/palace_entrance.jpg',
+      '/assets/illustrations/ganesh_royal.jpg',
+      '/assets/palace/palace_doors.jpg',
+      '/assets/illustrations/royal_baraat.jpg',
+    ];
+    preloadUrls.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+
     const trackUrl = musicAssets[0]?.audio_url || '/assets/music/Wedding.mp3';
     royalAudio.setCustomAudioUrl(trackUrl);
     if (!royalAudio.isUserMuted() && !document.hidden) {
@@ -152,20 +163,20 @@ export const PalaceIntro: React.FC<PalaceIntroProps> = ({ onComplete }) => {
         {scene === 1 && (
           <motion.div
             key="scene-1"
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 1 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.9 }}
+            transition={{ duration: 0.7 }}
             onClick={handleEnableSoundAndAdvance}
-            className="relative w-screen h-screen flex items-center justify-center cursor-pointer"
+            className="relative w-full h-full flex items-center justify-center cursor-pointer overflow-hidden"
           >
             <motion.img
               src="/assets/palace/palace_entrance.jpg"
               alt="Royal Rajasthani Palace Entrance"
-              initial={{ scale: 1 }}
-              animate={{ scale: 1.12 }}
+              initial={{ scale: 1.02 }}
+              animate={{ scale: 1.1 }}
               transition={{ duration: 4.5, ease: 'easeOut' }}
-              className="absolute inset-0 w-full h-full object-cover object-center"
+              className="absolute inset-0 w-full h-full object-cover object-[center_35%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#102A30]/90 via-[#173B43]/35 to-[#102A30]/60" />
 

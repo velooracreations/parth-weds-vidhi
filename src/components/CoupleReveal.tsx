@@ -96,7 +96,7 @@ export const CoupleReveal: React.FC<CoupleRevealProps> = ({ onEnter }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.9 }}
-      className="relative w-screen h-screen flex flex-col items-center justify-center px-6 text-center bg-[#173B43] overflow-hidden perspective-stage"
+      className="relative w-full h-full flex flex-col items-center justify-center px-4 sm:px-6 text-center bg-[#173B43] overflow-hidden perspective-stage"
     >
       {/* Full-Bleed Softened Royal Baraat Backdrop */}
       <img
@@ -146,7 +146,7 @@ export const CoupleReveal: React.FC<CoupleRevealProps> = ({ onEnter }) => {
       <motion.div
         animate={unlocked ? { scale: 1.12, opacity: 0 } : { scale: 1, opacity: 1 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 max-w-2xl w-full py-10 px-6 sm:px-12 rounded-t-[200px] rounded-b-3xl royal-glass-dark"
+        className="relative z-10 max-w-2xl w-full py-7 sm:py-9 px-6 sm:px-12 rounded-t-[180px] rounded-b-3xl royal-glass-dark"
       >
         <div className="flex items-center justify-center gap-3 text-[#C5A46D] mb-4">
           <span className="h-px w-12 bg-[#C5A46D]/60" />
@@ -167,7 +167,7 @@ export const CoupleReveal: React.FC<CoupleRevealProps> = ({ onEnter }) => {
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.3, duration: 0.85 }}
-          className="font-display text-5xl sm:text-7xl font-bold tracking-[0.14em] royal-gold-text leading-tight"
+          className="font-display text-4xl sm:text-6xl font-bold tracking-[0.14em] royal-gold-text leading-tight"
         >
           {details.groom}
           <span className="block text-2xl sm:text-3xl my-2 font-serif-royal italic font-normal text-[#E5D2A4]">

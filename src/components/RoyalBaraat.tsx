@@ -10,14 +10,21 @@ export const RoyalBaraat: React.FC = () => {
       transition={{ duration: 1.0, ease: 'easeOut' }}
       className="relative w-full h-full min-h-dvh flex flex-col items-center justify-end bg-[#173B43] overflow-hidden"
     >
-      {/* Full-Bleed Royal Elephant Baraat Canvas */}
+      {/* Blurred Ambient Backdrop on Widescreen Laptops */}
+      <img
+        src="/assets/illustrations/royal_baraat.jpg"
+        alt=""
+        aria-hidden="true"
+        className="hidden lg:block absolute inset-0 w-full h-full object-cover object-center opacity-35 blur-md scale-110 select-none"
+      />
+      {/* Full-Bleed Royal Elephant Baraat Canvas (framed cleanly on both mobile & laptop) */}
       <motion.img
         src="/assets/illustrations/royal_baraat.jpg"
         alt="Royal Elephant Baraat of Parth and Vidhi"
-        initial={{ scale: 1.08 }}
+        initial={{ scale: 1.06 }}
         animate={{ scale: 1 }}
         transition={{ duration: 3.2, ease: 'easeOut' }}
-        className="absolute inset-0 w-full h-full object-cover object-center select-none"
+        className="absolute inset-0 w-full h-full object-cover object-[center_36%] lg:object-contain select-none"
       />
 
       {/* Subtle Golden-Hour Depth Vignette */}
