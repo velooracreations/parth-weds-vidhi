@@ -70,7 +70,15 @@ export const Countdown: React.FC = () => {
       id="countdown"
       className="py-16 sm:py-20 px-4 bg-[#641E32] text-[#FFF9EF] border-y-2 border-[#C5A46D]/60 relative overflow-hidden"
     >
-      {/* Subtle Maroon Damask Aura */}
+      {/* Subtle Pre-Wedding Sunset Backdrop */}
+      <img
+        src="/assets/photos/parth-vidhi-prewedding.jpg"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover object-[center_38%] opacity-22 pointer-events-none"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#641E32]/85 via-[#641E32]/65 to-[#4A1424]/90 pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(229,210,164,0.12)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto text-center relative z-10">

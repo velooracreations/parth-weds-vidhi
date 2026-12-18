@@ -60,6 +60,32 @@ export const OurStory: React.FC = () => {
             </p>
           </div>
 
+          {/* Pre-Wedding Sunset Portrait Spotlight */}
+          <div className="my-8 max-w-2xl mx-auto cinema-3d-rise">
+            <Tilt3DCard intensity={6} className="rounded-3xl">
+              <div className="p-2 rounded-3xl bg-gradient-to-br from-[#C5A46D] via-[#E5D2A4] to-[#C5A46D] shadow-[0_22px_55px_rgba(73,48,45,0.22)]">
+                <div className="relative rounded-[20px] overflow-hidden bg-[#173B43]">
+                  <img
+                    src="/assets/photos/parth-vidhi-prewedding.jpg"
+                    alt="Parth and Vidhi Pre-Wedding Sunset Portrait"
+                    loading="lazy"
+                    width={1536}
+                    height={1024}
+                    className="w-full aspect-[3/2] object-cover object-[center_42%]"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 py-3 px-5 bg-gradient-to-t from-[#102A30]/85 via-[#102A30]/40 to-transparent flex items-center justify-between text-[#FFF9EF]">
+                    <span className="font-gu-serif text-xs sm:text-sm text-[#E5D2A4]">
+                      ચિ. પાર્થ &nbsp;❤️&nbsp; ચિ. વિધિ
+                    </span>
+                    <span className="font-display text-[10px] uppercase tracking-[0.22em] text-[#FFF9EF]/90">
+                      Pre-Wedding Moment
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </Tilt3DCard>
+          </div>
+
           {/* Engraved Union of Two Families */}
           <div className="mt-8 grid grid-cols-1 md:grid-cols-11 gap-6 items-center">
             <div className="md:col-span-5 cinema-wing-left">

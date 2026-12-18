@@ -2,6 +2,15 @@ import type { GalleryItem, MusicAsset } from '../types/wedding';
 
 export const defaultGalleryData: GalleryItem[] = [
   {
+    id: 'art-0',
+    sort_order: 0,
+    title: 'Parth & Vidhi — Sunset Pre-Wedding',
+    title_gujarati: 'પ્રી-વેડિંગ: પાર્થ અને વિધિ',
+    category: 'pre-wedding',
+    image_url: '/assets/photos/parth-vidhi-prewedding.jpg',
+    is_active: true,
+  },
+  {
     id: 'art-1',
     sort_order: 1,
     title: 'The Royal Elephant Baraat',
