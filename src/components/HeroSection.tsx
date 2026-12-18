@@ -201,7 +201,11 @@ export const HeroSection: React.FC = () => {
             {details.bride}
           </h1>
 
-          <p className="mt-4 font-serif-royal italic text-xl sm:text-2xl text-[#FFF9EF]/95 max-w-xl mx-auto lg:mx-0">
+          <p
+            className={`mt-4 text-xl sm:text-2xl text-[#FFF9EF]/95 max-w-xl mx-auto lg:mx-0 ${
+              lang === 'gu' ? 'font-gu-serif leading-relaxed' : 'font-serif-royal italic'
+            }`}
+          >
             &ldquo;{t.tagline}&rdquo;
           </p>
 

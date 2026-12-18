@@ -158,7 +158,7 @@ export const uiText: Record<
       badge: 'The Royal Wedding Invitation',
       date: '28 JANUARY 2027',
       dateSub: 'ગુરૂવાર | ૨૮ જાન્યુઆરી ૨૦૨૭',
-      tagline: 'Two Souls. One Promise. A Lifetime of Togetherness.',
+      tagline: 'બે હૃદય, એક પવિત્ર વચન અને જીવનભરનો મંગલ સંગાથ.',
       exploreBtn: 'Explore The Invitation',
       saveBtn: 'Save The Date',
       scrollDown: 'Scroll Down',
