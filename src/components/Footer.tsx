@@ -73,8 +73,8 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
         </div>
       </div>
 
-      {/* Subtle Agency Bar */}
-      <div className="bg-[#0D2126] border-t border-[#C5A46D]/30 py-5 px-4 sm:px-8">
+      {/* Subtle Agency Bar (extra bottom clearance on mobile so floating music button never overlaps) */}
+      <div className="bg-[#0D2126] border-t border-[#C5A46D]/30 pt-5 pb-20 sm:py-5 px-4 sm:px-8">
         <div className="max-w-6xl mx-auto flex items-center justify-center text-center">
           <p className="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#E5D2A4]/85">
             {lang === 'sa'
