@@ -1,9 +1,9 @@
 import React from 'react';
-import { RotateCcw } from 'lucide-react';
+import { Phone, RotateCcw } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
-import { sanskritBrand } from '../data/sanskritData';
+import { sanskritBrand, toDevanagariDigits } from '../data/sanskritData';
 import { RoyalAtmosphere } from './RoyalAtmosphere';
 import { Tilt3DCard } from './Tilt3DCard';
 
@@ -75,12 +75,23 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
 
       {/* Subtle Agency Bar (extra bottom clearance on mobile so floating music button never overlaps) */}
       <div className="bg-[#0D2126] border-t border-[#C5A46D]/30 pt-5 pb-20 sm:py-5 px-4 sm:px-8">
-        <div className="max-w-6xl mx-auto flex items-center justify-center text-center">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center">
           <p className="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#E5D2A4]/85">
             {lang === 'sa'
               ? sanskritBrand.agencyCredit
               : `Crafted With Love By ${details.brandName}`}
           </p>
+          <span className="hidden sm:inline text-[#C5A46D]/45" aria-hidden="true">
+            •
+          </span>
+          <a
+            href="tel:+919274225702"
+            className="inline-flex items-center gap-1.5 font-display text-[10px] sm:text-[11px] tracking-[0.16em] text-[#E5D2A4]/90 hover:text-[#FFF9EF] transition-colors"
+            aria-label="Contact Veloora Creations"
+          >
+            <Phone className="w-3 h-3 text-[#C5A46D]" />
+            <span>{lang === 'sa' ? toDevanagariDigits('+91 92742 25702') : '+91 92742 25702'}</span>
+          </a>
         </div>
       </div>
     </footer>
