@@ -3,6 +3,7 @@ import { RotateCcw } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
+import { sanskritBrand } from '../data/sanskritData';
 import { RoyalAtmosphere } from './RoyalAtmosphere';
 import { Tilt3DCard } from './Tilt3DCard';
 
@@ -36,11 +37,11 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
           <Tilt3DCard intensity={5} className="rounded-3xl">
             <div className="px-6 py-10 rounded-3xl royal-glass-dark">
           <p className="font-gu-serif text-lg sm:text-xl text-[#E5D2A4] mb-3">
-            || શુભ લગ્ન ||
+            {lang === 'sa' ? '॥ शुभलग्नम् ॥' : '|| શુભ લગ્ન ||'}
           </p>
 
           <h2 className="font-display text-3xl sm:text-5xl font-bold royal-gold-text tracking-[0.12em]">
-            {details.groom} &amp; {details.bride}
+            {lang === 'sa' ? sanskritBrand.coupleTitle : `${details.groom} & ${details.bride}`}
           </h2>
 
           <p className="mt-3 font-serif-royal italic text-lg sm:text-xl text-[#FFF9EF]/95">
@@ -48,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
           </p>
 
           <p className="mt-2 font-display text-sm tracking-[0.3em] text-[#E5D2A4] font-semibold">
-            {details.weddingDateShort}
+            {lang === 'sa' ? sanskritBrand.dateShort : details.weddingDateShort}
           </p>
 
           <div className="my-6 h-px w-28 mx-auto bg-[#C5A46D]/60" />
@@ -76,7 +77,9 @@ export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
       <div className="bg-[#0D2126] border-t border-[#C5A46D]/30 py-5 px-4 sm:px-8">
         <div className="max-w-6xl mx-auto flex items-center justify-center text-center">
           <p className="font-display text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#E5D2A4]/85">
-            Crafted With Love By {details.brandName}
+            {lang === 'sa'
+              ? sanskritBrand.agencyCredit
+              : `Crafted With Love By ${details.brandName}`}
           </p>
         </div>
       </div>

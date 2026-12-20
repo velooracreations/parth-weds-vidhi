@@ -8,6 +8,7 @@ import { trackFootprint } from '../utils/footprintTracker';
 import { RoyalDivider } from './RoyalDivider';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
+import { sanskritRsvpCopy } from '../data/sanskritData';
 import { Tilt3DCard } from './Tilt3DCard';
 
 const VIBE_OPTIONS = [
@@ -26,9 +27,12 @@ const QUICK_BLESSINGS = [
 export const RSVPSection: React.FC = () => {
   const { lang } = useLanguage();
   const t = uiText[lang].rsvp;
+  const activeVibeOptions = lang === 'sa' ? sanskritRsvpCopy.vibeOptions : VIBE_OPTIONS;
+  const activeQuickBlessings = lang === 'sa' ? sanskritRsvpCopy.quickBlessings : QUICK_BLESSINGS;
   const [guestName, setGuestName] = useState('');
   const [relationOrCity, setRelationOrCity] = useState('');
-  const [vibe, setVibe] = useState<string>(VIBE_OPTIONS[0]);
+  const [vibeIdx, setVibeIdx] = useState(0);
+  const vibe = activeVibeOptions[vibeIdx] ?? activeVibeOptions[0];
   const [personalMessage, setPersonalMessage] = useState('');
   const [diyaLit, setDiyaLit] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -62,11 +66,15 @@ export const RSVPSection: React.FC = () => {
     const cleanMessage = personalMessage.trim();
 
     if (cleanName.length < 2) {
-      setErrorMsg('Please enter your name or family name.');
+      setErrorMsg(lang === 'sa' ? sanskritRsvpCopy.errorName : 'Please enter your name or family name.');
       return;
     }
     if (cleanMessage.length < 2) {
-      setErrorMsg('Please write a short blessing or fun wish for Parth & Vidhi!');
+      setErrorMsg(
+        lang === 'sa'
+          ? sanskritRsvpCopy.errorMessage
+          : 'Please write a short blessing or fun wish for Parth & Vidhi!'
+      );
       return;
     }
 
@@ -86,17 +94,27 @@ export const RSVPSection: React.FC = () => {
       if (error) {
         if (error.code === 'PGRST202' || error.message?.includes('submit_pv_rsvp')) {
           setErrorMsg(
-            'Blessings database is not initialized yet. Please run supabase/schema.sql in your Supabase SQL Editor first.'
+            lang === 'sa'
+              ? sanskritRsvpCopy.errorDb
+              : 'Blessings database is not initialized yet. Please run supabase/schema.sql in your Supabase SQL Editor first.'
           );
         } else {
-          setErrorMsg(error.message || 'Unable to send your blessing. Please try again.');
+          setErrorMsg(
+            lang === 'sa'
+              ? sanskritRsvpCopy.errorSend
+              : error.message || 'Unable to send your blessing. Please try again.'
+          );
         }
         return;
       }
 
       const result = data as { ok?: boolean; error?: string } | null;
       if (!result || !result.ok) {
-        setErrorMsg(result?.error || 'Could not record your blessing.');
+        setErrorMsg(
+          lang === 'sa'
+            ? sanskritRsvpCopy.errorRecord
+            : result?.error || 'Could not record your blessing.'
+        );
         return;
       }
 
@@ -111,7 +129,11 @@ export const RSVPSection: React.FC = () => {
         colors: ['#C5A46D', '#E5D2A4', '#641E32', '#F59E0B'],
       });
     } catch {
-      setErrorMsg('Network error while connecting to Supabase. Please try again.');
+      setErrorMsg(
+        lang === 'sa'
+          ? sanskritRsvpCopy.errorNetwork
+          : 'Network error while connecting to Supabase. Please try again.'
+      );
     } finally {
       setSubmitting(false);
     }
@@ -291,7 +313,13 @@ export const RSVPSection: React.FC = () => {
 
                 <div className="text-center sm:text-left">
                   <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E5D2A4]/15 border border-[#E5D2A4]/45 font-display text-[9px] uppercase tracking-[0.22em] text-[#E5D2A4] mb-1">
-                    {diyaLit ? 'Sacred Wish Offered' : 'Interactive Moment'}
+                    {diyaLit
+                      ? lang === 'sa'
+                        ? sanskritRsvpCopy.diyaBadgeLit
+                        : 'Sacred Wish Offered'
+                      : lang === 'sa'
+                      ? sanskritRsvpCopy.diyaBadgeUnlit
+                      : 'Interactive Moment'}
                   </span>
                   <span className="block font-display text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-[#FFF9EF]">
                     {diyaLit ? t.diyaLitTitle : t.diyaUnlitTitle}
@@ -304,7 +332,7 @@ export const RSVPSection: React.FC = () => {
 
               {!diyaLit && (
                 <span className="shrink-0 px-4 py-2 rounded-full royal-gold-foil text-[#2C1814] font-display text-[10px] sm:text-xs font-bold uppercase tracking-[0.18em] shadow-[0_6px_18px_rgba(229,210,164,0.45)] group-hover:scale-105 transition-transform">
-                  Light Diya
+                  {lang === 'sa' ? sanskritRsvpCopy.lightDiyaBtn : 'Light Diya'}
                 </span>
               )}
             </button>
@@ -349,7 +377,7 @@ export const RSVPSection: React.FC = () => {
                 }}
                 className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#C5A46D] text-xs font-display font-bold uppercase tracking-wider text-[#641E32] hover:bg-[#E8DCC8]/40 transition-colors cursor-pointer"
               >
-                Send Another Blessing ✨
+                {lang === 'sa' ? sanskritRsvpCopy.sendAnother : 'Send Another Blessing ✨'}
               </button>
             </motion.div>
           ) : (
@@ -379,7 +407,11 @@ export const RSVPSection: React.FC = () => {
                     autoComplete="name"
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
-                    placeholder="e.g. Rakeshbhai & Family"
+                    placeholder={
+                      lang === 'sa'
+                        ? sanskritRsvpCopy.namePlaceholder
+                        : 'e.g. Rakeshbhai & Family'
+                    }
                     required
                     className="w-full px-4 py-3 rounded-xl bg-white border border-[#C5A46D]/60 text-sm text-[#49302D] focus:outline-none focus:ring-2 focus:ring-[#641E32]/40"
                   />
@@ -398,7 +430,11 @@ export const RSVPSection: React.FC = () => {
                     type="text"
                     value={relationOrCity}
                     onChange={(e) => setRelationOrCity(e.target.value)}
-                    placeholder="e.g. Groom's Friend • Bhavnagar"
+                    placeholder={
+                      lang === 'sa'
+                        ? sanskritRsvpCopy.relationPlaceholder
+                        : "e.g. Groom's Friend • Bhavnagar"
+                    }
                     className="w-full px-4 py-3 rounded-xl bg-white border border-[#C5A46D]/60 text-sm text-[#49302D] focus:outline-none focus:ring-2 focus:ring-[#641E32]/40"
                   />
                 </div>
@@ -409,13 +445,13 @@ export const RSVPSection: React.FC = () => {
                   {t.attendance}
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {VIBE_OPTIONS.map((option) => (
+                  {activeVibeOptions.map((option, idx) => (
                     <button
                       key={option}
                       type="button"
-                      onClick={() => setVibe(option)}
+                      onClick={() => setVibeIdx(idx)}
                       className={`py-3 px-4 rounded-xl border text-xs font-display font-bold tracking-[0.08em] transition-all cursor-pointer ${
-                        vibe === option
+                        vibeIdx === idx
                           ? 'bg-[#641E32] text-[#E5D2A4] border-[#641E32] shadow-md'
                           : 'bg-white text-[#49302D] border-[#C5A46D]/60 hover:border-[#641E32]'
                       }`}
@@ -435,7 +471,7 @@ export const RSVPSection: React.FC = () => {
                 </label>
 
                 <div className="flex flex-wrap gap-2 mb-2.5">
-                  {QUICK_BLESSINGS.map((preset) => (
+                  {activeQuickBlessings.map((preset) => (
                     <button
                       key={preset}
                       type="button"
@@ -453,7 +489,11 @@ export const RSVPSection: React.FC = () => {
                   rows={3}
                   value={personalMessage}
                   onChange={(e) => setPersonalMessage(e.target.value)}
-                  placeholder="Write your heartfelt blessings, memories, or a fun wedding wish for Parth & Vidhi..."
+                  placeholder={
+                    lang === 'sa'
+                      ? sanskritRsvpCopy.messagePlaceholder
+                      : 'Write your heartfelt blessings, memories, or a fun wedding wish for Parth & Vidhi...'
+                  }
                   required
                   className="w-full px-4 py-3 rounded-xl bg-white border border-[#C5A46D]/60 text-sm text-[#49302D] focus:outline-none focus:ring-2 focus:ring-[#641E32]/40 resize-none"
                 />

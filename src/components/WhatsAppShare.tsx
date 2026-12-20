@@ -3,6 +3,7 @@ import { MessageCircle, Copy, Check } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
+import { sanskritBrand } from '../data/sanskritData';
 import { trackFootprint } from '../utils/footprintTracker';
 import { Tilt3DCard } from './Tilt3DCard';
 
@@ -12,15 +13,18 @@ export const WhatsAppShare: React.FC = () => {
   const t = uiText[lang].share;
   const [copied, setCopied] = useState(false);
 
+  const shareMessage =
+    lang === 'sa' ? sanskritBrand.whatsappShareMessage : details.whatsappShareMessage;
+
   const handleWhatsAppShare = () => {
     trackFootprint('whatsapp_shared');
-    const waUrl = `https://wa.me/?text=${encodeURIComponent(details.whatsappShareMessage)}`;
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleCopyMessage = async () => {
     try {
-      await navigator.clipboard.writeText(details.whatsappShareMessage);
+      await navigator.clipboard.writeText(shareMessage);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {

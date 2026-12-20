@@ -4,6 +4,7 @@ import { Phone, MapPin } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
+import { sanskritBrand, toDevanagariDigits } from '../data/sanskritData';
 import { RoyalDivider } from './RoyalDivider';
 
 export const FamilyInvitation: React.FC = () => {
@@ -116,7 +117,7 @@ export const FamilyInvitation: React.FC = () => {
             </p>
             <p className="font-gu-sans text-sm text-[#49302D] flex items-center justify-center gap-1.5">
               <MapPin className="w-4 h-4 text-[#641E32] shrink-0" />
-              <span>{family.residence.address}</span>
+              <span>{lang === 'sa' ? sanskritBrand.residenceAddress : family.residence.address}</span>
             </p>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
               {family.residence.phones.map((phone) => (
@@ -126,7 +127,7 @@ export const FamilyInvitation: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#641E32] text-[#E5D2A4] text-xs font-semibold hover:brightness-110 transition-all"
                 >
                   <Phone className="w-3.5 h-3.5" />
-                  <span>{phone}</span>
+                  <span>{lang === 'sa' ? toDevanagariDigits(phone) : phone}</span>
                 </a>
               ))}
             </div>

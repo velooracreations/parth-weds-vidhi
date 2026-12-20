@@ -7,6 +7,12 @@ import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
 import { CeremonyIllustration } from './CeremonyIllustrations';
 import { invitationSourceText } from '../data/invitationContent';
+import {
+  sanskritEventsById,
+  sanskritInvocations,
+  sanskritRsvpCopy,
+  toDevanagariDigits,
+} from '../data/sanskritData';
 import { generateGoogleCalendarUrl } from '../utils/calendar';
 import { RoyalDivider } from './RoyalDivider';
 
@@ -75,13 +81,53 @@ export const WeddingTimeline: React.FC = () => {
         {groupEvents.map((event, idx) => {
           const isLeftOnDesktop = idx % 2 === 0;
           const displayNum = startIdx + idx + 1;
-          const primaryTitle = lang === 'en' ? event.english_title : event.gujarati_title;
-          const secondaryTitle = lang === 'en' ? event.gujarati_title : event.english_title;
-          const descPrimary = lang === 'en' ? event.description_english : event.description_gujarati;
-          const descSecondary = lang === 'en' ? '' : event.description_english;
-          const dateText = lang === 'en' ? event.date_english : event.date_gujarati;
-          const timeText = lang === 'en' ? event.time_english : event.time_gujarati;
-          const venueText = lang === 'en' ? event.venue_english : event.venue_gujarati;
+          const saEvent = lang === 'sa' ? sanskritEventsById[event.id] : undefined;
+          const primaryTitle =
+            lang === 'sa'
+              ? saEvent?.title ?? event.gujarati_title
+              : lang === 'en'
+              ? event.english_title
+              : event.gujarati_title;
+          const secondaryTitle =
+            lang === 'sa'
+              ? saEvent?.subtitle ?? ''
+              : lang === 'en'
+              ? event.gujarati_title
+              : event.english_title;
+          const descPrimary =
+            lang === 'sa'
+              ? saEvent?.description ?? event.description_gujarati
+              : lang === 'en'
+              ? event.description_english
+              : event.description_gujarati;
+          const descSecondary =
+            lang === 'sa' || lang === 'en' ? '' : event.description_english;
+          const dateText =
+            lang === 'sa'
+              ? saEvent?.date ?? event.date_gujarati
+              : lang === 'en'
+              ? event.date_english
+              : event.date_gujarati;
+          const timeText =
+            lang === 'sa'
+              ? saEvent?.time ?? event.time_gujarati
+              : lang === 'en'
+              ? event.time_english
+              : event.time_gujarati;
+          const timeBadgeText =
+            lang === 'sa'
+              ? saEvent?.timeBadge ?? toDevanagariDigits(event.time_gujarati)
+              : event.time_english;
+          const venueText =
+            lang === 'sa'
+              ? saEvent?.venue ?? event.venue_gujarati
+              : lang === 'en'
+              ? event.venue_english
+              : event.venue_gujarati;
+          const ritualLabel =
+            lang === 'sa'
+              ? `${sanskritRsvpCopy.ritualPrefix} ${toDevanagariDigits(`0${displayNum}`)}`
+              : `Ritual 0${displayNum}`;
 
           return (
             <div
@@ -96,7 +142,7 @@ export const WeddingTimeline: React.FC = () => {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <span className="font-display text-[10px] uppercase tracking-[0.24em] text-[#8F6B35] font-bold">
-                        Ritual 0{displayNum}
+                        {ritualLabel}
                       </span>
                       <h4 className="font-gu-serif text-2xl font-bold text-[#641E32] mt-0.5">
                         {primaryTitle}
@@ -107,7 +153,7 @@ export const WeddingTimeline: React.FC = () => {
                     </div>
 
                     <span className="px-3 py-1 rounded-full bg-[#641E32] text-[#E5D2A4] font-gu-sans text-xs font-bold shrink-0">
-                      {event.time_english}
+                      {timeBadgeText}
                     </span>
                   </div>
 
@@ -196,7 +242,9 @@ export const WeddingTimeline: React.FC = () => {
           </h2>
           <RoyalDivider tone="gold-on-ivory" label={t.divider} />
           <p className="mt-1 font-gu-sans text-xs sm:text-sm text-[#49302D]/85 max-w-2xl mx-auto">
-            {invitationSourceText.invocations.vakratunda}
+            {lang === 'sa'
+              ? sanskritInvocations.vakratunda
+              : invitationSourceText.invocations.vakratunda}
           </p>
         </div>
 

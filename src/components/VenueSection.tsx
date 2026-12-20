@@ -3,6 +3,7 @@ import { MapPin, Navigation } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
+import { sanskritVenuesById } from '../data/sanskritData';
 import { RoyalDivider } from './RoyalDivider';
 import { Tilt3DCard } from './Tilt3DCard';
 
@@ -33,6 +34,7 @@ export const VenueSection: React.FC = () => {
               venue.illustration_type === 'temple'
                 ? '/assets/illustrations/vaghish_mandir.jpg'
                 : '/assets/illustrations/bandhan_party_plot.jpg';
+            const saVenue = lang === 'sa' ? sanskritVenuesById[venue.id] : undefined;
 
             return (
               <div
@@ -48,7 +50,7 @@ export const VenueSection: React.FC = () => {
                   <div className="mb-5 rounded-t-[90px] rounded-b-xl overflow-hidden border border-[#C5A46D]/70 shadow-md bg-[#173B43]">
                     <img
                       src={artSrc}
-                      alt={venue.name_english}
+                      alt={lang === 'sa' ? saVenue?.name ?? venue.name_gujarati : venue.name_english}
                       loading="lazy"
                       width={960}
                       height={600}
@@ -59,24 +61,28 @@ export const VenueSection: React.FC = () => {
                   <div className="flex items-center gap-2 text-[#641E32]">
                     <MapPin className="w-4 h-4 text-[#C5A46D] shrink-0" />
                     <span className="font-gu-serif text-sm font-bold tracking-wide">
-                      {venue.label_gujarati}
+                      {lang === 'sa' ? saVenue?.label ?? venue.label_gujarati : venue.label_gujarati}
                     </span>
                     <span className="font-display text-[10px] uppercase tracking-[0.2em] text-[#8F6B35]">
-                      • {venue.label_english}
+                      • {lang === 'sa' ? saVenue?.sublabel ?? '' : venue.label_english}
                     </span>
                   </div>
 
                   <h3 className="mt-2 font-gu-serif text-2xl sm:text-3xl font-bold text-[#641E32]">
-                    {venue.name_gujarati}
+                    {lang === 'sa' ? saVenue?.name ?? venue.name_gujarati : venue.name_gujarati}
                   </h3>
-                  <p className="font-display text-xs uppercase tracking-[0.18em] text-[#8F6B35] font-semibold mt-0.5">
-                    {venue.name_english}
-                  </p>
+                  {lang !== 'sa' && (
+                    <p className="font-display text-xs uppercase tracking-[0.18em] text-[#8F6B35] font-semibold mt-0.5">
+                      {venue.name_english}
+                    </p>
+                  )}
 
                   <p className="mt-3 font-gu-sans text-sm text-[#49302D] whitespace-pre-line leading-relaxed">
-                    {venue.address_gujarati}
+                    {lang === 'sa' ? saVenue?.address ?? venue.address_gujarati : venue.address_gujarati}
                   </p>
-                  <p className="mt-1 text-xs text-[#49302D]/75">{venue.address_english}</p>
+                  {lang !== 'sa' && (
+                    <p className="mt-1 text-xs text-[#49302D]/75">{venue.address_english}</p>
+                  )}
                 </div>
 
                   <div className="mt-6 pt-5 border-t border-[#E8DCC8]">

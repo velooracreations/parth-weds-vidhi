@@ -6,6 +6,7 @@ import { CalendarPlus, ChevronDown, ScrollText } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
+import { sanskritBrand } from '../data/sanskritData';
 import { downloadIcsFile } from '../utils/calendar';
 import { RoyalAtmosphere } from './RoyalAtmosphere';
 import { Tilt3DCard } from './Tilt3DCard';
@@ -194,16 +195,32 @@ export const HeroSection: React.FC = () => {
           </span>
 
           <h1 className="font-display text-4xl sm:text-6xl xl:text-[68px] font-bold tracking-[0.08em] royal-gold-text leading-[1.06]">
-            {details.groom}{' '}
-            <span className="block sm:inline font-serif-royal italic font-normal text-[#E5D2A4] text-3xl sm:text-5xl">
-              WEDS
-            </span>{' '}
-            {details.bride}
+            {lang === 'sa' ? (
+              <>
+                {sanskritBrand.frontCardGroom}{' '}
+                <span className="block sm:inline font-sa-serif font-normal text-[#E5D2A4] text-2xl sm:text-4xl">
+                  {sanskritBrand.wedVerb}
+                </span>{' '}
+                {sanskritBrand.frontCardBride}
+              </>
+            ) : (
+              <>
+                {details.groom}{' '}
+                <span className="block sm:inline font-serif-royal italic font-normal text-[#E5D2A4] text-3xl sm:text-5xl">
+                  WEDS
+                </span>{' '}
+                {details.bride}
+              </>
+            )}
           </h1>
 
           <p
             className={`mt-4 text-xl sm:text-2xl text-[#FFF9EF]/95 max-w-xl mx-auto lg:mx-0 ${
-              lang === 'gu' ? 'font-gu-serif leading-relaxed' : 'font-serif-royal italic'
+              lang === 'gu'
+                ? 'font-gu-serif leading-relaxed'
+                : lang === 'sa'
+                ? 'font-sa-serif leading-relaxed'
+                : 'font-serif-royal italic'
             }`}
           >
             &ldquo;{t.tagline}&rdquo;

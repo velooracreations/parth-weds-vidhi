@@ -15,6 +15,8 @@
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-gu-serif: 'Noto Serif Gujarati', 'Noto Sans Gujarati', sans-serif;
     --font-gu-sans: 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+    --font-sa-serif: 'Noto Serif Devanagari', 'Noto Sans Devanagari', serif;
+    --font-sa-sans: 'Noto Sans Devanagari', 'Noto Serif Devanagari', sans-serif;
   }
 
   html {
@@ -47,6 +49,34 @@
 .font-gu-sans {
   font-family: var(--font-gu-sans);
   line-height: 1.7;
+}
+
+.font-sa-serif {
+  font-family: var(--font-sa-serif);
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.font-sa-sans {
+  font-family: var(--font-sa-sans);
+  line-height: 1.72;
+  letter-spacing: 0;
+}
+
+/* Prevent broken Devanagari shirorekha (top bar) when Sanskrit mode is active */
+html[lang="sa"] .font-display,
+html[lang="sa"] .font-serif-royal,
+html[lang="sa"] .font-gu-serif {
+  font-family: var(--font-sa-serif);
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  font-style: normal;
+}
+
+html[lang="sa"] .font-gu-sans,
+html[lang="sa"] body {
+  font-family: var(--font-sa-sans);
+  letter-spacing: 0;
 }
 
 /* Antique Gold Shimmer Typography (subtle, stationery foil look) */

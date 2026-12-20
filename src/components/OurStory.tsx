@@ -3,6 +3,7 @@ import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
 import { invitationSourceText } from '../data/invitationContent';
+import { sanskritBrand, sanskritInvocations } from '../data/sanskritData';
 import { RoyalDivider } from './RoyalDivider';
 import { Tilt3DCard } from './Tilt3DCard';
 
@@ -30,7 +31,7 @@ export const OurStory: React.FC = () => {
             {t.eyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-[#641E32] tracking-wide">
-            {details.groom} &amp; {details.bride}
+            {lang === 'sa' ? sanskritBrand.coupleTitle : `${details.groom} & ${details.bride}`}
           </h2>
           <RoyalDivider tone="gold-on-ivory" label={t.divider} />
         </div>
@@ -39,14 +40,14 @@ export const OurStory: React.FC = () => {
         <div className="border-y-2 border-[#C5A46D]/60 py-10 sm:py-12 px-2 sm:px-8">
           {/* Three Traditional Deities Invocations from Photo 3 */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-center pb-7 border-b border-[#C5A46D]/35">
-            <p className="font-gu-serif text-xs sm:text-sm text-[#641E32] font-semibold">
-              {invitationSourceText.invocations.kamlai}
+            <p className={`text-xs sm:text-sm text-[#641E32] font-semibold ${lang === 'sa' ? 'font-sa-serif' : 'font-gu-serif'}`}>
+              {lang === 'sa' ? sanskritInvocations.kamlai : invitationSourceText.invocations.kamlai}
             </p>
-            <p className="font-gu-serif text-xs sm:text-sm text-[#641E32] font-semibold">
-              {invitationSourceText.invocations.ganesh}
+            <p className={`text-xs sm:text-sm text-[#641E32] font-semibold ${lang === 'sa' ? 'font-sa-serif' : 'font-gu-serif'}`}>
+              {lang === 'sa' ? sanskritInvocations.ganesh : invitationSourceText.invocations.ganesh}
             </p>
-            <p className="font-gu-serif text-xs sm:text-sm text-[#641E32] font-semibold">
-              {invitationSourceText.invocations.khandiya}
+            <p className={`text-xs sm:text-sm text-[#641E32] font-semibold ${lang === 'sa' ? 'font-sa-serif' : 'font-gu-serif'}`}>
+              {lang === 'sa' ? sanskritInvocations.khandiya : invitationSourceText.invocations.khandiya}
             </p>
           </div>
 

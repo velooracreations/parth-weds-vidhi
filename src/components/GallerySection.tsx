@@ -4,6 +4,11 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
+import {
+  sanskritBrand,
+  sanskritGalleryTitlesById,
+  toDevanagariDigits,
+} from '../data/sanskritData';
 import { RoyalDivider } from './RoyalDivider';
 import { Tilt3DCard } from './Tilt3DCard';
 
@@ -79,7 +84,7 @@ export const GallerySection: React.FC = () => {
         {/* Category Filter Header */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
           <span className="px-5 py-2 rounded-full text-xs font-display font-bold uppercase tracking-[0.16em] bg-[#641E32] text-[#E5D2A4] shadow-md">
-            {t.badge} ({visibleGallery.length})
+            {t.badge} ({lang === 'sa' ? toDevanagariDigits(visibleGallery.length) : visibleGallery.length})
           </span>
         </div>
 
@@ -103,6 +108,14 @@ export const GallerySection: React.FC = () => {
             const aspectClass =
               isFiveBento && idx < 2 ? 'aspect-[4/3] sm:aspect-[16/10]' : 'aspect-[4/3]';
 
+            const saItem = lang === 'sa' ? sanskritGalleryTitlesById[item.id] : undefined;
+            const displayTitle =
+              lang === 'sa'
+                ? saItem?.title ?? item.title_gujarati ?? item.title
+                : item.title_gujarati || item.title;
+            const displaySub =
+              lang === 'sa' ? saItem?.subtitle ?? '' : item.title;
+
             return (
               <div key={item.id} className={`${spanClass} cinema-3d-rise`}>
                 <Tilt3DCard intensity={6} className="h-full rounded-2xl">
@@ -114,7 +127,7 @@ export const GallerySection: React.FC = () => {
                     <div className={`w-full ${aspectClass} overflow-hidden bg-[#173B43]`}>
                       <img
                         src={item.image_url}
-                        alt={item.title}
+                        alt={displayTitle}
                         loading="eager"
                         decoding="async"
                         width={800}
@@ -124,11 +137,13 @@ export const GallerySection: React.FC = () => {
                     </div>
                     <div className="mt-auto p-4 bg-[#FFFDF8] border-t border-[#C5A46D]/40">
                       <p className="font-gu-serif text-sm font-bold text-[#641E32]">
-                        {item.title_gujarati || item.title}
+                        {displayTitle}
                       </p>
-                      <p className="text-[11px] font-display uppercase tracking-wider text-[#8F6B35]">
-                        {item.title}
-                      </p>
+                      {displaySub && (
+                        <p className="text-[11px] font-display uppercase tracking-wider text-[#8F6B35]">
+                          {displaySub}
+                        </p>
+                      )}
                     </div>
                   </button>
                 </Tilt3DCard>
@@ -162,7 +177,9 @@ export const GallerySection: React.FC = () => {
               className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#641E32] border border-[#E5D2A4]/80 text-[#FFF9EF] hover:bg-[#4A1424] shadow-xl transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
-              <span className="font-display text-[11px] font-bold uppercase tracking-wider">Close</span>
+              <span className="font-display text-[11px] font-bold uppercase tracking-wider">
+                {lang === 'sa' ? sanskritBrand.lightboxClose : 'Close'}
+              </span>
             </button>
 
             <button
@@ -187,8 +204,17 @@ export const GallerySection: React.FC = () => {
                 className="max-h-[74vh] w-auto max-w-full object-contain rounded-lg border border-[#C5A46D]/60 shadow-2xl"
               />
               <p className="mt-3 font-gu-serif text-sm sm:text-base text-[#E5D2A4] text-center">
-                {visibleGallery[selectedIndex].title_gujarati || visibleGallery[selectedIndex].title}{' '}
-                ({selectedIndex + 1}/{visibleGallery.length})
+                {lang === 'sa'
+                  ? sanskritGalleryTitlesById[visibleGallery[selectedIndex].id]?.title ??
+                    visibleGallery[selectedIndex].title_gujarati ??
+                    visibleGallery[selectedIndex].title
+                  : visibleGallery[selectedIndex].title_gujarati ||
+                    visibleGallery[selectedIndex].title}{' '}
+                (
+                {lang === 'sa'
+                  ? `${toDevanagariDigits(selectedIndex + 1)}/${toDevanagariDigits(visibleGallery.length)}`
+                  : `${selectedIndex + 1}/${visibleGallery.length}`}
+                )
               </p>
             </div>
 

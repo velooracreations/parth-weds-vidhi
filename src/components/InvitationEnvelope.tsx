@@ -8,6 +8,7 @@ import { RoyalDivider } from './RoyalDivider';
 import { Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
+import { sanskritBrand, sanskritInvocations } from '../data/sanskritData';
 
 type EnvelopeStage = 'closed' | 'opening' | 'opened';
 
@@ -111,32 +112,42 @@ export const InvitationEnvelope: React.FC = () => {
                 className="absolute inset-x-6 top-6 bottom-6 rounded-xl bg-[#FFFDF8] border border-[#C5A46D] flex flex-col items-center justify-center p-4 shadow-md z-10"
               >
                 <p className="font-gu-serif text-sm text-[#641E32] font-semibold">
-                  || શ્રી ગણેશાય નમોસ્તુભ્યમ્ ||
+                  {lang === 'sa' ? sanskritInvocations.ganesh : '|| શ્રી ગણેશાય નમોસ્તુભ્યમ્ ||'}
                 </p>
                 <p className="font-gu-serif text-2xl font-bold text-[#641E32] mt-1">
-                  શુભ વિવાહ
+                  {lang === 'sa' ? sanskritBrand.frontCardHeading : 'શુભ વિવાહ'}
                 </p>
                 <p className="font-display text-xs tracking-[0.22em] text-[#8F6B35] mt-1">
-                  ચિ. પાર્થ સંગ ચિ. વિધિ
+                  {lang === 'sa' ? sanskritBrand.coupleBanner : 'ચિ. પાર્થ સંગ ચિ. વિધિ'}
                 </p>
               </motion.div>
 
               {/* Envelope Pocket Base */}
               <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-[#FFF9EF] to-[#EFE1C6] border border-[#C5A46D]/60 z-20 flex flex-col items-center justify-between p-6">
                 <div className="w-full flex items-center justify-between text-[#641E32] font-gu-serif text-sm">
-                  <span className="px-2.5 py-0.5 border border-[#C5A46D]/60 rounded-full">ૐ</span>
-                  <span className="font-display text-[10px] tracking-[0.28em] uppercase text-[#8F6B35]">
-                    Royal Kankotri
+                  <span className="px-2.5 py-0.5 border border-[#C5A46D]/60 rounded-full">
+                    {lang === 'sa' ? 'ॐ' : 'ૐ'}
                   </span>
-                  <span className="px-2.5 py-0.5 border border-[#C5A46D]/60 rounded-full">ૐ</span>
+                  <span className="font-display text-[10px] tracking-[0.28em] uppercase text-[#8F6B35]">
+                    {lang === 'sa' ? sanskritBrand.envelopeTopLabel : 'Royal Kankotri'}
+                  </span>
+                  <span className="px-2.5 py-0.5 border border-[#C5A46D]/60 rounded-full">
+                    {lang === 'sa' ? 'ॐ' : 'ૐ'}
+                  </span>
                 </div>
 
                 <div className="text-center mt-24 sm:mt-28">
                   <p className="font-gu-serif text-xl sm:text-2xl font-bold text-[#641E32]">
-                    ચિ. પાર્થ &nbsp;સંગ&nbsp; ચિ. વિધિ
+                    {lang === 'sa' ? (
+                      sanskritBrand.coupleBanner
+                    ) : (
+                      <>ચિ. પાર્થ &nbsp;સંગ&nbsp; ચિ. વિધિ</>
+                    )}
                   </p>
                   <p className="font-display text-[11px] uppercase tracking-[0.24em] text-[#8F6B35] mt-1">
-                    28 January 2027 • Rajyaguru Parivar
+                    {lang === 'sa'
+                      ? sanskritBrand.envelopeSubtitle
+                      : '28 January 2027 • Rajyaguru Parivar'}
                   </p>
                 </div>
 
@@ -187,12 +198,14 @@ export const InvitationEnvelope: React.FC = () => {
                   />
                 )}
                 <span className="font-display text-base font-bold text-[#E5D2A4] tracking-wider">
-                  P&amp;V
+                  {lang === 'sa' ? sanskritBrand.monogram : 'P&V'}
                 </span>
-                <span className="font-gu-serif text-[10px] text-[#E5D2A4]/90">શુભ વિવાહ</span>
+                <span className="font-gu-serif text-[10px] text-[#E5D2A4]/90">
+                  {lang === 'sa' ? sanskritBrand.envelopeSealLine : 'શુભ વિવાહ'}
+                </span>
                 {stage === 'closed' && (
                   <span className="absolute -bottom-2.5 px-2 py-0.5 rounded-full bg-[#E5D2A4] text-[#641E32] font-display text-[8px] font-extrabold tracking-[0.2em] uppercase shadow-sm">
-                    TAP
+                    {lang === 'sa' ? sanskritBrand.envelopeTapBadge : 'TAP'}
                   </span>
                 )}
               </motion.div>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
+import { sanskritBrand, toDevanagariDigits } from '../data/sanskritData';
 import { RoyalDivider } from './RoyalDivider';
 import { Tilt3DCard } from './Tilt3DCard';
 
@@ -59,10 +60,10 @@ export const Countdown: React.FC = () => {
   }, [details.weddingIsoTarget]);
 
   const boxes = [
-    { label: 'DAYS', gu: t.days, value: time.days },
-    { label: 'HOURS', gu: t.hours, value: time.hours },
-    { label: 'MINUTES', gu: t.minutes, value: time.minutes },
-    { label: 'SECONDS', gu: t.seconds, value: time.seconds },
+    { label: lang === 'sa' ? t.days : 'DAYS', gu: t.days, value: time.days },
+    { label: lang === 'sa' ? t.hours : 'HOURS', gu: t.hours, value: time.hours },
+    { label: lang === 'sa' ? t.minutes : 'MINUTES', gu: t.minutes, value: time.minutes },
+    { label: lang === 'sa' ? t.seconds : 'SECONDS', gu: t.seconds, value: time.seconds },
   ];
 
   return (
@@ -111,7 +112,9 @@ export const Countdown: React.FC = () => {
                 {t.arrivedTitle}
               </h2>
               <p className="font-gu-serif text-base text-[#E5D2A4] mt-2">
-                || શુભ વિવાહ || ચિ. પાર્થ સંગ ચિ. વિધિ
+                {lang === 'sa'
+                  ? sanskritBrand.countdownArrivedBanner
+                  : '|| શુભ વિવાહ || ચિ. પાર્થ સંગ ચિ. વિધિ'}
               </p>
             </div>
           ) : (
@@ -124,7 +127,9 @@ export const Countdown: React.FC = () => {
                   >
                     <div className="relative py-6 px-4 rounded-t-full rounded-b-2xl border border-[#E5D2A4]/40 bg-[#FFF9EF]/10 backdrop-blur-lg shadow-[0_14px_34px_rgba(0,0,0,0.28)] flex flex-col items-center justify-center">
                       <span className="font-display text-4xl sm:text-5xl font-bold royal-gold-text tabular-nums">
-                        {String(box.value).padStart(2, '0')}
+                        {lang === 'sa'
+                          ? toDevanagariDigits(String(box.value).padStart(2, '0'))
+                          : String(box.value).padStart(2, '0')}
                       </span>
                       <span className="mt-2 font-display text-[11px] font-bold tracking-[0.24em] text-[#E5D2A4]">
                         {box.label}

@@ -68,9 +68,11 @@ export const BhojanSection: React.FC = () => {
                   <Calendar className="w-4 h-4 text-[#C5A46D] shrink-0" />
                   <span>{t.dateTime}</span>
                 </p>
-                <p className="text-xs font-display uppercase tracking-wider text-[#FFF9EF]/75 lg:pl-6">
-                  {bhojan.dateTimeEnglish}
-                </p>
+                {lang !== 'sa' && (
+                  <p className="text-xs font-display uppercase tracking-wider text-[#FFF9EF]/75 lg:pl-6">
+                    {bhojan.dateTimeEnglish}
+                  </p>
+                )}
                 <p className="flex items-center justify-center lg:justify-start gap-2 pt-1">
                   <MapPin className="w-4 h-4 text-[#C5A46D] shrink-0" />
                   <span>{t.venue}</span>

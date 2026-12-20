@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLanguage, type WeddingLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
+import { sanskritBrand } from '../data/sanskritData';
 
 const NAV_KEYS = [
   { id: 'home', key: 'home' },
@@ -16,6 +17,7 @@ const NAV_KEYS = [
 const LANG_OPTIONS: { code: WeddingLanguage; label: string }[] = [
   { code: 'gu', label: 'ગુજ' },
   { code: 'en', label: 'EN' },
+  { code: 'sa', label: 'संस्कृतम्' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -85,13 +87,15 @@ export const Navbar: React.FC = () => {
           className="flex items-center gap-3 cursor-pointer group text-left"
         >
           <span
-            className={`w-10 h-10 rounded-full flex items-center justify-center font-display font-bold text-sm border transition-transform group-hover:scale-105 ${
+            className={`w-10 h-10 rounded-full flex items-center justify-center font-display font-bold border transition-transform group-hover:scale-105 ${
+              lang === 'sa' ? 'text-[11px] font-sa-serif' : 'text-sm'
+            } ${
               scrolled
                 ? 'bg-[#641E32] text-[#E5D2A4] border-[#C5A46D]'
                 : 'bg-[#173B43]/90 text-[#E5D2A4] border-[#C5A46D]/80'
             }`}
           >
-            P&amp;V
+            {lang === 'sa' ? sanskritBrand.monogram : 'P&V'}
           </span>
           <div className="hidden sm:block leading-tight">
             <span
@@ -99,10 +103,10 @@ export const Navbar: React.FC = () => {
                 scrolled ? 'text-[#641E32]' : 'text-[#FFF9EF]'
               }`}
             >
-              Parth Weds Vidhi
+              {lang === 'sa' ? sanskritBrand.coupleTitle : 'Parth Weds Vidhi'}
             </span>
             <span
-              className={`block font-gu-serif text-[11px] ${
+              className={`block text-[11px] ${lang === 'sa' ? 'font-sa-serif' : 'font-gu-serif'} ${
                 scrolled ? 'text-[#49302D]' : 'text-[#E5D2A4]'
               }`}
             >
