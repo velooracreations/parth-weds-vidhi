@@ -79,6 +79,15 @@ html[lang="sa"] body {
   letter-spacing: 0;
 }
 
+/* Prevent gradient text clip from cutting Devanagari matras, rephas & left edge of 'चि.' */
+html[lang="sa"] .royal-gold-text {
+  line-height: 1.42;
+  padding: 0.14em 0.14em;
+  margin-inline: -0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* Antique Gold Shimmer Typography (subtle, stationery foil look) */
 .royal-gold-text {
   background: linear-gradient(135deg, #9C7840 0%, #C5A46D 32%, #F1DFB6 52%, #B58F4E 78%, #8F6B35 100%);

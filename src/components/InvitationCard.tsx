@@ -5,7 +5,12 @@ import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
 import { invitationSourceText } from '../data/invitationContent';
-import { sanskritBrand, sanskritInvocations, toDevanagariDigits } from '../data/sanskritData';
+import {
+  sanskritBrand,
+  sanskritFamily,
+  sanskritInvocations,
+  toDevanagariDigits,
+} from '../data/sanskritData';
 
 interface InvitationCardProps {
   onCloseEnvelope?: () => void;
@@ -118,7 +123,9 @@ export const InvitationCard: React.FC<InvitationCardProps> = ({ onCloseEnvelope 
 
         <div className="pt-4 border-t border-[#C5A46D]/30 text-sm font-gu-sans text-[#641E32]">
           <p className="font-bold">{t.nimantrak}</p>
-          <p className="font-semibold mt-1">{family.residence.head}</p>
+          <p className="font-semibold mt-1">
+            {lang === 'sa' ? sanskritFamily.residenceHead : family.residence.head}
+          </p>
           <p className="text-xs text-[#49302D] mt-0.5">
             {lang === 'sa' ? sanskritBrand.residenceAddress : family.residence.address}
           </p>

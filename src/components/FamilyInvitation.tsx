@@ -4,13 +4,20 @@ import { Phone, MapPin } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
-import { sanskritBrand, toDevanagariDigits } from '../data/sanskritData';
+import { sanskritBrand, sanskritFamily, toDevanagariDigits } from '../data/sanskritData';
 import { RoyalDivider } from './RoyalDivider';
 
 export const FamilyInvitation: React.FC = () => {
   const { family } = useWeddingData();
   const { lang } = useLanguage();
   const t = uiText[lang].family;
+  const activeSnehadhin = lang === 'sa' ? sanskritFamily.snehadhin : family.snehadhin;
+  const activeSwagatotsuk = lang === 'sa' ? sanskritFamily.swagatotsuk : family.swagatotsuk;
+  const activeMosalPaksh = lang === 'sa' ? sanskritFamily.mosalPaksh : family.mosalPaksh;
+  const activeMosalKids = lang === 'sa' ? sanskritFamily.mosalKids : family.mosalKids;
+  const activeDarshanabhilashi =
+    lang === 'sa' ? sanskritFamily.darshanabhilashi : family.darshanabhilashi;
+  const activeResidenceHead = lang === 'sa' ? sanskritFamily.residenceHead : family.residence.head;
 
   return (
     <section
@@ -43,7 +50,7 @@ export const FamilyInvitation: React.FC = () => {
             </h3>
 
             <div className="space-y-2 max-w-3xl mx-auto">
-              {family.snehadhin.map((pair, idx) => (
+              {activeSnehadhin.map((pair, idx) => (
                 <div
                   key={idx}
                   className="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-8 text-center sm:text-left font-gu-sans text-sm sm:text-base text-[#49302D] py-1.5 border-b border-[#C5A46D]/25 last:border-none"
@@ -61,7 +68,7 @@ export const FamilyInvitation: React.FC = () => {
               {t.swagatotsuk}
             </h3>
             <div className="space-y-1.5 font-gu-sans text-sm sm:text-base text-[#49302D] font-medium">
-              {family.swagatotsuk.map((person, idx) => (
+              {activeSwagatotsuk.map((person, idx) => (
                 <p key={idx}>{person}</p>
               ))}
             </div>
@@ -74,7 +81,7 @@ export const FamilyInvitation: React.FC = () => {
             </h3>
 
             <div className="space-y-2 max-w-3xl mx-auto">
-              {family.mosalPaksh.map((pair, idx) => (
+              {activeMosalPaksh.map((pair, idx) => (
                 <div
                   key={idx}
                   className="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-8 text-center sm:text-left font-gu-sans text-sm sm:text-base text-[#49302D] py-1.5 border-b border-[#C5A46D]/25 last:border-none"
@@ -86,7 +93,7 @@ export const FamilyInvitation: React.FC = () => {
             </div>
 
             <p className="mt-4 text-center font-gu-sans text-sm sm:text-base font-bold text-[#641E32]">
-              {family.mosalKids}
+              {activeMosalKids}
             </p>
           </div>
 
@@ -97,7 +104,7 @@ export const FamilyInvitation: React.FC = () => {
             </h3>
 
             <div className="space-y-2 max-w-3xl mx-auto">
-              {family.darshanabhilashi.map((pair, idx) => (
+              {activeDarshanabhilashi.map((pair, idx) => (
                 <div
                   key={idx}
                   className="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-8 text-center sm:text-left font-gu-sans text-sm sm:text-base text-[#49302D] py-1.5 border-b border-[#C5A46D]/25 last:border-none"
@@ -113,7 +120,7 @@ export const FamilyInvitation: React.FC = () => {
           <div className="pt-7 border-t border-[#C5A46D]/50 text-center space-y-2">
             <p className="font-gu-serif text-lg font-bold text-[#641E32]">{t.niwas}</p>
             <p className="font-gu-sans text-base font-bold text-[#49302D]">
-              {family.residence.head}
+              {activeResidenceHead}
             </p>
             <p className="font-gu-sans text-sm text-[#49302D] flex items-center justify-center gap-1.5">
               <MapPin className="w-4 h-4 text-[#641E32] shrink-0" />

@@ -194,14 +194,24 @@ export const HeroSection: React.FC = () => {
             {t.badge}
           </span>
 
-          <h1 className="font-display text-4xl sm:text-6xl xl:text-[68px] font-bold tracking-[0.08em] royal-gold-text leading-[1.06]">
+          <h1
+            className={`font-display font-bold ${
+              lang === 'sa'
+                ? 'text-3xl sm:text-5xl xl:text-[54px] leading-[1.4]'
+                : 'text-4xl sm:text-6xl xl:text-[68px] tracking-[0.08em] leading-[1.06] royal-gold-text'
+            }`}
+          >
             {lang === 'sa' ? (
               <>
-                {sanskritBrand.frontCardGroom}{' '}
-                <span className="block sm:inline font-sa-serif font-normal text-[#E5D2A4] text-2xl sm:text-4xl">
+                <span className="inline-block whitespace-nowrap royal-gold-text px-2 py-2">
+                  {sanskritBrand.frontCardGroom}
+                </span>{' '}
+                <span className="inline-block font-sa-serif font-normal text-[#E5D2A4] text-2xl sm:text-4xl px-1 py-2">
                   {sanskritBrand.wedVerb}
                 </span>{' '}
-                {sanskritBrand.frontCardBride}
+                <span className="inline-block whitespace-nowrap royal-gold-text px-2 py-2">
+                  {sanskritBrand.frontCardBride}
+                </span>
               </>
             ) : (
               <>

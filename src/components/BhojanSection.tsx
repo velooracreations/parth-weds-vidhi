@@ -3,6 +3,7 @@ import { Calendar, MapPin, UtensilsCrossed } from 'lucide-react';
 import { useWeddingData } from '../context/WeddingDataContext';
 import { useLanguage } from '../context/LanguageContext';
 import { uiText } from '../data/translations';
+import { sanskritBhojan } from '../data/sanskritData';
 import { RoyalDivider } from './RoyalDivider';
 import { Tilt3DCard } from './Tilt3DCard';
 
@@ -10,6 +11,8 @@ export const BhojanSection: React.FC = () => {
   const { bhojan } = useWeddingData();
   const { lang } = useLanguage();
   const t = uiText[lang].bhojan;
+  const activeTahukoKids = lang === 'sa' ? sanskritBhojan.tahukoKids : bhojan.tahukoKids;
+  const activeNimantrakList = lang === 'sa' ? sanskritBhojan.nimantrakList : bhojan.nimantrakList;
 
   return (
     <section
@@ -89,7 +92,7 @@ export const BhojanSection: React.FC = () => {
                 &ldquo;{t.tahukoVerse}&rdquo;
               </p>
               <p className="mt-2 font-gu-sans text-sm font-bold text-[#641E32]">
-                {bhojan.tahukoKids}
+                {activeTahukoKids}
               </p>
             </div>
 
@@ -99,11 +102,11 @@ export const BhojanSection: React.FC = () => {
                 {t.nimantrak}
               </p>
               <div className="flex flex-wrap justify-center lg:justify-start gap-x-4 gap-y-1 font-gu-sans text-xs sm:text-sm text-[#FFF9EF]/90">
-                {bhojan.nimantrakList.map((name, idx) => (
+                {activeNimantrakList.map((name, idx) => (
                   <span
                     key={idx}
                     className={
-                      idx === bhojan.nimantrakList.length - 1
+                      idx === activeNimantrakList.length - 1
                         ? 'font-bold text-[#E5D2A4]'
                         : ''
                     }
