@@ -7,7 +7,10 @@ export type FootprintEventType =
   | 'envelope_opened'
   | 'section_view'
   | 'rsvp_submitted'
-  | 'whatsapp_shared';
+  | 'whatsapp_shared'
+  | 'diya_lit'
+  | 'language_selected'
+  | 'session_duration';
 
 export interface FootprintRecord {
   id?: string;
@@ -132,7 +135,7 @@ export function startSectionFootprintObserver(): () => void {
         }
       }
     },
-    { threshold: 0.3 }
+    { threshold: 0.05 }
   );
 
   OBSERVED_SECTIONS.forEach((id) => {
@@ -141,4 +144,58 @@ export function startSectionFootprintObserver(): () => void {
   });
 
   return () => observer.disconnect();
+}
+
+export function startSessionDurationTracker(): () => void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return () => {};
+  }
+  if (window.location.pathname === '/admin' || window.location.hash === '#/admin') {
+    return () => {};
+  }
+
+  let visibleStartedAt = document.hidden ? 0 : Date.now();
+  let accumulatedMs = 0;
+
+  const flushDuration = () => {
+    if (visibleStartedAt > 0) {
+      accumulatedMs += Date.now() - visibleStartedAt;
+      visibleStartedAt = 0;
+    }
+    const seconds = Math.min(1800, Math.round(accumulatedMs / 1000));
+    if (seconds < 3) return;
+
+    const payload: FootprintRecord = {
+      visitor_id: getVisitorId(),
+      session_id: getSessionId(),
+      event_type: 'session_duration',
+      section_id: String(seconds),
+      device_type: detectDeviceType(),
+      referrer: parseReferrer(),
+    };
+
+    void (async () => {
+      try {
+        await supabase.from('pv_wedding_footprints').insert(payload);
+      } catch {
+        // Ignore network errors during unload
+      }
+    })();
+  };
+
+  const onVisibilityChange = () => {
+    if (document.hidden) {
+      flushDuration();
+    } else if (visibleStartedAt === 0) {
+      visibleStartedAt = Date.now();
+    }
+  };
+
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  window.addEventListener('pagehide', flushDuration);
+
+  return () => {
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    window.removeEventListener('pagehide', flushDuration);
+  };
 }

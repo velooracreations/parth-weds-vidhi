@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { trackFootprint } from '../utils/footprintTracker';
 
 export type WeddingLanguage = 'gu' | 'en' | 'sa';
 
@@ -24,6 +25,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (typeof document !== 'undefined') {
       document.documentElement.lang = lang;
     }
+    trackFootprint('language_selected', lang);
   }, [lang]);
 
   const setLang = (next: WeddingLanguage) => {

@@ -549,6 +549,70 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
               const waShared = new Set(
                 footprints.filter((f) => f.event_type === 'whatsapp_shared').map((f) => f.session_id)
               ).size;
+              const diyaLitCount = new Set(
+                footprints.filter((f) => f.event_type === 'diya_lit').map((f) => f.session_id)
+              ).size;
+
+              // Preferred language per session (latest selection wins if switched)
+              const sessionLangMap = new Map<string, string>();
+              [...footprints]
+                .filter((f) => f.event_type === 'language_selected' && f.section_id)
+                .sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''))
+                .forEach((f) => {
+                  sessionLangMap.set(f.session_id, f.section_id);
+                });
+              const langCounts = [
+                { code: 'gu', label: 'ગુજરાતી (Gujarati)', count: 0 },
+                { code: 'en', label: 'English', count: 0 },
+                { code: 'sa', label: 'संस्कृतम् (Sanskrit)', count: 0 },
+              ];
+              sessionLangMap.forEach((code) => {
+                const entry = langCounts.find((l) => l.code === code);
+                if (entry) entry.count += 1;
+              });
+              const totalLangSessions = langCounts.reduce((acc, l) => acc + l.count, 0);
+              const topLang = [...langCounts].sort((a, b) => b.count - a.count)[0];
+
+              // Average time spent per session (uses exact session_duration when logged, falls back to event span)
+              const sessionSpanMap = new Map<string, { min: number; max: number; reported: number }>();
+              footprints.forEach((f) => {
+                const ts = f.created_at ? new Date(f.created_at).getTime() : 0;
+                const existing = sessionSpanMap.get(f.session_id) || {
+                  min: ts || Infinity,
+                  max: ts || 0,
+                  reported: 0,
+                };
+                if (ts > 0) {
+                  existing.min = Math.min(existing.min, ts);
+                  existing.max = Math.max(existing.max, ts);
+                }
+                if (f.event_type === 'session_duration') {
+                  const sec = parseInt(f.section_id, 10);
+                  if (!Number.isNaN(sec) && sec > 0) {
+                    existing.reported = Math.max(existing.reported, Math.min(1800, sec));
+                  }
+                }
+                sessionSpanMap.set(f.session_id, existing);
+              });
+              const durationsSec: number[] = [];
+              sessionSpanMap.forEach((v) => {
+                const spanSec =
+                  v.max > v.min && v.min !== Infinity
+                    ? Math.min(1800, Math.round((v.max - v.min) / 1000))
+                    : 0;
+                const best = Math.max(v.reported, spanSec);
+                if (best >= 3) durationsSec.push(best);
+              });
+              const avgSeconds =
+                durationsSec.length > 0
+                  ? Math.round(durationsSec.reduce((a, b) => a + b, 0) / durationsSec.length)
+                  : 0;
+              const avgTimeLabel =
+                avgSeconds >= 60
+                  ? `${Math.floor(avgSeconds / 60)}m ${avgSeconds % 60}s`
+                  : avgSeconds > 0
+                  ? `${avgSeconds}s`
+                  : '—';
 
               const visitRows = footprints.filter((f) => f.event_type === 'page_visit');
               const deviceCounts = { mobile: 0, tablet: 0, desktop: 0 };
@@ -667,7 +731,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
                   </div>
 
                   {/* Top Metrics */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
                     <div className="p-4 rounded-xl bg-white border border-[#C5A46D]/40 text-center">
                       <p className="text-2xl font-display font-bold text-[#641E32]">{uniqueVisitors}</p>
                       <p className="text-[11px] uppercase tracking-wider text-[#8F6B35] mt-1">
@@ -680,6 +744,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
                         Total Visits
                       </p>
                     </div>
+                    <div className="p-4 rounded-xl bg-white border border-amber-300 text-center">
+                      <p className="text-2xl font-display font-bold text-amber-700">{avgTimeLabel}</p>
+                      <p className="text-[11px] uppercase tracking-wider text-amber-700 mt-1">
+                        Avg. Time Spent
+                      </p>
+                    </div>
                     <div className="p-4 rounded-xl bg-white border border-emerald-200 text-center">
                       <p className="text-2xl font-display font-bold text-emerald-700">
                         {uniqueSessions > 0 ? `${Math.round((gateOpened / uniqueSessions) * 100)}%` : '0%'}
@@ -688,7 +758,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
                         Unlocked Gates ({gateOpened})
                       </p>
                     </div>
-                    <div className="p-4 rounded-xl bg-white border border-amber-200 text-center">
+                    <div className="p-4 rounded-xl bg-white border border-amber-200 text-center col-span-2 sm:col-span-1">
                       <p className="text-2xl font-display font-bold text-amber-700">
                         {uniqueSessions > 0 ? `${Math.round((envelopeOpened / uniqueSessions) * 100)}%` : '0%'}
                       </p>
@@ -698,24 +768,68 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
                     </div>
                   </div>
 
-                  {/* Key Actions & Device Split */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Key Actions, Language Preference & Device Split */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="p-4 rounded-xl bg-white border border-[#E8DCC8] space-y-2 text-xs">
                       <p className="font-display font-bold uppercase tracking-wider text-[#641E32]">
                         Key Interactions
                       </p>
                       <div className="flex justify-between py-1 border-b border-[#FFF9EF]">
+                        <span>Lit Blessing Lamp (Diya)</span>
+                        <span className="font-bold text-amber-600">{diyaLitCount}</span>
+                      </div>
+                      <div className="flex justify-between py-1 border-b border-[#FFF9EF]">
                         <span>Skipped Intro</span>
                         <span className="font-bold text-[#641E32]">{introSkipped}</span>
                       </div>
                       <div className="flex justify-between py-1 border-b border-[#FFF9EF]">
-                        <span>Submitted RSVP</span>
+                        <span>Sent Blessing Wishes</span>
                         <span className="font-bold text-emerald-700">{rsvpCompleted}</span>
                       </div>
                       <div className="flex justify-between py-1">
                         <span>Clicked WhatsApp Share</span>
                         <span className="font-bold text-[#173B43]">{waShared}</span>
                       </div>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white border border-[#E8DCC8] space-y-2.5 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-display font-bold uppercase tracking-wider text-[#641E32]">
+                          Preferred Language
+                        </p>
+                        {totalLangSessions > 0 && topLang.count > 0 && (
+                          <span className="px-2 py-0.5 rounded-full bg-[#641E32]/10 text-[#641E32] text-[10px] font-bold">
+                            Top: {topLang.code.toUpperCase()}
+                          </span>
+                        )}
+                      </div>
+                      {totalLangSessions === 0 ? (
+                        <p className="text-[#8F6B35] text-[11px] pt-1">
+                          Tracking begins from the next guest visit.
+                        </p>
+                      ) : (
+                        <div className="space-y-2">
+                          {langCounts.map((l) => {
+                            const pct = Math.round((l.count / totalLangSessions) * 100);
+                            return (
+                              <div key={l.code} className="space-y-1">
+                                <div className="flex justify-between text-[11px]">
+                                  <span className="font-medium text-[#49302D]">{l.label}</span>
+                                  <span className="font-bold text-[#641E32]">
+                                    {l.count} ({pct}%)
+                                  </span>
+                                </div>
+                                <div className="h-1.5 rounded-full bg-[#F7EEDF] overflow-hidden">
+                                  <div
+                                    style={{ width: `${Math.min(100, pct)}%` }}
+                                    className="h-full bg-[#641E32] rounded-full transition-all duration-500"
+                                  />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
                     </div>
 
                     <div className="p-4 rounded-xl bg-white border border-[#E8DCC8] space-y-2 text-xs">

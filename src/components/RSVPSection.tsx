@@ -47,6 +47,7 @@ export const RSVPSection: React.FC = () => {
   const handleLightDiya = () => {
     if (!diyaLit) {
       setDiyaLit(true);
+      trackFootprint('diya_lit');
       royalAudio.playWaxSealSfx();
       void confetti({
         particleCount: 28,

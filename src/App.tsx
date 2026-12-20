@@ -19,7 +19,11 @@ import { WhatsAppShare } from './components/WhatsAppShare';
 import { MusicController } from './components/MusicController';
 import { Footer } from './components/Footer';
 import { ScrollProgress } from './components/ScrollProgress';
-import { startSectionFootprintObserver, trackFootprint } from './utils/footprintTracker';
+import {
+  startSectionFootprintObserver,
+  startSessionDurationTracker,
+  trackFootprint,
+} from './utils/footprintTracker';
 
 const AdminDashboard = lazy(() =>
   import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
@@ -43,6 +47,7 @@ function AppRoutes() {
   useEffect(() => {
     if (!isAdminRoute) {
       trackFootprint('page_visit');
+      return startSessionDurationTracker();
     }
   }, [isAdminRoute]);
 
